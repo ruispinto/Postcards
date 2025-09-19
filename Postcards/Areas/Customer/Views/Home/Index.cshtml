@@ -1,0 +1,60 @@
+﻿@model HomeVM
+
+<div class="card shadow border-0 mt-4">
+    <div class="card-header bg-secondary bg-gradient ml-0 py-3">
+        <div class="row">
+            <div class="col-12 text-center">
+                <h3 class="text-white py-2">Favorites</h3>
+            </div>
+        </div>
+    </div>
+    <div class="card-body p-4">
+        <div class="row mt-5">
+            @foreach (var cards in Model.Cards)
+            {
+                <div class="col-lg-3 col-sm-3">
+                    <div class="row p-2">
+                        <div class="col-12 p-1">
+                            <div class="card border-0 p-2 shadow border-top border-5 rounded">
+                                @if (cards.ShwFrtImg == true)   // check if the front image will be shown
+                                {
+                                    <div class="text-center">
+                                        @if (cards.FrontOrientId == 1)   // check the orientation of the image
+                                        {
+                                            @if (String.IsNullOrEmpty(cards.FrontImg) != null)
+                                            {
+                                                <a asp-area="Customer" asp-controller="Home" asp-action="CardDetail" asp-route-id="@cards.CardId" asp-route-details="1" class="btn form-control">
+                                                    <img src="@cards.FrontImg" style="width:100%;border-radius:8px" alt="@cards.NamePt" class="card-img-top rounded" onerror="this.onerror=null; this.src='https://postcards.ruipinto.net/images/no-image-23499.png';" title="@cards.CardNumber
+@cards.Number" />
+                                                </a>
+                                            }
+                                            else
+                                            {
+                                                <partial name="FaultyImage" />
+                                            }
+                                        }
+                                        else if (cards.FrontOrientId == 2)
+                                        {
+                                            @if (String.IsNullOrEmpty(cards.FrontImg) != null)
+                                            {
+                                                <a asp-area="Customer" asp-controller="Home" asp-action="CardDetail" asp-route-id="@cards.CardId" asp-route-details="1" class="btn form-control">
+                                                    <img src="@cards.FrontImg" style="height:30%;width:50%;border-radius:8px" alt="@cards.NamePt" class="card-img-top rounded" onerror="this.onerror=null; this.src='https://postcards.ruipinto.net/images/no-image-23499.png';" title="@cards.CardNumber
+@cards.Number" />
+                                                </a>
+                                            }
+                                            else
+                                            {
+                                                <partial name="FaultyImage" />
+                                            }
+                                        }
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+

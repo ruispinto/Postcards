@@ -1,0 +1,617 @@
+﻿@model CardVM
+
+@{
+    int details = Convert.ToInt32(ViewBag.Details);
+}
+
+<div class="card shadow border-0 mt-4">
+    <div class="card-header bg-secondary bg-gradient ml-0 py-3">
+        <div class="row">
+            <div class="col-12 text-center">
+                <h3 class="text-white py-2">@(Model.Card.CardId != 0 ? "Edit" : "New") postcard</h3>
+            </div>
+        </div>
+    </div>
+    <div class="card-body p-4">
+        <form asp-controller="Card" asp-action="Upsert" enctype="multipart/form-data" method="post">
+            <input asp-for="Card.CardId" hidden />
+            <input asp-for="Card.FrontImg" hidden />
+            <input asp-for="Card.BackImg" hidden />
+            <div class="row">
+                <div class="col-10">
+                    <div class="row mt-3 mb-2">
+                        @if (details != 2)
+                        {
+                            <div class="col-6 col-md-3">
+                                <button type="submit" class="btn btn-primary form-control">Save</button>
+                            </div>
+                        }
+                        <div class="col-6 col-md-3">
+                            <a asp-area="Admin" asp-controller="Card" asp-action="Index" class="btn btn-outline-info form-control">Back to list</a>
+                        </div>
+                    </div>
+                    <div class="border p-3">
+                        <div class="row">
+                            <div class="form-floating py-2 col-3">
+                                @if (details == 2)
+                                {
+                                    <input asp-for="Card.CardNumber" class="form-control border-0 shadow" disabled />
+                                }
+                                else
+                                {
+                                    <input asp-for="Card.CardNumber" class="form-control border-0 shadow" />
+                                }
+                                <label asp-for="Card.CardNumber" class="ms-2"></label>
+                                <span asp-validation-for="Card.CardNumber" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="row py-3">
+                            <div class="form-floating py-2 col-12">
+                                @if (details == 2)
+                                {
+                                    <textarea asp-for="Card.NameOrig" class="form-control border-0 shadow" rows="4" disabled></textarea>
+                                }
+                                else
+                                {
+                                    <textarea asp-for="Card.NameOrig" class="form-control border-0 shadow" rows="4"></textarea>
+                                }
+                                <label asp-for="Card.NameOrig" class="ms-2"></label>
+                                <span asp-validation-for="Card.NameOrig" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="row py-3">
+                            <div class="form-floating py-2 col-12">
+                                @if (details == 2)
+                                {
+                                    <textarea asp-for="Card.NameEn" class="form-control border-0 shadow" rows="4" disabled></textarea>
+                                }
+                                else
+                                {
+                                    <textarea asp-for="Card.NameEn" class="form-control border-0 shadow" rows="4"></textarea>
+                                }
+                                <label asp-for="Card.NameEn" class="ms-2"></label>
+                                <span asp-validation-for="Card.NameEn" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="row py-3">
+                            <div class="form-floating py-2 col-12">
+                                @if (details == 2)
+                                {
+                                    <textarea asp-for="Card.NamePt" class="form-control border-0 shadow" rows="4" disabled></textarea>
+                                }
+                                else
+                                {
+                                    <textarea asp-for="Card.NamePt" class="form-control border-0 shadow" rows="4"></textarea>
+                                }
+                                <label asp-for="Card.NamePt" class="ms-2"></label>
+                                <span asp-validation-for="Card.NamePt" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="row py-3">
+                            <div class="form-check col-3 form-switch">
+                                <label asp-for="Card.IsActive" class="form-check-label"></label>
+                                @if (details == 2)
+                                {
+                                    <input type="checkbox" asp-for="Card.IsActive" class="form-check-input shadow m-1" disabled />
+                                }
+                                else
+                                {
+                                    <input type="checkbox" asp-for="Card.IsActive" class="form-check-input shadow m-1" />
+                                }
+                            </div>
+                            <div class="form-check col-3 form-switch">
+                                <label asp-for="Card.IsVisible" class="form-check-label"></label>
+                                @if (details == 2)
+                                {
+                                    <input type="checkbox" asp-for="Card.IsVisible" class="form-check-input shadow m-1" disabled />
+                                }
+                                else
+                                {
+                                    <input type="checkbox" asp-for="Card.IsVisible" class="form-check-input shadow m-1" />
+                                }
+                            </div>
+                            <div class="form-check col-3 form-switch">
+                                <label asp-for="Card.IsFav" class="form-check-label"></label>
+                                @if (details == 2)
+                                {
+                                    <input type="checkbox" asp-for="Card.IsFav" class="form-check-input shadow m-1" disabled />
+                                }
+                                else
+                                {
+                                    <input type="checkbox" asp-for="Card.IsFav" class="form-check-input shadow m-1" />
+                                }
+                            </div>
+                            <div class="form-check col-3 form-switch">
+                                <label asp-for="Card.IsScan" class="form-check-label"></label>
+                                @if (details == 2)
+                                {
+                                    <input type="checkbox" asp-for="Card.IsScan" class="form-check-input shadow m-1" disabled />
+                                }
+                                else
+                                {
+                                    <input type="checkbox" asp-for="Card.IsScan" class="form-check-input shadow m-1" />
+                                }
+                            </div>
+                        </div>
+                        <div class="row mt-3">
+                            <div class="form-check col-3 form-switch">
+                                <label asp-for="Card.IsPuzzle" class="form-check-label"></label>
+                                @if (details == 2)
+                                {
+                                    <input type="checkbox" asp-for="Card.IsPuzzle" class="form-check-input shadow m-1" disabled />
+                                }
+                                else
+                                {
+                                    <input type="checkbox" asp-for="Card.IsPuzzle" class="form-check-input shadow m-1" />
+                                }
+                            </div>
+                            <div class="form-check col-3 form-switch">
+                                <label asp-for="Card.HasFrame" class="form-check-label"></label>
+                                @if (details == 2)
+                                {
+                                    <input type="checkbox" asp-for="Card.HasFrame" class="form-check-input shadow m-1" disabled />
+                                }
+                                else
+                                {
+                                    <input type="checkbox" asp-for="Card.HasFrame" class="form-check-input shadow m-1" />
+                                }
+                            </div>
+                            <div class="form-check col-3 form-switch">
+                                <label asp-for="Card.IsSeries" class="form-check-label"></label>
+                                @if (details == 2)
+                                {
+                                    <input type="checkbox" asp-for="Card.IsSeries" class="form-check-input shadow m-1" disabled />
+                                }
+                                else
+                                {
+                                    <input type="checkbox" asp-for="Card.IsSeries" class="form-check-input shadow m-1" />
+                                }
+                            </div>
+                            <div class="form-check col-3 form-switch">
+                                <label asp-for="Card.IsMultiview" class="form-check-label"></label>
+                                @if (details == 2)
+                                {
+                                    <input type="checkbox" asp-for="Card.IsMultiview" class="form-check-input shadow m-1" disabled />
+                                }
+                                else
+                                {
+                                    <input type="checkbox" asp-for="Card.IsMultiview" class="form-check-input shadow m-1" />
+                                }
+                            </div>
+                        </div>
+                        <div class="row mt-4">
+                            <div class="form-floating py-2 col-2">
+                                @if (details == 2)
+                                {
+                                    <input asp-for="Card.TotalPhotos" class="form-control border-0 shadow" disabled />
+                                }
+                                else
+                                {
+                                    <input asp-for="Card.TotalPhotos" class="form-control border-0 shadow" />
+                                }
+                                <label asp-for="Card.TotalPhotos" class="ms-2"></label>
+                            </div>
+                            <div class="form-floating py-2 col-3">
+                                @if (details == 2)
+                                {
+                                    <input asp-for="Card.WebPage" class="form-control border-0 shadow" disabled />
+                                }
+                                else
+                                {
+                                    <input asp-for="Card.WebPage" class="form-control border-0 shadow" />
+                                }
+                                <label asp-for="Card.WebPage" class="ms-2"></label>
+                            </div>
+                            <div class="form-floating py-2 col-2">
+                                @if (details == 2)
+                                {
+                                    <input asp-for="Card.PrintYear" class="form-control border-0 shadow" disabled />
+                                }
+                                else
+                                {
+                                    <input asp-for="Card.PrintYear" class="form-control border-0 shadow" />
+                                }
+                                <label asp-for="Card.PrintYear" class="ms-2"></label>
+                            </div>
+                            <div class="form-floating py-2 col-2">
+                                @if (details == 2)
+                                {
+                                    <input asp-for="Card.PhotoYear" class="form-control border-0 shadow" disabled />
+                                }
+                                else
+                                {
+                                    <input asp-for="Card.PhotoYear" class="form-control border-0 shadow" />
+                                }
+                                <label asp-for="Card.PhotoYear" class="ms-2"></label>
+                            </div>
+                            <div class="form-floating py-2 col-3">
+                                @if (details == 2)
+                                {
+                                    <input asp-for="Card.Barcode" class="form-control border-0 shadow" disabled />
+                                }
+                                else
+                                {
+                                    <input asp-for="Card.Barcode" class="form-control border-0 shadow" />
+                                }
+                                <label asp-for="Card.Barcode" class="ms-2"></label>
+                            </div>
+                        </div>
+                        <div class="row mt-3">
+                            <div class="form-floating py-2 col-6">
+                                @if (details == 2)
+                                {
+                                    <textarea asp-for="Card.FrontText" class="form-control border-0 shadow" rows="4" disabled></textarea>
+                                }
+                                else
+                                {
+                                    <textarea asp-for="Card.FrontText" class="form-control border-0 shadow" rows="4"></textarea>
+                                }
+                                <label asp-for="Card.FrontText" class="ms-2"></label>
+                            </div>
+                            <div class="form-floating py-2 col-6">
+                                @if (details == 2)
+                                {
+                                    <textarea asp-for="Card.FrontColor" class="form-control border-0 shadow" rows="4" disabled></textarea>
+                                }
+                                else
+                                {
+                                    <textarea asp-for="Card.FrontColor" class="form-control border-0 shadow" rows="4"></textarea>
+                                }
+                                <label asp-for="Card.FrontColor" class="ms-2"></label>
+                            </div>
+                        </div>
+                        <div class="row mt-3">
+                            <div class="form-floating py-2 col-6">
+                                @if (details == 2)
+                                {
+                                    <textarea asp-for="Card.BackText" class="form-control border-0 shadow" rows="4" disabled></textarea>
+                                }
+                                else
+                                {
+                                    <textarea asp-for="Card.BackText" class="form-control border-0 shadow" rows="4"></textarea>
+                                }
+                                <label asp-for="Card.BackText" class="ms-2"></label>
+                            </div>
+                            <div class="form-floating py-2 col-6">
+                                @if (details == 2)
+                                {
+                                    <textarea asp-for="Card.BackColor" class="form-control border-0 shadow" rows="4" disabled></textarea>
+                                }
+                                else
+                                {
+                                    <textarea asp-for="Card.BackColor" class="form-control border-0 shadow" rows="4"></textarea>
+                                }
+                                <label asp-for="Card.BackColor" class="ms-2"></label>
+                            </div>
+                        </div>
+                        <div class="row mt-3">
+                            <div class="form-floating py-2 col-4">
+                                @if (details == 2)
+                                {
+                                    <select asp-for="Card.OriginCountryId" asp-items="@Model.CountryList" class="form-control border-0 shadow" disabled>
+                                        <option disabled selected>-- Country --</option>
+                                    </select>
+                                }
+                                else
+                                {
+                                    <select asp-for="Card.OriginCountryId" asp-items="@Model.CountryList" class="form-control border-0 shadow">
+                                        <option disabled selected>-- Country --</option>
+                                    </select>
+                                }
+                                <label asp-for="Card.OriginCountryId" class="ms-2"></label>
+                            </div>
+                            <div class="form-floating py-2 col-4">
+                                @if (details == 2)
+                                {
+                                    <select asp-for="Card.PrintedCountryId" asp-items="@Model.CountryList" class="form-control border-0 shadow" disabled>
+                                        <option disabled selected>-- Country --</option>
+                                    </select>
+                                }
+                                else
+                                {
+                                    <select asp-for="Card.PrintedCountryId" asp-items="@Model.CountryList" class="form-control border-0 shadow">
+                                        <option disabled selected>-- Country --</option>
+                                    </select>
+                                }
+                                <label asp-for="Card.PrintedCountryId" class="ms-2"></label>
+                            </div>
+                            <div class="form-floating py-2 col-4">
+                                @if (details == 2)
+                                {
+                                    <select asp-for="Card.CardBorderId" asp-items="@Model.BorderList" class="form-control border-0 shadow" disabled>
+                                        <option disabled selected>-- Border --</option>
+                                    </select>
+                                }
+                                else
+                                {
+                                    <select asp-for="Card.CardBorderId" asp-items="@Model.BorderList" class="form-control border-0 shadow">
+                                        <option disabled selected>-- Border --</option>
+                                    </select>
+                                }
+                                <label asp-for="Card.CardBorderId" class="ms-2"></label>
+                            </div>
+                        </div>
+                        <div class="row mt-3">
+                            <div class="form-floating py-2 col-4">
+                                @if (details == 2)
+                                {
+                                    <select asp-for="Card.CardBrandId" asp-items="@Model.BrandList" class="form-control border-0 shadow" disabled>
+                                        <option disabled selected>-- Publisher --</option>
+                                    </select>
+                                }
+                                else
+                                {
+                                    <select asp-for="Card.CardBrandId" asp-items="@Model.BrandList" class="form-control border-0 shadow">
+                                        <option disabled selected>-- Publisher --</option>
+                                    </select>
+                                }
+                                <label asp-for="Card.CardBrandId" class="ms-2"></label>
+                            </div>
+                            <div class="form-floating py-2 col-4">
+                                @if (details == 2)
+                                {
+                                    <select asp-for="Card.CardColorId" asp-items="@Model.ColorationList" class="form-control border-0 shadow" disabled>
+                                        <option disabled selected>-- Coloration --</option>
+                                    </select>
+                                }
+                                else
+                                {
+                                    <select asp-for="Card.CardColorId" asp-items="@Model.ColorationList" class="form-control border-0 shadow">
+                                        <option disabled selected>-- Coloration --</option>
+                                    </select>
+                                }
+                                <label asp-for="Card.CardColorId" class="ms-2"></label>
+                            </div>
+                            <div class="form-floating py-2 col-4">
+                                @if (details == 2)
+                                {
+                                    <select asp-for="Card.CardSizeId" asp-items="@Model.SizeList" class="form-control border-0 shadow" disabled>
+                                        <option disabled selected>-- Size --</option>
+                                    </select>
+                                }
+                                else
+                                {
+                                    <select asp-for="Card.CardSizeId" asp-items="@Model.SizeList" class="form-control border-0 shadow">
+                                        <option disabled selected>-- Size --</option>
+                                    </select>
+                                }
+                                <label asp-for="Card.CardSizeId" class="ms-2"></label>
+                            </div>
+                        </div>
+                        <div class="row mt-3">
+                            <div class="form-floating py-2 col-3">
+                                @if (details == 2)
+                                {
+                                    <input asp-for="Card.Dimensions" class="form-control border-0 shadow" disabled />
+                                }
+                                else
+                                {
+                                    <input asp-for="Card.Dimensions" class="form-control border-0 shadow" />
+                                }
+                                <label asp-for="Card.Dimensions" class="ms-2"></label>
+                            </div>
+                            <div class="form-floating py-2 col-4">
+                                @if (details == 2)
+                                {
+                                    <select asp-for="Card.CardShapeId" asp-items="@Model.ShapeList" class="form-control border-0 shadow" disabled>
+                                        <option disabled selected>-- Shape --</option>
+                                    </select>
+                                }
+                                else
+                                {
+                                    <select asp-for="Card.CardShapeId" asp-items="@Model.ShapeList" class="form-control border-0 shadow">
+                                        <option disabled selected>-- Shape --</option>
+                                    </select>
+                                }
+                                <label asp-for="Card.CardShapeId" class="ms-2"></label>
+                            </div>
+                            <div class="form-floating py-2 col-4">
+                                @if (details == 2)
+                                {
+                                    <select asp-for="Card.CardMatId" asp-items="@Model.MaterialList" class="form-control border-0 shadow" disabled>
+                                        <option disabled selected>-- Material --</option>
+                                    </select>
+                                }
+                                else
+                                {
+                                    <select asp-for="Card.CardMatId" asp-items="@Model.MaterialList" class="form-control border-0 shadow">
+                                        <option disabled selected>-- Material --</option>
+                                    </select>
+                                }
+                                <label asp-for="Card.CardMatId" class="ms-2"></label>
+                            </div>
+                        </div>
+                        <div class="row mt-3">
+                            <div class="form-check col-3 form-switch">
+                                <label asp-for="Card.NeedReplace" class="form-check-label"></label>
+                                @if (details == 2)
+                                {
+                                    <input type="checkbox" asp-for="Card.NeedReplace" class="form-check-input shadow m-1" disabled />
+                                }
+                                else
+                                {
+                                    <input type="checkbox" asp-for="Card.NeedReplace" class="form-check-input shadow m-1" />
+                                }
+                            </div>
+                            <div class="form-floating col-2 py-2">
+                                @if (details == 2)
+                                {
+                                    <input asp-for="Card.Number" class="form-control border-0 shadow" rows="4" disabled />
+                                }
+                                else
+                                {
+                                    <input asp-for="Card.Number" class="form-control border-0 shadow" rows="4" />
+                                }
+                                <label asp-for="Card.Number" class="ms-2"></label>
+                            </div>
+                        </div>
+                        <div class="row mt-3">
+                            <div class="form-check col-3 form-switch">
+                                <label asp-for="Card.ShwFrtImg" class="form-check-label"></label>
+                                @if (details == 2)
+                                {
+                                    <input type="checkbox" asp-for="Card.ShwFrtImg" class="form-check-input shadow m-1" disabled />
+                                }
+                                else
+                                {
+                                    <input type="checkbox" asp-for="Card.ShwFrtImg" class="form-check-input shadow m-1" />
+                                }
+                            </div>
+                            <div class="form-floating py-2 col-4">
+                                @if (details == 2)
+                                {
+                                    <select asp-for="Card.FrontOrientId" asp-items="@Model.OrientationList" class="form-control border-0 shadow" disabled>
+                                        <option disabled selected>-- Orientation --</option>
+                                    </select>
+                                }
+                                else
+                                {
+                                    <select asp-for="Card.FrontOrientId" asp-items="@Model.OrientationList" class="form-control border-0 shadow">
+                                        <option disabled selected>-- Orientation --</option>
+                                    </select>
+                                }
+                                <label asp-for="Card.FrontOrientId" class="ms-2"></label>
+                            </div>
+                            <div class="form-floating py-2 col-5">
+                                @if (details == 2)
+                                {
+                                    <input type="file" name="fileFront" class="form-control border-0 shadow" disabled />
+                                }
+                                else
+                                {
+                                    <input type="file" name="fileFront" class="form-control border-0 shadow" />
+                                }
+                                <label asp-for="Card.FrontImg" class="ms-2"></label>
+                            </div>
+                        </div>
+                        <div class="row mt-3">
+                            <div class="form-check col-3 form-switch">
+                                <label asp-for="Card.ShwBckImg" class="form-check-label"></label>
+                                @if (details == 2)
+                                {
+                                    <input type="checkbox" asp-for="Card.ShwBckImg" class="form-check-input shadow m-1" disabled />
+                                }
+                                else
+                                {
+                                    <input type="checkbox" asp-for="Card.ShwBckImg" class="form-check-input shadow m-1" />
+                                }
+                            </div>
+                            <div class="form-floating py-2 col-4">
+                                @if (details == 2)
+                                {
+                                    <select asp-for="Card.BackOrientId" asp-items="@Model.OrientationList" class="form-control border-0 shadow" disabled>
+                                        <option disabled selected>-- Orientation --</option>
+                                    </select>
+                                }
+                                else
+                                {
+                                    <select asp-for="Card.BackOrientId" asp-items="@Model.OrientationList" class="form-control border-0 shadow">
+                                        <option disabled selected>-- Orientation --</option>
+                                    </select>
+                                }
+                                <label asp-for="Card.BackOrientId" class="ms-2"></label>
+                            </div>
+                            <div class="form-floating py-2 col-5">
+                                @if (details == 2)
+                                {
+                                    <input type="file" name="fileBack" class="form-control border-0 shadow" disabled />
+                                }
+                                else
+                                {
+                                    <input type="file" name="fileBack" class="form-control border-0 shadow" />
+                                }
+                                <label asp-for="Card.BackImg" class="ms-2"></label>
+                            </div>
+                        </div>
+                        <div class="row mt-3">
+                            <div class="form-floating py-2 col-12">
+                                @if (details == 2)
+                                {
+                                    <textarea asp-for="Card.CardDesc" class="form-control border-0 shadow" rows="4" disabled></textarea>
+                                }
+                                else
+                                {
+                                    <textarea asp-for="Card.CardDesc" class="form-control border-0 shadow" rows="4"></textarea>
+                                }
+                                <label asp-for="Card.CardDesc" class="ms-2"></label>
+                            </div>
+                        </div>
+                        <div class="row mt-3">
+                            <div class="form-floating py-2 col-12">
+                                @if (details == 2)
+                                {
+                                    <textarea asp-for="Card.CardTags" class="form-control border-0 shadow" rows="4" disabled></textarea>
+                                }
+                                else
+                                {
+                                    <textarea asp-for="Card.CardTags" class="form-control border-0 shadow" rows="4"></textarea>
+                                }
+                                <label asp-for="Card.CardTags" class="ms-2"></label>
+                            </div>
+                        </div>
+                        <div class="row mt-3">
+                            @if (details != 2)
+                            {
+                                <div class="col-6 col-md-3">
+                                    <button type="submit" class="btn btn-primary form-control">Save</button>
+                                </div>
+                            }
+                            <div class="col-6 col-md-3">
+                                <a asp-area="Admin" asp-controller="Card" asp-action="Index" class="btn btn-outline-info form-control">Back to list</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-2">
+                    @if (Model.Card.ShwFrtImg == true)
+                    {
+                        @if (!string.IsNullOrEmpty(Model.Card.FrontImg) || Model.Card.CardId != 0)
+                        {
+                            <div class="row">
+                                <img src="@Model.Card.FrontImg" style="width:250px;text-align:center" />
+                            </div>
+                            @if (Model.Card.IsPuzzle)
+                            {
+                                <div class="row mt-2">
+                                    <div style="text-align:center">Puzzle</div>
+                                </div>
+                                <div class="row">
+                                    <img src="@Model.Card.PuzzleFrtImg" style="width:250px;text-align:center" />
+                                </div>
+                            }
+                        }
+                    }
+                    <div class="row mt-4"></div>
+                    @if (Model.Card.ShwBckImg == true)
+                    {
+                        @if (!string.IsNullOrEmpty(Model.Card.BackImg) || Model.Card.CardId != 0)
+                        {
+                            <div class="row">
+                                <img src="@Model.Card.BackImg" style="width:250px;text-align:center" />
+                            </div>
+                        }
+                    }
+                    @if (Model.Card.FrontImg != null || Model.Card.BackImg != null)
+                    {
+                        @if (User.IsInRole(SD.Role_SuperAdmin))
+                        {
+                            <div class="row mt-4">
+                                <div class="col-12 col-md-12" style="text-align:center;">
+                                    @* <a asp-area="Admin" asp-controller="Card" asp-action="DeleteImage" asp-route-id="@Model.Card.CardId" class="btn btn-danger form-control">Apagar imagens</a> *@
+                                </div>
+                            </div>
+                        }
+                    }
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+
+@section Scripts {
+    @{
+        <partial name="_ValidationScriptsPartial" />
+    }
+}

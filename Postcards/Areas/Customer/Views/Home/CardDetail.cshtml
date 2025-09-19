@@ -1,0 +1,252 @@
+﻿@model CardVM
+
+@{
+    int details = Convert.ToInt32(ViewBag.Details);
+}
+
+<div class="card shadow border-0 mt-4">
+    <div class="card-header bg-secondary bg-gradient ml-0 py-3">
+        <div class="row">
+            <div class="col-12 text-center">
+                @if (details == 4)
+                {
+                    <h3 class="text-white py-2">Photos</h3>
+                }
+                else
+                {
+                    <h3 class="text-white py-2">Photos and postcard details</h3>
+                }
+            </div>
+        </div>
+    </div>
+    <div class="card-body p-4">
+        <input asp-for="Card.CardId" hidden />
+        <input asp-for="Card.FrontImg" hidden />
+        <input asp-for="Card.BackImg" hidden />
+        <input asp-for="Card.PuzzleFrtImg" hidden />
+        <div class="row">
+            <div class="border p-3" style="width:100%">
+                <div class="text-center">
+                    @if (details == 2)
+                    {
+                        <a asp-area="Customer" asp-controller="Home" asp-action="Postcards" class="btn btn-outline-info form-control">Go back</a>
+                    }
+                    @if (details == 3 || details == 4)
+                    {
+                        <a asp-area="Customer" asp-controller="Home" asp-action="Catalog" class="btn btn-outline-info form-control">Go back</a>
+                    }
+                    @if (details == 1 || details > 4)
+                    {
+                        <a asp-area="Customer" asp-controller="Home" asp-action="Index" class="btn btn-outline-info form-control">Go back</a>
+                    }
+                </div>
+                <div class="row mt-4">
+                    <div class="text-center mb-3">
+                        @if (Model.Card.IsPuzzle == true || Model.Card.IsSeries == true || Model.Card.IsIdentical == true)
+                        {
+                            <div class="text-center mb-3">
+                                @Model.Card.CardNumber - @Model.Card.NameOrig -
+                                @if (Model.Card.IsPuzzle)
+                                {
+                                    <i class="bi bi-puzzle mx-2" style="color:black"></i>
+                                    <div class="tooltip">
+                                        Puzzle
+                                        <span class="tooltiptext">It's a puzzle</span>
+                                    </div>
+                                }
+                                @if (Model.Card.IsSeries)
+                                {
+                                    <i class="bi bi-border-all mx-2"></i>
+                                }
+                                @if (Model.Card.IsIdentical)
+                                {
+                                    <i class="bi bi-back mx-2"></i>
+                                }
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="text-center mb-3">
+                                @Model.Card.CardNumber - @Model.Card.NameOrig
+                            </div>
+                        }
+                    </div>
+                    <div style="align-content:center">
+                        @if (Model.Card.ShwFrtImg == true)
+                        {
+                            @if (Model.Card.IsPuzzle)
+                            {
+                                @if (!string.IsNullOrEmpty(Model.Card.PuzzleFrtImg) || Model.Card.CardId != 0)
+                                {
+                                    <img src="@Model.Card.PuzzleFrtImg" alt="@Model.Card.CardNumber" width="100%" onerror="this.onerror=null; this.src='https://postcards.ruipinto.net/images/no-image-23499.png';" />
+                                }
+
+                            }
+                            else if (!string.IsNullOrEmpty(Model.Card.FrontImg) || Model.Card.CardId != 0)
+                            {
+                                <img src="@Model.Card.FrontImg" alt="@Model.Card.CardNumber" width="100%" onerror="this.onerror=null; this.src='https://postcards.ruipinto.net/images/no-image-23499.png';" />
+                            }
+                        }
+                    </div>
+                    <div style="align-content:center">
+                        @if (Model.Card.ShwBckImg == true)
+                        {
+                            @if (!string.IsNullOrEmpty(Model.Card.BackImg) || Model.Card.CardId != 0)
+                            {
+                                <img src="@Model.Card.BackImg" alt="@Model.Card.CardNumber" width="100%" onerror="this.onerror=null; this.src='https://postcards.ruipinto.net/images/no-image-23499.png';" />
+                            }
+                        }
+                    </div>
+                </div>
+                @if (details != 4)
+                {
+                    <div class="border-0 mt-3">
+                        <div class="row">
+                            <div class="py-2">
+                                <label asp-for="Card.CardNumber" class="ms-2 text-black-50"></label>
+                                <input asp-for="Card.CardNumber" class="form-control border-0 shadow text-black" disabled />
+                            </div>
+                            <div class="py-2">
+                                <label asp-for="Card.NameOrig" class="ms-2 text-black-50"></label>
+                                <textarea asp-for="Card.NameOrig" class="form-control border-0 shadow text-black" style="resize:vertical" disabled></textarea>
+                            </div>
+                            <div class="py-2">
+                                <label asp-for="Card.NameEn" class="ms-2 text-black-50"></label>
+                                <textarea asp-for="Card.NameEn" class="form-control border-0 shadow text-black" style="resize:vertical" disabled></textarea>
+                            </div>
+                            <div class="py-2">
+                                <label asp-for="Card.NamePt" class="ms-2 text-black-50"></label>
+                                <textarea asp-for="Card.NamePt" class="form-control border-0 shadow text-black" style="resize:vertical" disabled></textarea>
+                            </div>
+                        </div>
+                        <div class="row mt-3">
+                            <div class="form-check form-switch">
+                                <label asp-for="Card.IsPuzzle" class="form-check-label"></label>
+                                <input type="checkbox" asp-for="Card.IsPuzzle" class="form-check-input shadow m-1" disabled />
+                            </div>
+                            <div class="form-check form-switch">
+                                <label asp-for="Card.HasFrame" class="form-check-label"></label>
+                                <input type="checkbox" asp-for="Card.HasFrame" class="form-check-input shadow m-1" disabled />
+                            </div>
+                            <div class="form-check form-switch">
+                                <label asp-for="Card.IsSeries" class="form-check-label"></label>
+                                <input type="checkbox" asp-for="Card.IsSeries" class="form-check-input shadow m-1" disabled />
+                            </div>
+                            <div class="form-check form-switch">
+                                <label asp-for="Card.IsMultiview" class="form-check-label"></label>
+                                <input type="checkbox" asp-for="Card.IsMultiview" class="form-check-input shadow m-1" disabled />
+                            </div>
+                        </div>
+                        <div class="row mt-4">
+                            <div class="py-2">
+                                <label asp-for="Card.TotalPhotos" class="ms-2 text-black-50"></label>
+                                <input asp-for="Card.TotalPhotos" class="form-control border-0 shadow text-black" disabled />
+                            </div>
+                            <div class="py-2">
+                                <label asp-for="Card.WebPage" class="ms-2 text-black-50"></label>
+                                <input asp-for="Card.WebPage" class="form-control border-0 shadow text-black" disabled />
+                            </div>
+                            <div class="py-2">
+                                <label asp-for="Card.PrintYear" class="ms-2 text-black-50"></label>
+                                <input asp-for="Card.PrintYear" class="form-control border-0 shadow text-black" disabled />
+                            </div>
+                            <div class="py-2">
+                                <label asp-for="Card.PhotoYear" class="ms-2 text-black-50"></label>
+                                <input asp-for="Card.PhotoYear" class="form-control border-0 shadow text-black" disabled />
+                            </div>
+                            <div class="py-2">
+                                <label asp-for="Card.Barcode" class="ms-2 text-black-50"></label>
+                                <input asp-for="Card.Barcode" class="form-control border-0 shadow text-black" disabled />
+                            </div>
+                        </div>
+                        <div class="row mt-3">
+                            <div class="py-2">
+                                <label asp-for="Card.FrontText" class="ms-2 text-black-50"></label>
+                                <textarea asp-for="Card.FrontText" class="form-control border-0 shadow text-black" style="resize:vertical" disabled></textarea>
+                            </div>
+                            <div class="py-2">
+                                <label asp-for="Card.FrontColor" class="ms-2 text-black-50"></label>
+                                <textarea asp-for="Card.FrontColor" class="form-control border-0 shadow text-black" style="resize:vertical" disabled></textarea>
+                            </div>
+                        </div>
+                        <div class="row mt-3">
+                            <div class="py-2">
+                                <label asp-for="Card.BackText" class="ms-2 text-black-50"></label>
+                                <textarea asp-for="Card.BackText" class="form-control border-0 shadow text-black" style="resize:vertical" disabled></textarea>
+                            </div>
+                            <div class="py-2">
+                                <label asp-for="Card.BackColor" class="ms-2 text-black-50"></label>
+                                <textarea asp-for="Card.BackColor" class="form-control border-0 shadow text-black" style="resize:vertical" cols="80" disabled></textarea>
+                            </div>
+                        </div>
+                        <div class="row mt-3">
+                            <div class="py-2">
+                                <label asp-for="Card.OriginCountryId" class="ms-2 text-black-50"></label>
+                                <select asp-for="Card.OriginCountryId" asp-items="@Model.CountryList" class="form-control border-0 shadow" disabled>
+                                    <option disabled selected>-- Country --</option>
+                                </select>
+                            </div>
+                            <div class="py-2">
+                                <label asp-for="Card.PrintedCountryId" class="ms-2 text-black-50"></label>
+                                <select asp-for="Card.PrintedCountryId" asp-items="@Model.CountryList" class="form-control border-0 shadow" disabled>
+                                    <option disabled selected>-- Country --</option>
+                                </select>
+                            </div>
+                            <div class="py-2">
+                                <label asp-for="Card.CardBorderId" class="ms-2 text-black-50"></label>
+                                <select asp-for="Card.CardBorderId" asp-items="@Model.BorderList" class="form-control border-0 shadow" disabled>
+                                    <option disabled selected>-- Border --</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row mt-3">
+                            <div class="py-2">
+                                <label asp-for="Card.CardBrandId" class="ms-2 text-black-50"></label>
+                                <select asp-for="Card.CardBrandId" asp-items="@Model.BrandList" class="form-control border-0 shadow" disabled>
+                                    <option disabled selected>-- Publisher --</option>
+                                </select>
+                            </div>
+                            <div class="py-2">
+                                <label asp-for="Card.CardColorId" class="ms-2 text-black-50"></label>
+                                <select asp-for="Card.CardColorId" asp-items="@Model.ColorationList" class="form-control border-0 shadow" disabled>
+                                    <option disabled selected>-- Coloration --</option>
+                                </select>
+                            </div>
+                            <div class="py-2">
+                                <label asp-for="Card.CardSizeId" class="ms-2 text-black-50"></label>
+                                <select asp-for="Card.CardSizeId" asp-items="@Model.SizeList" class="form-control border-0 shadow" disabled>
+                                    <option disabled selected>-- Size --</option>
+                                </select>
+                            </div>
+                            <div class="py-2">
+                                <label asp-for="Card.Dimensions" class="ms-2 text-black-50"></label>
+                                <input asp-for="Card.Dimensions" class="form-control border-0 shadow text-black" disabled />
+                            </div>
+                        </div>
+                        <div class="row mt-3">
+                            <div class="py-2">
+                                <label asp-for="Card.CardShapeId" class="ms-2 text-black-50"></label>
+                                <select asp-for="Card.CardShapeId" asp-items="@Model.ShapeList" class="form-control border-0 shadow" disabled>
+                                    <option disabled selected>-- Shape --</option>
+                                </select>
+                            </div>
+                            <div class="py-2">
+                                <label asp-for="Card.CardMatId" class="ms-2 text-black-50"></label>
+                                <select asp-for="Card.CardMatId" asp-items="@Model.MaterialList" class="form-control border-0 shadow" disabled>
+                                    <option disabled selected>-- Material --</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row mt-3">
+                            <div class="py-2">
+                                <label asp-for="Card.CardDesc" class="ms-2 text-black-50"></label>
+                                <textarea asp-for="Card.CardDesc" class="form-control border-0 shadow text-black" style="resize:vertical" disabled></textarea>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+

@@ -1,0 +1,112 @@
+﻿@model CardIdentDetailsVM
+
+@{
+    int details = Convert.ToInt32(ViewBag.Details);
+    string numberCard = Model.Card1.CardNumber + " / " + Model.Card2.CardNumber;
+}
+
+<div class="card shadow border-0 mt-4">
+    <div class="card-header bg-secondary bg-gradient ml-0 py-3">
+        <div class="row">
+            <div class="col-12 text-center">
+                <h3 class="text-white py-2">Identical postcards details</h3>
+            </div>
+        </div>
+    </div>
+    <div class="card-body p-4">
+        <input asp-for="CardIdent.IdentId" hidden />
+        <input asp-for="Card1.FrontImg" hidden />
+        <input asp-for="Card1.BackImg" hidden />
+        <input asp-for="Card2.FrontImg" hidden />
+        <input asp-for="Card2.BackImg" hidden />
+        <input asp-for="Card1.PuzzleFrtImg" hidden />
+        <input asp-for="Card2.PuzzleFrtImg" hidden />
+        <div class="row">
+            <div class="border p-3" style="width:100%">
+                <div class="text-center">
+                    <a asp-area="Customer" asp-controller="Home" asp-action="Identicals" class="btn btn-outline-info form-control">Go back</a>
+                </div>
+                <div class="row mt-4">
+                    <div class="row mb-3">
+                        @if (Model.Card1.IsPuzzle == true || Model.Card1.IsSeries == true || Model.Card1.IsIdentical == true || Model.Card2.IsPuzzle == true || Model.Card2.IsSeries == true || Model.Card2.IsIdentical == true)
+                            {
+                                <div class="text-center" style="text-align:center;">
+                                    @numberCard
+                                    <p>@Model.Card1.NameOrig</p>
+                                </div>
+                            }
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="text-center mb-3">
+                        @if (Model.Card1.ShwFrtImg == true)
+                        {
+                            @if (Model.Card1.IsPuzzle)
+                            {
+                                @if (!string.IsNullOrEmpty(Model.Card1.PuzzleFrtImg) || Model.Card1.CardId != 0)
+                                {
+                                    <img src="@Model.Card1.PuzzleFrtImg" alt="@Model.Card1.CardNumber" width="50%" class="img-fluid" />
+                                }
+
+                            }
+                            else if (!string.IsNullOrEmpty(Model.Card1.FrontImg) || Model.Card1.CardId != 0)
+                            {
+                                <img src="@Model.Card1.FrontImg" alt="@Model.Card1.CardNumber" width="50%" class="img-fluid" />
+                            }
+                        }
+                    </div>
+                    <div class="text-center">
+                        @if (Model.Card2.ShwFrtImg == true)
+                        {
+                            @if (Model.Card2.IsPuzzle)
+                            {
+                                @if (!string.IsNullOrEmpty(Model.Card2.PuzzleFrtImg) || Model.Card2.CardId != 0)
+                                {
+                                    <img src="@Model.Card2.PuzzleFrtImg" alt="@Model.Card2.CardNumber" width="50%" class="img-fluid" />
+                                }
+
+                            }
+                            else if (!string.IsNullOrEmpty(Model.Card2.FrontImg) || Model.Card2.CardId != 0)
+                            {
+                                <img src="@Model.Card2.FrontImg" alt="@Model.Card2.CardNumber" width="50%" class="img-fluid" />
+                            }
+                        }
+                    </div>
+                </div>
+                <div class="text-center mt-1 mb-4">
+                    @if(Model.CardIdent.DescFrtIdentEn != null)
+                    {
+                        @Model.CardIdent.DescFrtIdent
+                    }
+                </div>
+                <div class="row mt-4">
+                    <div class="text-center mb-3">
+                        @if (Model.Card1.ShwBckImg == true)
+                        {
+                            @if (!string.IsNullOrEmpty(Model.Card1.BackImg) || Model.Card1.CardId != 0)
+                            {
+                                <img src="@Model.Card1.BackImg" alt="@Model.Card1.CardNumber" width="50%" class="img-fluid" />
+                            }
+                        }
+                    </div>
+                    <div class="text-center">
+                        @if (Model.Card2.ShwBckImg == true)
+                        {
+                            @if (!string.IsNullOrEmpty(Model.Card2.BackImg) || Model.Card2.CardId != 0)
+                            {
+                                <img src="@Model.Card2.BackImg" alt="@Model.Card2.CardNumber" width="50%" class="img-fluid" />
+                            }
+                        }
+                    </div>
+                    <div class="text-center mt-1 mb-4">
+                        @if (Model.CardIdent.DescBckIdentEn != null)
+                        {
+                            @Model.CardIdent.DescBckIdent
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

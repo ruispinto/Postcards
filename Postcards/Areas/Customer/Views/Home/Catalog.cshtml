@@ -1,0 +1,134 @@
+﻿@model List<Card>
+
+@{
+    int nextPage = Convert.ToInt32(ViewBag.PageNumber) + 1;
+    int previousPage = Convert.ToInt32(ViewBag.PageNumber) - 1;
+    int totalRecords = Convert.ToInt32(ViewBag.TotalRecords);
+}
+
+
+<div class="card shadow border-0 mt-4">
+    <div class="card-header bg-secondary bg-gradient ml-0 py-3">
+        <div class="row">
+            <div class="col-12 text-center">
+                <h3 class="text-white py-2">Postcards Catalog</h3>
+            </div>
+        </div>
+    </div>
+</div>
+
+<form method="get" asp-area="Customer" , asp-controller="Home" , asp-action="Catalog" , asp-route-searchItems="">
+    <div class="container mt-5">
+        <div class="row">
+            <div class="col-12 col-md-5 d-flex">
+                <input type="text" id="searchItems" class="form-control" name="searchItems" placeholder="Search text" value="@ViewBag.SearchItems" />
+                <button type="submit" class="btn btn-outline-secondary ms-3"><i class="bi bi-search"></i></button>
+            </div>
+            <div class="col-12 col-md-5 d-flex text-center mt-2 mt-md-0">
+                @if(totalRecords == 1)
+                {
+                    <label style="vertical-align:middle">@totalRecords postcard found</label>
+                }
+                else
+                {
+                    <label style="vertical-align:middle">@totalRecords postcards found</label>
+                }
+            </div>
+            <div class="col-12 col-md-1 d-flex text-end mt-2 mt-md-0">
+                <a asp-area="Customer" asp-controller="Home" asp-action="Catalog" class="btn btn-outline-secondary" asp-route-sortBy="Number" asp-route-sortDirection="Asc" asp-route-searchItems="@ViewBag.SearchItems"><i class="bi bi-arrow-up"></i></a>
+                <a asp-area="Customer" asp-controller="Home" asp-action="Catalog" class="btn btn-outline-secondary" asp-route-sortBy="Number" asp-route-sortDirection="Desc" asp-route-searchItems="@ViewBag.SearchItems"><i class="bi bi-arrow-down"></i></a>
+            </div>
+        </div>
+    </div>
+</form>
+
+
+@if (Model != null && Model.Any())
+{
+    <div class="p-4">
+        <div class="row">
+            @foreach (var card in Model)
+            {
+                <div class="card shadow border-0" style="max-width:19.75rem;max-height:14rem;">
+                    <div style="max-height:12rem;">
+                        @if (card.IsVisible == true)
+                        {
+                            @if (card.ShwFrtImg == true)
+                            {
+                                @if (card.FrontOrientId == 1)
+                                {
+                                    <a asp-area="Customer" asp-controller="Home" asp-action="CardDetail" asp-route-id="@card.CardId" asp-route-details="3" class="btn form-control">
+                                        <img src="@card.FrontImg" width="100%" style="max-height:11rem" title="@card.CardNumber
+@card.Number"
+                                            onerror="this.onerror=null; this.src='https://postcards.ruipinto.net/images/no-image-23499.png';" />
+                                    </a>
+                                }
+                                else if (card.FrontOrientId > 1)
+                                {
+                                    <a asp-area="Customer" asp-controller="Home" asp-action="CardDetail" asp-route-id="@card.CardId" asp-route-details="3" class="btn form-control">
+                                        <img src="@card.FrontImg" style="max-height:11rem" title="@card.CardNumber
+@card.Number"
+                                             onerror="this.onerror=null; this.src='https://postcards.ruipinto.net/images/no-image-23499.png';" />
+                                    </a>
+                                }
+                            }
+                        }
+                    </div>
+                    @if (card.IsPuzzle == true || card.IsSeries == true || card.IsIdentical == true)
+                    {
+                        @if (card.IsPuzzle)
+                        {
+                            <a asp-area="Customer" asp-controller="Home" asp-action="CardDetail" asp-route-id="@card.CardId" asp-route-details="3" class="btn form-control">                            
+                                <i class="bi bi-puzzle m-2"></i>
+                            </a>
+                        }
+                        @* @if (card.IsSeries)
+                        {
+                            <a asp-area="Customer" asp-controller="Home" asp-action="Identicals" asp-route-id="@card.CardId" asp-route-details="3" class="btn form-control">                            
+                                <i class="bi bi-border-all m-2"></i>
+                            </a>
+                        } *@
+                        @if (card.IsIdentical)
+                        {
+                            <a asp-area="Customer" asp-controller="Home" asp-action="CardDetail" asp-route-id="@card.CardId" asp-route-details="4" class="btn form-control">
+                                <i class="bi bi-back m-2"></i>
+                            </a>
+                        }
+                    }
+                </div>
+            }
+        </div>
+        <div class="mt-5">
+            <ul class="pagination">
+                <li class="page-item">
+                    <a class="page-link" asp-area="Customer" asp-controller="Home" asp-action="Catalog" asp-route-pageNumber="@previousPage" asp-route-sortBy="Number" asp-route-sortDirection="@ViewBag.SortDirection" asp-route-searchItems="@ViewBag.SearchItems">Previous</a>
+                </li>
+                @for (int i = 1; i <= ViewBag.TotalPages; i++)
+                {
+                    @if (i == ViewBag.PageNumber)
+                    {
+                        <li class="page-item">
+                            <a class="page-link active" asp-area="Customer" asp-controller="Home" asp-action="Catalog" asp-route-pageNumber="@i" asp-route-sortBy="Number" asp-route-sortDirection="@ViewBag.SortDirection" asp-route-searchItems="@ViewBag.SearchItems">@i</a>
+                        </li>
+                    }
+                    else
+                    {
+                        <li class="page-item">
+                            <a class="page-link" asp-area="Customer" asp-controller="Home" asp-action="Catalog" asp-route-pageNumber="@i" asp-route-sortBy="Number" asp-route-sortDirection="@ViewBag.SortDirection" asp-route-searchItems="@ViewBag.SearchItems">@i</a>
+                        </li>
+                    }
+                }
+                <li class="page-item">
+                    <a class="page-link" asp-area="Customer" asp-controller="Home" asp-action="Catalog" asp-route-pageNumber="@nextPage" asp-route-sortBy="Number" asp-route-sortDirection="@ViewBag.SortDirection" asp-route-searchItems="@ViewBag.SearchItems">Next</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+}
+else
+{
+    <div class="p-4">
+        <p>No results were found.</p>
+    </div>
+}
+
