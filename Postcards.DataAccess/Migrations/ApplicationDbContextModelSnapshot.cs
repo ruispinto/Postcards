@@ -229,6 +229,61 @@ namespace Postcards.DataAccess.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
+            modelBuilder.Entity("Postcards.Models.AppUseInfo", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("AuthProvider")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Browser")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("DeviceType")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("IPAddress")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("IsTwoFactorUsed")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("LoginResult")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("LoginTimeUTC")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("OperatingSystem")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("UserAgent")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("UserName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("AppUseInfo");
+                });
+
             modelBuilder.Entity("Postcards.Models.Border", b =>
                 {
                     b.Property<int>("BorderId")
@@ -366,6 +421,7 @@ namespace Postcards.DataAccess.Migrations
                         .HasColumnType("int");
 
                     b.Property<string>("CardTags")
+                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Dimensions")
@@ -469,10 +525,8 @@ namespace Postcards.DataAccess.Migrations
                     b.Property<bool>("ShwFrtImg")
                         .HasColumnType("bit");
 
-                    b.Property<string>("TotalPhotos")
-                        .IsRequired()
-                        .HasMaxLength(4)
-                        .HasColumnType("nvarchar(4)");
+                    b.Property<int>("TotalPhotos")
+                        .HasColumnType("int");
 
                     b.Property<string>("WebPage")
                         .IsRequired()
@@ -539,6 +593,62 @@ namespace Postcards.DataAccess.Migrations
                     b.ToTable("CardIdents");
                 });
 
+            modelBuilder.Entity("Postcards.Models.CardPuzzle", b =>
+                {
+                    b.Property<int>("PuzzleId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("PuzzleId"));
+
+                    b.Property<string>("BackImg")
+                        .IsRequired()
+                        .HasMaxLength(120)
+                        .HasColumnType("nvarchar(120)");
+
+                    b.Property<string>("FrontImg")
+                        .IsRequired()
+                        .HasMaxLength(120)
+                        .HasColumnType("nvarchar(120)");
+
+                    b.Property<string>("NameEn")
+                        .IsRequired()
+                        .HasMaxLength(250)
+                        .HasColumnType("nvarchar(250)");
+
+                    b.Property<string>("NameOrig")
+                        .IsRequired()
+                        .HasMaxLength(250)
+                        .HasColumnType("nvarchar(250)");
+
+                    b.Property<string>("NamePt")
+                        .IsRequired()
+                        .HasMaxLength(250)
+                        .HasColumnType("nvarchar(250)");
+
+                    b.Property<int>("PuzzleCardId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("PuzzleDesc")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("PuzzleNumber")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("ShwBckImg")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("ShwFrtImg")
+                        .HasColumnType("bit");
+
+                    b.HasKey("PuzzleId");
+
+                    b.HasIndex("PuzzleCardId");
+
+                    b.ToTable("CardPuzzles");
+                });
+
             modelBuilder.Entity("Postcards.Models.Coloration", b =>
                 {
                     b.Property<int>("ColorId")
@@ -571,7 +681,7 @@ namespace Postcards.DataAccess.Migrations
                         new
                         {
                             ColorId = 2,
-                            Name = "Preto e Branco",
+                            Name = "Preto & Branco",
                             NameEn = "Black & White"
                         },
                         new
@@ -669,7 +779,7 @@ namespace Postcards.DataAccess.Migrations
                         new
                         {
                             MatId = 4,
-                            Name = "Papel/Cartão",
+                            Name = "Papel/Cardtão",
                             NameEn = "Paper/Cardboard"
                         },
                         new
@@ -744,45 +854,52 @@ namespace Postcards.DataAccess.Migrations
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("SerieId"));
 
                     b.Property<string>("BackColor")
+                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("BackImg")
+                        .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
 
-                    b.Property<int?>("BackOrientId")
+                    b.Property<int>("BackOrientId")
                         .HasColumnType("int");
 
                     b.Property<string>("BackText")
+                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Barcode")
+                        .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
 
                     b.Property<string>("FrontColor")
+                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("FrontImg")
+                        .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
 
-                    b.Property<int?>("FrontOrientId")
+                    b.Property<int>("FrontOrientId")
                         .HasColumnType("int");
 
                     b.Property<string>("FrontText")
+                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<bool?>("HasFrame")
+                    b.Property<bool>("HasFrame")
                         .HasColumnType("bit");
 
-                    b.Property<bool?>("IsIdentical")
+                    b.Property<bool>("IsIdentical")
                         .HasColumnType("bit");
 
-                    b.Property<bool?>("IsMultiview")
+                    b.Property<bool>("IsMultiview")
                         .HasColumnType("bit");
 
-                    b.Property<bool?>("IsScan")
+                    b.Property<bool>("IsScan")
                         .HasColumnType("bit");
 
                     b.Property<string>("NameEn")
@@ -796,33 +913,37 @@ namespace Postcards.DataAccess.Migrations
                         .HasColumnType("nvarchar(250)");
 
                     b.Property<string>("NamePt")
+                        .IsRequired()
                         .HasMaxLength(250)
                         .HasColumnType("nvarchar(250)");
 
-                    b.Property<int?>("OriginCountryId")
+                    b.Property<int>("OriginCountryId")
                         .HasColumnType("int");
 
                     b.Property<string>("PhotoYear")
+                        .IsRequired()
                         .HasMaxLength(4)
                         .HasColumnType("nvarchar(4)");
 
                     b.Property<string>("PrintYear")
+                        .IsRequired()
                         .HasMaxLength(4)
                         .HasColumnType("nvarchar(4)");
 
                     b.Property<DateTime>("RegTime")
                         .HasColumnType("datetime2");
 
-                    b.Property<int?>("SerieCardId")
+                    b.Property<int>("SerieCardId")
                         .HasColumnType("int");
 
-                    b.Property<int?>("SerieColorId")
+                    b.Property<int>("SerieColorId")
                         .HasColumnType("int");
 
-                    b.Property<string>("SerieDate")
-                        .HasColumnType("nvarchar(max)");
+                    b.Property<DateOnly>("SerieDate")
+                        .HasColumnType("date");
 
                     b.Property<string>("SerieDesc")
+                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("SerieNumber")
@@ -831,19 +952,20 @@ namespace Postcards.DataAccess.Migrations
                         .HasColumnType("nvarchar(4)");
 
                     b.Property<string>("SerieTags")
+                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<bool?>("ShwBckImg")
+                    b.Property<bool>("ShwBckImg")
                         .HasColumnType("bit");
 
-                    b.Property<bool?>("ShwFrtImg")
+                    b.Property<bool>("ShwFrtImg")
                         .HasColumnType("bit");
 
-                    b.Property<string>("TotalPhotos")
-                        .HasMaxLength(4)
-                        .HasColumnType("nvarchar(4)");
+                    b.Property<int>("TotalPhotos")
+                        .HasColumnType("int");
 
                     b.Property<string>("WebPage")
+                        .IsRequired()
                         .HasMaxLength(150)
                         .HasColumnType("nvarchar(150)");
 
@@ -906,7 +1028,7 @@ namespace Postcards.DataAccess.Migrations
                         new
                         {
                             ShapeId = 4,
-                            Name = "Flor",
+                            Name = "Flôr",
                             NameEn = "Flower"
                         },
                         new
@@ -978,6 +1100,63 @@ namespace Postcards.DataAccess.Migrations
                         });
                 });
 
+            modelBuilder.Entity("Postcards.Models.UserCollection", b =>
+                {
+                    b.Property<int>("ColId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ColId"));
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("IsFav")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("QtyOwned")
+                        .HasColumnType("int");
+
+                    b.Property<DateOnly>("TransactDate")
+                        .HasColumnType("date");
+
+                    b.Property<string>("TransactPlace")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<int>("TransactType")
+                        .HasColumnType("int");
+
+                    b.Property<double>("TransactValue")
+                        .HasColumnType("float");
+
+                    b.Property<int>("UserCardId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("UserChoosing")
+                        .HasColumnType("int");
+
+                    b.Property<string>("UserCollectorId")
+                        .IsRequired()
+                        .HasMaxLength(450)
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<int>("UserCountryId")
+                        .HasColumnType("int");
+
+                    b.HasKey("ColId");
+
+                    b.HasIndex("UserCardId");
+
+                    b.HasIndex("UserCollectorId");
+
+                    b.HasIndex("UserCountryId");
+
+                    b.ToTable("UserCollections");
+                });
+
             modelBuilder.Entity("Postcards.Models.ApplicationUser", b =>
                 {
                     b.HasBaseType("Microsoft.AspNetCore.Identity.IdentityUser");
@@ -1039,6 +1218,17 @@ namespace Postcards.DataAccess.Migrations
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("Postcards.Models.AppUseInfo", b =>
+                {
+                    b.HasOne("Postcards.Models.ApplicationUser", "ApplicationUser")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("ApplicationUser");
                 });
 
             modelBuilder.Entity("Postcards.Models.Brand", b =>
@@ -1148,27 +1338,48 @@ namespace Postcards.DataAccess.Migrations
                     b.Navigation("Card2");
                 });
 
+            modelBuilder.Entity("Postcards.Models.CardPuzzle", b =>
+                {
+                    b.HasOne("Postcards.Models.Card", "Card")
+                        .WithMany()
+                        .HasForeignKey("PuzzleCardId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Card");
+                });
+
             modelBuilder.Entity("Postcards.Models.Serie", b =>
                 {
                     b.HasOne("Postcards.Models.Orientation", "Orientation2")
                         .WithMany()
-                        .HasForeignKey("BackOrientId");
+                        .HasForeignKey("BackOrientId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.HasOne("Postcards.Models.Orientation", "Orientation1")
                         .WithMany()
-                        .HasForeignKey("FrontOrientId");
+                        .HasForeignKey("FrontOrientId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.HasOne("Postcards.Models.Country", "Country")
                         .WithMany()
-                        .HasForeignKey("OriginCountryId");
+                        .HasForeignKey("OriginCountryId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.HasOne("Postcards.Models.Card", "Card")
                         .WithMany()
-                        .HasForeignKey("SerieCardId");
+                        .HasForeignKey("SerieCardId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.HasOne("Postcards.Models.Coloration", "Coloration")
                         .WithMany()
-                        .HasForeignKey("SerieColorId");
+                        .HasForeignKey("SerieColorId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.Navigation("Card");
 
@@ -1179,6 +1390,33 @@ namespace Postcards.DataAccess.Migrations
                     b.Navigation("Orientation1");
 
                     b.Navigation("Orientation2");
+                });
+
+            modelBuilder.Entity("Postcards.Models.UserCollection", b =>
+                {
+                    b.HasOne("Postcards.Models.Card", "Card")
+                        .WithMany()
+                        .HasForeignKey("UserCardId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Postcards.Models.ApplicationUser", "ApplicationUser")
+                        .WithMany()
+                        .HasForeignKey("UserCollectorId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Postcards.Models.Country", "Country")
+                        .WithMany()
+                        .HasForeignKey("UserCountryId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("ApplicationUser");
+
+                    b.Navigation("Card");
+
+                    b.Navigation("Country");
                 });
 #pragma warning restore 612, 618
         }

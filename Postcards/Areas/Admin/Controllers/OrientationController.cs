@@ -50,12 +50,12 @@ namespace Postcards.Areas.Admin.Controllers
             if (obj.OrientId == 0)
             {
                 _unitOfWork.Orientation.Add(obj);
-                TempData["success"] = "Orientation created successfully";
+                TempData["success"] = @Postcards.Utility.Resources.Resource.ManageOrientMenu + " " + @Postcards.Utility.Resources.Resource.UpsertAddedSuccess;
             }
             else
             {
                 _unitOfWork.Orientation.Update(obj);
-                TempData["success"] = "Orientation updated successfully";
+                TempData["success"] = @Postcards.Utility.Resources.Resource.ManageOrientMenu + " " + @Postcards.Utility.Resources.Resource.UpsertEditedSuccess;
             }
             _unitOfWork.Save();
             return RedirectToAction("Index", "Orientation");
@@ -87,7 +87,7 @@ namespace Postcards.Areas.Admin.Controllers
             }
             _unitOfWork.Orientation.Remove(objFromDb);
             _unitOfWork.Save();
-            TempData["success"] = "Orientation deleted successfully";
+            TempData["success"] = @Postcards.Utility.Resources.Resource.ManageOrientMenu + " " + @Postcards.Utility.Resources.Resource.DeletedSuccess;
             return RedirectToAction("Index", "Orientation");
         }
 

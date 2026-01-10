@@ -4,7 +4,9 @@
     <div class="card-header bg-secondary bg-gradient ml-0 py-3">
         <div class="row">
             <div class="col-12 text-center">
-                <h3 class="text-white py-2">Delete postcard</h3>
+                <h3 class="text-white py-2">
+                    @Postcards.Utility.Resources.Resource.ButtonDelete @Postcards.Utility.Resources.Resource.UpsertCardTitle.ToLower()
+                </h3>
             </div>
         </div>
     </div>
@@ -21,207 +23,217 @@
                             <div class="row">
                                 <div class="form-floating py-2 col-3">
                                     <input asp-for="Card.CardNumber" class="form-control border-0 shadow" disabled />
-                                    <label asp-for="Card.CardNumber" class="ms-2"></label>
+                                    <label asp-for="Card.CardNumber" class="ms-2">@Postcards.Utility.Resources.Resource.TableCardCol1</label>
                                 </div>
                             </div>
                             <div class="row py-3">
                                 <div class="form-floating py-2 col-12">
                                     <input asp-for="Card.NameOrig" class="form-control border-0 shadow" disabled />
-                                    <label asp-for="Card.NameOrig" class="ms-2"></label>
-                                </div>
-                            </div>
-                            <div class="row py-3">
-                                <div class="form-floating py-2 col-12">
-                                    <input asp-for="Card.NameEn" class="form-control border-0 shadow" disabled />
-                                    <label asp-for="Card.NameEn" class="ms-2"></label>
+                                    <label asp-for="Card.NameOrig" class="ms-2">@Postcards.Utility.Resources.Resource.TableCardCol2</label>
                                 </div>
                             </div>
                             <div class="row py-3">
                                 <div class="form-floating py-2 col-12">
                                     <input asp-for="Card.NamePt" class="form-control border-0 shadow" disabled />
-                                    <label asp-for="Card.NamePt" class="ms-2"></label>
+                                    <label asp-for="Card.NamePt" class="ms-2">@Postcards.Utility.Resources.Resource.TableCardCol3</label>
+                                </div>
+                            </div>
+                            <div class="row py-3">
+                                <div class="form-floating py-2 col-12">
+                                    <input asp-for="Card.NameEn" class="form-control border-0 shadow" disabled />
+                                    <label asp-for="Card.NameEn" class="ms-2">@Postcards.Utility.Resources.Resource.TableCardCol4</label>
                                 </div>
                             </div>
                             <div class="row py-3">
                                 <div class="form-check col-2">
-                                    <label asp-for="Card.IsActive" class="form-check-label"></label>
+                                    <label asp-for="Card.IsActive" class="form-check-label">@Postcards.Utility.Resources.Resource.TableCardCol5</label>
                                     <input type="checkbox" asp-for="Card.IsActive" class="form-check-input shadow m-1" disabled />
                                 </div>
                                 <div class="form-check col-2">
-                                    <label asp-for="Card.IsVisible" class="form-check-label"></label>
+                                    <label asp-for="Card.IsVisible" class="form-check-label">@Postcards.Utility.Resources.Resource.TableCardCol6</label>
                                     <input type="checkbox" asp-for="Card.IsVisible" class="form-check-input shadow m-1" disabled />
                                 </div>
                                 <div class="form-check col-2">
-                                    <label asp-for="Card.IsFav" class="form-check-label"></label>
+                                    <label asp-for="Card.IsFav" class="form-check-label">@Postcards.Utility.Resources.Resource.TableCardCol7</label>
                                     <input type="checkbox" asp-for="Card.IsFav" class="form-check-input shadow m-1" disabled />
                                 </div>
                                 <div class="form-check col-2">
-                                    <label asp-for="Card.IsScan" class="form-check-label"></label>
+                                    <label asp-for="Card.IsScan" class="form-check-label">@Postcards.Utility.Resources.Resource.TableCardCol8</label>
                                     <input type="checkbox" asp-for="Card.IsScan" class="form-check-input shadow m-1" disabled />
                                 </div>
                             </div>
                             <div class="row mt-3">
                                 <div class="form-check col-2">
-                                    <label asp-for="Card.IsPuzzle" class="form-check-label"></label>
+                                    <label asp-for="Card.IsPuzzle" class="form-check-label">@Postcards.Utility.Resources.Resource.TableCardCol14</label>
                                     <input type="checkbox" asp-for="Card.IsPuzzle" class="form-check-input shadow m-1" disabled />
                                 </div>
                                 <div class="form-check col-2">
-                                    <label asp-for="Card.HasFrame" class="form-check-label"></label>
+                                    <label asp-for="Card.HasFrame" class="form-check-label">@Postcards.Utility.Resources.Resource.TableCardCol17</label>
                                     <input type="checkbox" asp-for="Card.HasFrame" class="form-check-input shadow m-1" disabled />
                                 </div>
                                 <div class="form-check col-2">
-                                    <label asp-for="Card.IsSeries" class="form-check-label"></label>
+                                    <label asp-for="Card.IsSeries" class="form-check-label">@Postcards.Utility.Resources.Resource.TableCardCol13</label>
                                     <input type="checkbox" asp-for="Card.IsSeries" class="form-check-input shadow m-1" disabled />
                                 </div>
                                 <div class="form-check col-2">
-                                    <label asp-for="Card.IsMultiview" class="form-check-label"></label>
+                                    <label asp-for="Card.IsMultiview" class="form-check-label">@Postcards.Utility.Resources.Resource.TableCardCol11</label>
                                     <input type="checkbox" asp-for="Card.IsMultiview" class="form-check-input shadow m-1" disabled />
                                 </div>
                             </div>
                             <div class="row mt-4">
                                 <div class="form-floating py-2 col-2">
                                     <input asp-for="Card.TotalPhotos" class="form-control border-0 shadow" disabled />
-                                    <label asp-for="Card.TotalPhotos" class="ms-2"></label>
+                                    <label asp-for="Card.TotalPhotos" class="ms-2">@Postcards.Utility.Resources.Resource.TableCardCol12</label>
                                 </div>
                                 <div class="form-floating py-2 col-3">
                                     <input asp-for="Card.WebPage" class="form-control border-0 shadow" disabled />
-                                    <label asp-for="Card.WebPage" class="ms-2"></label>
+                                    <label asp-for="Card.WebPage" class="ms-2">@Postcards.Utility.Resources.Resource.TableCardCol23</label>
                                 </div>
                                 <div class="form-floating py-2 col-2">
                                     <input asp-for="Card.PrintYear" class="form-control border-0 shadow" disabled />
-                                    <label asp-for="Card.PrintYear" class="ms-2"></label>
+                                    <label asp-for="Card.PrintYear" class="ms-2">@Postcards.Utility.Resources.Resource.TableCardCol9</label>
                                 </div>
                                 <div class="form-floating py-2 col-2">
                                     <input asp-for="Card.PhotoYear" class="form-control border-0 shadow" disabled />
-                                    <label asp-for="Card.PhotoYear" class="ms-2"></label>
+                                    <label asp-for="Card.PhotoYear" class="ms-2">@Postcards.Utility.Resources.Resource.TableCardCol10</label>
                                 </div>
                                 <div class="form-floating py-2 col-3">
                                     <input asp-for="Card.Barcode" class="form-control border-0 shadow" disabled />
-                                    <label asp-for="Card.Barcode" class="ms-2"></label>
+                                    <label asp-for="Card.Barcode" class="ms-2">@Postcards.Utility.Resources.Resource.TableCardCol16</label>
                                 </div>
                             </div>
                             <div class="row mt-3">
                                 <div class="form-floating py-2 col-6">
                                     <textarea asp-for="Card.FrontText" class="form-control border-0 shadow" disabled></textarea>
-                                    <label asp-for="Card.FrontText" class="ms-2"></label>
+                                    <label asp-for="Card.FrontText" class="ms-2">@Postcards.Utility.Resources.Resource.TableCardCol19</label>
                                 </div>
                                 <div class="form-floating py-2 col-6">
                                     <input asp-for="Card.FrontColor" class="form-control border-0 shadow" disabled />
-                                    <label asp-for="Card.FrontColor" class="ms-2"></label>
+                                    <label asp-for="Card.FrontColor" class="ms-2">@Postcards.Utility.Resources.Resource.TableCardCol20</label>
                                 </div>
                             </div>
                             <div class="row mt-3">
                                 <div class="form-floating py-2 col-6">
                                     <input asp-for="Card.BackText" class="form-control border-0 shadow" disabled />
-                                    <label asp-for="Card.BackText" class="ms-2"></label>
+                                    <label asp-for="Card.BackText" class="ms-2">@Postcards.Utility.Resources.Resource.TableCardCol21</label>
                                 </div>
                                 <div class="form-floating py-2 col-6">
                                     <input asp-for="Card.BackColor" class="form-control border-0 shadow" disabled />
-                                    <label asp-for="Card.BackColor" class="ms-2"></label>
+                                    <label asp-for="Card.BackColor" class="ms-2">@Postcards.Utility.Resources.Resource.TableCardCol22</label>
                                 </div>
                             </div>
                             <div class="row mt-3">
                                 <div class="form-floating py-2 col-4">
                                     <select asp-for="Card.OriginCountryId" asp-items="@Model.CountryList" class="form-control border-0 shadow" disabled>
-                                        <option disabled selected>-- País (imagem) --</option>
+                                        <option disabled selected>@Postcards.Utility.Resources.Resource.TableCardCol44</option>
                                     </select>
-                                    <label asp-for="Card.OriginCountryId" class="ms-2"></label>
+                                    <label asp-for="Card.OriginCountryId" class="ms-2">@Postcards.Utility.Resources.Resource.TableCardCol30</label>
                                 </div>
                                 <div class="form-floating py-2 col-4">
                                     <select asp-for="Card.PrintedCountryId" asp-items="@Model.CountryList" class="form-control border-0 shadow" disabled>
-                                        <option disabled selected>-- País (impressão) --</option>
+                                        <option disabled selected>@Postcards.Utility.Resources.Resource.TableCardCol44</option>
                                     </select>
-                                    <label asp-for="Card.PrintedCountryId" class="ms-2"></label>
+                                    <label asp-for="Card.PrintedCountryId" class="ms-2">@Postcards.Utility.Resources.Resource.TableCardCol31</label>
                                 </div>
                                 <div class="form-floating py-2 col-4">
                                     <select asp-for="Card.CardBorderId" asp-items="@Model.BorderList" class="form-control border-0 shadow" disabled>
-                                        <option disabled selected>-- Rebordo --</option>
+                                        <option disabled selected>@Postcards.Utility.Resources.Resource.TableCardCol45</option>
                                     </select>
-                                    <label asp-for="Card.CardBorderId" class="ms-2"></label>
+                                    <label asp-for="Card.CardBorderId" class="ms-2">@Postcards.Utility.Resources.Resource.TableCardCol37</label>
                                 </div>
                             </div>
                             <div class="row mt-3">
                                 <div class="form-floating py-2 col-4">
                                     <select asp-for="Card.CardBrandId" asp-items="@Model.BrandList" class="form-control border-0 shadow" disabled>
-                                        <option disabled selected>-- Editora --</option>
+                                        <option disabled selected>@Postcards.Utility.Resources.Resource.TableCardCol46</option>
                                     </select>
-                                    <label asp-for="Card.CardBrandId" class="ms-2"></label>
+                                    <label asp-for="Card.CardBrandId" class="ms-2">@Postcards.Utility.Resources.Resource.TableCardCol32</label>
                                 </div>
                                 <div class="form-floating py-2 col-4">
                                     <select asp-for="Card.CardColorId" asp-items="@Model.ColorationList" class="form-control border-0 shadow" disabled>
-                                        <option disabled selected>-- Coloração --</option>
+                                        <option disabled selected>@Postcards.Utility.Resources.Resource.TableCardCol47</option>
                                     </select>
-                                    <label asp-for="Card.CardColorId" class="ms-2"></label>
+                                    <label asp-for="Card.CardColorId" class="ms-2">@Postcards.Utility.Resources.Resource.TableCardCol33</label>
                                 </div>
                                 <div class="form-floating py-2 col-4">
                                     <select asp-for="Card.CardSizeId" asp-items="@Model.SizeList" class="form-control border-0 shadow" disabled>
-                                        <option disabled selected>-- Tamanho --</option>
+                                        <option disabled selected>@Postcards.Utility.Resources.Resource.TableCardCol48</option>
                                     </select>
-                                    <label asp-for="Card.CardSizeId" class="ms-2"></label>
+                                    <label asp-for="Card.CardSizeId" class="ms-2">@Postcards.Utility.Resources.Resource.TableCardCol34</label>
                                 </div>
                             </div>
                             <div class="row mt-3">
                                 <div class="form-floating py-2 col-3">
                                     <input asp-for="Card.Dimensions" class="form-control border-0 shadow" disabled />
-                                    <label asp-for="Card.Dimensions" class="ms-2"></label>
+                                    <label asp-for="Card.Dimensions" class="ms-2">@Postcards.Utility.Resources.Resource.TableCardCol18</label>
                                 </div>
                                 <div class="form-floating py-2 col-4">
                                     <select asp-for="Card.CardShapeId" asp-items="@Model.ShapeList" class="form-control border-0 shadow" disabled>
-                                        <option disabled selected>-- Forma --</option>
+                                        <option disabled selected>@Postcards.Utility.Resources.Resource.TableCardCol49</option>
                                     </select>
-                                    <label asp-for="Card.CardShapeId" class="ms-2"></label>
+                                    <label asp-for="Card.CardShapeId" class="ms-2">@Postcards.Utility.Resources.Resource.TableCardCol35</label>
                                 </div>
                                 <div class="form-floating py-2 col-4">
                                     <select asp-for="Card.CardMatId" asp-items="@Model.MaterialList" class="form-control border-0 shadow" disabled>
-                                        <option disabled selected>-- Material --</option>
+                                        <option disabled selected>@Postcards.Utility.Resources.Resource.TableCardCol50</option>
                                     </select>
-                                    <label asp-for="Card.CardMatId" class="ms-2"></label>
+                                    <label asp-for="Card.CardMatId" class="ms-2">@Postcards.Utility.Resources.Resource.TableCardCol36</label>
+                                </div>
+                            </div>
+                            <div class="row mt-3">
+                                <div class="form-check col-3 form-switch">
+                                    <label asp-for="Card.NeedReplace" class="form-check-label">@Postcards.Utility.Resources.Resource.TableCardCol42</label>
+                                    <input type="checkbox" asp-for="Card.NeedReplace" class="form-check-input shadow m-1" disabled />
+                                </div>
+                                <div class="form-floating col-2 py-2">
+                                    <input asp-for="Card.Number" class="form-control border-0 shadow" disabled />
+                                    <label asp-for="Card.Number" class="ms-2">@Postcards.Utility.Resources.Resource.TableCardCol41</label>
                                 </div>
                             </div>
                             <div class="row mt-3">
                                 <div class="form-check col-3">
-                                    <label asp-for="Card.ShwFrtImg" class="form-check-label"></label>
+                                    <label asp-for="Card.ShwFrtImg" class="form-check-label">@Postcards.Utility.Resources.Resource.TableCardCol24</label>
                                     <input type="checkbox" asp-for="Card.ShwFrtImg" class="form-check-input shadow m-1" disabled />
                                 </div>
                                 <div class="form-floating py-2 col-4">
                                     <select asp-for="Card.FrontOrientId" asp-items="@Model.OrientationList" class="form-control border-0 shadow" disabled>
-                                        <option disabled selected>-- Orientação --</option>
+                                        <option disabled selected>@Postcards.Utility.Resources.Resource.TableCardCol51</option>
                                     </select>
-                                    <label asp-for="Card.FrontOrientId" class="ms-2"></label>
+                                    <label asp-for="Card.FrontOrientId" class="ms-2">@Postcards.Utility.Resources.Resource.TableCardCol38</label>
                                 </div>
                                 <div class="form-floating py-2 col-5">
                                     <input type="file" name="fileFront" class="form-control border-0 shadow" disabled />
-                                    <label asp-for="Card.FrontImg" class="ms-2"></label>
+                                    <label asp-for="Card.FrontImg" class="ms-2">@Postcards.Utility.Resources.Resource.TableCardCol25</label>
                                 </div>
                             </div>
                             <div class="row mt-3">
                                 <div class="form-check col-3">
-                                    <label asp-for="Card.ShwBckImg" class="form-check-label"></label>
+                                    <label asp-for="Card.ShwBckImg" class="form-check-label">@Postcards.Utility.Resources.Resource.TableCardCol26</label>
                                     <input type="checkbox" asp-for="Card.ShwBckImg" class="form-check-input shadow m-1" disabled />
                                 </div>
                                 <div class="form-floating py-2 col-4">
                                     <select asp-for="Card.BackOrientId" asp-items="@Model.OrientationList" class="form-control border-0 shadow" disabled>
-                                        <option disabled selected>-- Orientação --</option>
+                                        <option disabled selected>@Postcards.Utility.Resources.Resource.TableCardCol51</option>
                                     </select>
-                                    <label asp-for="Card.BackOrientId" class="ms-2"></label>
+                                    <label asp-for="Card.BackOrientId" class="ms-2">@Postcards.Utility.Resources.Resource.TableCardCol39</label>
                                 </div>
                                 <div class="form-floating py-2 col-5">
                                     <input type="file" name="fileBack" class="form-control border-0 shadow" disabled />
-                                    <label asp-for="Card.BackImg" class="ms-2"></label>
+                                    <label asp-for="Card.BackImg" class="ms-2">@Postcards.Utility.Resources.Resource.TableCardCol27</label>
                                 </div>
                             </div>
                             <div class="row mt-3">
                                 <div class="form-floating py-2 col-12">
                                     <textarea asp-for="Card.CardDesc" class="form-control border-0 shadow" rows="3" cols="80" disabled></textarea>
-                                    <label asp-for="Card.CardDesc" class="ms-2"></label>
+                                    <label asp-for="Card.CardDesc" class="ms-2">@Postcards.Utility.Resources.Resource.TableCardCol28</label>
                                 </div>
                             </div>
                             <div class="row mt-3">
                                 <div class="col-6 col-md-3">
-                                    <button type="submit" class="btn btn-danger form-control">Delete</button>
+                                    <button type="submit" class="btn btn-danger form-control">@Postcards.Utility.Resources.Resource.UpsertDelete</button>
                                 </div>
                                 <div class="col-6 col-md-3">
-                                    <a asp-area="Admin" asp-controller="Card" asp-action="Index" class="btn btn-outline-info form-control">Back to list</a>
+                                    <a asp-area="Admin" asp-controller="Card" asp-action="Index" class="btn btn-outline-info form-control">@Postcards.Utility.Resources.Resource.ButtonBack</a>
                                 </div>
                             </div>
                         </div>
@@ -252,8 +264,14 @@
                             {
                                 <div class="row mt-4">
                                     <div class="col-12 col-md-12" style="text-align:center;">
-                                        <a asp-area="Admin" asp-controller="Card" asp-action="DeleteImage" asp-route-id="@Model.Card.CardId" class="btn btn-danger form-control">Delete images</a>
+                                        <a asp-area="Admin" asp-controller="Card" asp-action="DeleteImage" asp-route-id="@Model.Card.CardId" class="btn btn-danger form-control">@Postcards.Utility.Resources.Resource.CardDeleteImage </a>
                                     </div>
+                                </div>
+                                <div class="row mt-4">
+                                    @foreach (var tag in @Model.Card.CardTags.Split(';'))
+                                    {
+                                        <span class="badge bg-primary text-light rounded mx-1 my-1">@tag</span>
+                                    }
                                 </div>
                             }
                         }
@@ -263,7 +281,7 @@
         }
         else
         {
-        <p>You don't have enouth permissions to access this option</p>
+            <p>@Postcards.Utility.Resources.Resource.LoginAccessDeniedMessage</p>
         }
     </div>
 </div>

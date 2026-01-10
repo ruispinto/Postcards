@@ -6,7 +6,7 @@
 
     var dataTable = $('#tblData').DataTable({
         language: {
-            url: 'https://cdn.datatables.net/plug-ins/1.11.5/i18n/en-GB.json'
+            url: 'https://cdn.datatables.net/plug-ins/1.11.5/i18n/pt-PT.json'
         },
         order: [[2, 'asc']],
         stateSave: true,
@@ -22,13 +22,13 @@
                 "data": "frontImg",
                 "render": function (data, type, row) {
                     return `<a href="/admin/card/upsert?id=${row.cardId}&details=2">
-                                <img src="${data}" width="75px" style="vertical-align:middle;text-align:center" onerror="this.onerror=null; this.src='https://postcards.ruipinto.net/images/no-image-23499.png';" />
+                                <img src="${data}" width="75px" style="vertical-align:middle;text-align:center" onerror="this.onerror=null; this.src='https://common.ruipinto.net/images/sem-imagem.webp';" />
                             </a>`;
                 }
                 , "width": "10%"
             },
             {
-                "data": "nameEn",
+                "data": "namePt",
                 "render": function (data, type, row) {
                     return `<a href="/admin/card/upsert?id=${row.cardId}&details=2" style="text-decoration: none; color: inherit;">${data}</a>`;
                 }
@@ -56,7 +56,7 @@
                 , "width": "0%", visible: false
             },
             {
-                "data": "brand.nameEn",
+                "data": "brand.name",
                 "render": function (data, type, row) {
                     return `<a href="/admin/card/upsert?id=${row.cardId}&details=2" style="text-decoration: none; color: inherit;">${data}</a>`;
                 }
@@ -66,9 +66,9 @@
                 "data": "cardId",
                 "render": function (data) {
                     return `<div class="w-75 btn-group" role="group">
-                        <a href="/admin/card/upsert?id=${data}" class="btn btn-primary mx-2"><i class="bi bi-pencil m-2"></i>Edit</a>
-                        <a href="/admin/card/delete?id=${data}" class="btn btn-danger mx-2"><i class="bi bi-trash m-2"></i>Delete</a>
-                        <a href="/admin/card/upsert?id=${data}&copyData=true" class="btn btn-secondary mx-2 text-center" style="vertical-align:middle;text-align:center;"><i class="bi bi-copy m-2">Clone</i></a>
+                        <a href="/admin/card/upsert?id=${data}" class="btn btn-primary mx-2"><i class="bi bi-pencil m-2"></i>Editar</a>
+                        <a href="/admin/card/delete?id=${data}" class="btn btn-danger mx-2"><i class="bi bi-trash m-2"></i>Apagar</a>
+                        <a href="/admin/card/upsert?id=${data}&copyData=true" class="btn btn-secondary mx-2 text-center" style="vertical-align:middle;text-align:center;"><i class="bi bi-copy m-2"></i>Clonar</a>
                     </div>`
                 }
                 , "width": "25%"

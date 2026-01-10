@@ -7,11 +7,11 @@
             <div class="col-12 text-center">
                 @if (User.IsInRole(SD.Role_Admin) || User.IsInRole(SD.Role_SuperAdmin))
                 {
-                    <h3 class="py-2 text-white">Register - Admin</h3>
+                    <h3 class="py-2 text-white">@Postcards.Utility.Resources.Resource.NewUserTitleAdmin</h3>
                 }
                 else
                 {
-                    <h3 class="py-2 text-white">Register</h3>
+                    <h3 class="py-2 text-white">@Postcards.Utility.Resources.Resource.NewUserTitle</h3>
                 }
             </div>
         </div>
@@ -20,38 +20,38 @@
         <div class="row pt-3">
             <div class="col-md-12">
                 <form id="registerForm" class="row" asp-route-returnUrl="@Model.ReturnUrl" method="post">
-                    <h4 class="border-bottom pb-3 mb-4 text-secondary text-center">Create a new account.</h4>
+                    <h4 class="border-bottom pb-3 mb-4 text-secondary text-center">@Postcards.Utility.Resources.Resource.NewUserLine1</h4>
                     <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
                     <div class="form-floating mb-3 col-md-12">
-                        <input asp-for="Input.Email" class="form-control" autocomplete="username" aria-required="true" placeholder="name@example.com" />
-                        <label asp-for="Input.Email" class="ms-2 text-muted">Email</label>
+                        <input asp-for="Input.Email" class="form-control" autocomplete="username" aria-required="true" placeholder="@Postcards.Utility.Resources.Resource.LoginPageLine2" />
+                        <label asp-for="Input.Email" class="ms-2 text-muted">@Postcards.Utility.Resources.Resource.LoginPageLine3</label>
                         <span asp-validation-for="Input.Email" class="text-danger"></span>
                     </div>
                     <div class="form-floating mb-3 col-md-6">
-                        <input asp-for="Input.Password" class="form-control" autocomplete="new-password" aria-required="true" placeholder="password" />
-                        <label asp-for="Input.Password" class="ms-2 text-muted">Password</label>
+                        <input asp-for="Input.Password" class="form-control" autocomplete="new-password" aria-required="true" placeholder="@Postcards.Utility.Resources.Resource.LoginPageLine4" />
+                        <label asp-for="Input.Password" class="ms-2 text-muted">@Postcards.Utility.Resources.Resource.LoginPageLine5</label>
                         <span asp-validation-for="Input.Password" class="text-danger"></span>
                     </div>
                     <div class="form-floating mb-3 col-md-6">
-                        <input asp-for="Input.ConfirmPassword" class="form-control" autocomplete="new-password" aria-required="true" placeholder="password" />
-                        <label asp-for="Input.ConfirmPassword">Confirm Password</label>
+                        <input asp-for="Input.ConfirmPassword" class="form-control" autocomplete="new-password" aria-required="true" placeholder="@Postcards.Utility.Resources.Resource.LoginPageLine4" />
+                        <label asp-for="Input.ConfirmPassword" class="ms-2 text-muted">@Postcards.Utility.Resources.Resource.NewUserPwdConf</label>
                         <span asp-validation-for="Input.ConfirmPassword" class="text-danger"></span>
                     </div>
                     <div class="form-floating mb-3 col-md-6">
-                        <input asp-for="Input.Name" class="form-control" placeholder="Name Surname" />
-                        <label asp-for="Input.Name" class="ms-2 text-muted">Name</label>
+                        <input asp-for="Input.Name" class="form-control" style="text-transform:capitalize" placeholder="@Postcards.Utility.Resources.Resource.NewUserNamePlaceholder" />
+                        <label asp-for="Input.Name" class="ms-2 text-muted">@Postcards.Utility.Resources.Resource.NewUserName</label>
                         <span asp-validation-for="Input.Name" class="text-danger"></span>
                     </div>
-                    @if(User.IsInRole(SD.Role_Admin) || User.IsInRole(SD.Role_SuperAdmin))
+                    @if(User.IsInRole(SD.Role_SuperAdmin))
                     {
                         <div class="form-floating mb-3 col-md-6">
                             <select asp-for="Input.Role" asp-items="@Model.Input.RoleList" class="form-select">
-                                <option disabled selected>-- Profile --</option>
+                                <option disabled selected>@Postcards.Utility.Resources.Resource.NewUserRoleList</option>
                             </select>
                         </div>
                     }
                     <div class="col-12">
-                        <button id="registerSubmit" type="submit" class="w-100 btn btn-lg btn-primary">Register</button>
+                        <button id="registerSubmit" type="submit" class="w-100 btn btn-lg btn-primary">@Postcards.Utility.Resources.Resource.LoginNewMenu</button>
                     </div>
                 </form>
             </div>
@@ -59,14 +59,14 @@
             {
                 <div class="col-md-12">
                     <section>
-                        <p class="divider-text d-flex pt-3">ou</p>
-                        <h4 class="text-secondary">Use another service to register.</h4>
+                        <p class="divider-text d-flex pt-3">@Postcards.Utility.Resources.Resource.LoginPageLine8</p>
+                        <h4 class="text-secondary">@Postcards.Utility.Resources.Resource.NewUserOtherServices</h4>
                         @{
                             if ((Model.ExternalLogins?.Count ?? 0) == 0)
                             {
                                 <div>
                                     <p class="text-center">
-                                        There are no external authentication services configured.
+                                        @Postcards.Utility.Resources.Resource.LoginPageNoServices
                                     </p>
                                 </div>
                             }
@@ -77,7 +77,7 @@
                                         <p>
                                             @foreach (var provider in Model.ExternalLogins!)
                                             {
-                                                <button type="submit" class="btn btn-primary" name="provider" value="@provider.Name" title="Log in using your @provider.DisplayName account">@provider.DisplayName</button>
+                                                <button type="submit" class="btn btn-primary" name="provider" value="@provider.Name" title="@Postcards.Utility.Resources.Resource.NewUserLoginService @provider.DisplayName">@provider.DisplayName</button>
                                             }
                                         </p>
                                     </div>

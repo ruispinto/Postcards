@@ -6,15 +6,14 @@ namespace Postcards.Models
     public class Size
     {
         [Key]
-        [DisplayName("Id")]
         public int SizeId { get; set; }
 
+        // Size name PT (e.g., Small, Medium, Large)
         [StringLength(10)]
-        [DisplayName("Size")]
         public string Name { get; set; }
 
+        // Size name EN (e.g., Small, Medium, Large)
         [StringLength(10)]
-        [DisplayName("Size (EN)")]
         public string NameEn { get; set; }
     }
 }

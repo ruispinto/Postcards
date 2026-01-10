@@ -14,5 +14,8 @@ namespace Postcards.Models.ViewModels
 
         [ValidateNever]
         public IEnumerable<SelectListItem> CardList { get; set; }
+
+        [ValidateNever]
+        public IEnumerable<SelectListItem> CountryList { get; set; }
     }
 }

@@ -50,12 +50,12 @@ namespace Postcards.Areas.Admin.Controllers
             if (obj.SizeId == 0)
             {
                 _unitOfWork.Size.Add(obj);
-                TempData["success"] = "Size created successfully";
+                TempData["success"] = @Postcards.Utility.Resources.Resource.TableCardCol34 + " " + @Postcards.Utility.Resources.Resource.UpsertAddedSuccess;
             }
             else
             {
                 _unitOfWork.Size.Update(obj);
-                TempData["success"] = "Size updated successfully";
+                TempData["success"] = @Postcards.Utility.Resources.Resource.TableCardCol34 + " " + @Postcards.Utility.Resources.Resource.UpsertEditedSuccess;
             }
             _unitOfWork.Save();
             return RedirectToAction("Index", "Size");
@@ -87,7 +87,7 @@ namespace Postcards.Areas.Admin.Controllers
             }
             _unitOfWork.Size.Remove(objFromDb);
             _unitOfWork.Save();
-            TempData["success"] = "Size deleted successfully";
+            TempData["success"] = @Postcards.Utility.Resources.Resource.TableCardCol34 + " " + @Postcards.Utility.Resources.Resource.DeletedSuccess;
             return RedirectToAction("Index", "Size");
         }
 

@@ -8,20 +8,16 @@ namespace Postcards.Models
     public class CardIdent
     {
         [Key]
-        [DisplayName("Id")]
         public int IdentId { get; set; }
 
-        [DisplayName("Description in the front")]
         public string? DescFrtIdent { get; set; }
 
-        [DisplayName("Description in the back")]
         public string? DescBckIdent { get; set; }
 
 
 
 
 
-        [DisplayName("Original code")]
         [ValidateNever]
         public int? CardOrigId { get; set; }
 
@@ -30,7 +26,6 @@ namespace Postcards.Models
         public Card Card1 { get; set; }
 
 
-        [DisplayName("Identical code")]
         [ValidateNever]
         public int? CardIdentId { get; set; }
 
@@ -41,10 +36,8 @@ namespace Postcards.Models
 
 
 
-        [DisplayName("Description in the front (English)")]
         public string? DescFrtIdentEn { get; set; }
 
-        [DisplayName("Description in the back (English)")]
         public string? DescBckIdentEn { get; set; }
     }
 }

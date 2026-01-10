@@ -26,7 +26,6 @@ using Microsoft.Extensions.Logging;
 
 namespace Postcards.Areas.Identity.Pages.Account
 {
-    //[Authorize(Roles = SD.Role_Editor + "," + SD.Role_Admin)]
     public class RegisterModel : PageModel
     {
         private readonly SignInManager<IdentityUser> _signInManager;
@@ -85,7 +84,6 @@ namespace Postcards.Areas.Identity.Pages.Account
             /// </summary>
             [Required]
             [EmailAddress]
-            [Display(Name = "Email")]
             public string Email { get; set; }
 
             /// <summary>
@@ -93,9 +91,8 @@ namespace Postcards.Areas.Identity.Pages.Account
             ///     directly from your code. This API may change or be removed in future releases.
             /// </summary>
             [Required]
-            [StringLength(100, ErrorMessage = "The {0} must be at least {2} and at max {1} characters long.", MinimumLength = 6)]
+            [StringLength(100, ErrorMessage = "{0} @Postcards.Utility.Resources.Resource.NewUserPwdMsg1 {2} @Postcards.Utility.Resources.Resource.NewUserPwdMsg2 {1} @Postcards.Utility.Resources.Resource.NewUserPwdMsg3", MinimumLength = 6)]
             [DataType(DataType.Password)]
-            [Display(Name = "Password")]
             public string Password { get; set; }
 
             /// <summary>
@@ -103,12 +100,10 @@ namespace Postcards.Areas.Identity.Pages.Account
             ///     directly from your code. This API may change or be removed in future releases.
             /// </summary>
             [DataType(DataType.Password)]
-            [Display(Name = "Confirm password")]
-            [Compare("Password", ErrorMessage = "The password and confirmation password do not match.")]
+            [Compare("Password", ErrorMessage = "@Postcards.Utility.Resources.Resource.NewUserDiffPwd")]
             public string ConfirmPassword { get; set; }
 
 
-            [DisplayName("Role")]
             public string? Role { get; set; }
 
             [ValidateNever]
@@ -152,7 +147,7 @@ namespace Postcards.Areas.Identity.Pages.Account
 
                 if (result.Succeeded)
                 {
-                    _logger.LogInformation("User created a new account with password.");
+                    _logger.LogInformation(@Postcards.Utility.Resources.Resource.NewUserAccountCreated);
 
                     if (!string.IsNullOrEmpty(Input.Role))
                     {
@@ -172,8 +167,8 @@ namespace Postcards.Areas.Identity.Pages.Account
                         values: new { area = "Identity", userId = userId, code = code, returnUrl = returnUrl },
                         protocol: Request.Scheme);
 
-                    await _emailSender.SendEmailAsync(Input.Email, "Confirm your email",
-                        $"Please confirm your account by <a href='{HtmlEncoder.Default.Encode(callbackUrl)}'>clicking here</a>.");
+                    await _emailSender.SendEmailAsync(Input.Email, @Postcards.Utility.Resources.Resource.NewUserConfirmEmail,
+                        $"@Postcards.Utility.Resources.Resource.NewUserConfirmPart1 <a href='{HtmlEncoder.Default.Encode(callbackUrl)}'>@Postcards.Utility.Resources.Resource.NewUserConfirmPart2</a>.");
 
                     if (_userManager.Options.SignIn.RequireConfirmedAccount)
                     {
@@ -183,7 +178,7 @@ namespace Postcards.Areas.Identity.Pages.Account
                     {
                         if (User.IsInRole(SD.Role_Admin))
                         {
-                            TempData["success"] = "New user created!";
+                            TempData["success"] = @Postcards.Utility.Resources.Resource.NewUserCreated;
                         }
                         else
                         {
@@ -210,9 +205,7 @@ namespace Postcards.Areas.Identity.Pages.Account
             }
             catch
             {
-                throw new InvalidOperationException($"Can't create an instance of '{nameof(IdentityUser)}'. " +
-                    $"Ensure that '{nameof(IdentityUser)}' is not an abstract class and has a parameterless constructor, or alternatively " +
-                    $"override the register page in /Areas/Identity/Pages/Account/Register.cshtml");
+                throw new InvalidOperationException($"@Postcards.Utility.Resources.Resource.NewUserInvalidNewUser '{nameof(IdentityUser)}'.");
             }
         }
 
@@ -220,7 +213,7 @@ namespace Postcards.Areas.Identity.Pages.Account
         {
             if (!_userManager.SupportsUserEmail)
             {
-                throw new NotSupportedException("The default UI requires a user store with email support.");
+                throw new NotSupportedException(@Postcards.Utility.Resources.Resource.NewUserErrorException);
             }
             return (IUserEmailStore<IdentityUser>)_userStore;
         }

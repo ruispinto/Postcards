@@ -9,7 +9,7 @@ namespace Postcards.DataAccess.Data
     {
         public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : base(options)
         {
-            
+
         }
 
         public DbSet<Border> Borders { get; set; }
@@ -24,6 +24,10 @@ namespace Postcards.DataAccess.Data
         public DbSet<Size> Sizes { get; set; }
         public DbSet<CardIdent> CardIdents { get; set; }
         public DbSet<ApplicationUser> ApplicationUsers { get; set; }
+        public DbSet<CardPuzzle> CardPuzzles { get; set; }
+        public DbSet<UserCollection> UserCollections { get; set; }
+
+        public DbSet<AppUseInfo> AppUseInfo { get; set; }   // Use only to log user login info
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -35,10 +39,10 @@ namespace Postcards.DataAccess.Data
                 );
 
             modelBuilder.Entity<Material>().HasData(
-                new Material { MatId = 1, Name = "Côco", NameEn = "Coconut"  },
+                new Material { MatId = 1, Name = "Côco", NameEn = "Coconut" },
                 new Material { MatId = 2, Name = "Cortiça", NameEn = "Cork" },
                 new Material { MatId = 3, Name = "Metal/Cobre", NameEn = "Metal/Copper" },
-                new Material { MatId = 4, Name = "Papel/Cartão", NameEn = "Paper/Cardboard" },
+                new Material { MatId = 4, Name = "Papel/Cardtão", NameEn = "Paper/Cardboard" },
                 new Material { MatId = 5, Name = "Azulejo/Cerâmica", NameEn = "Tile/Ceramics" },
                 new Material { MatId = 6, Name = "Madeira", NameEn = "Wood" }
                 );
@@ -63,13 +67,13 @@ namespace Postcards.DataAccess.Data
                 new Shape { ShapeId = 1, Name = "Rectangular", NameEn = "Rectangular" },
                 new Shape { ShapeId = 2, Name = "Redondo", NameEn = "Rounded" },
                 new Shape { ShapeId = 3, Name = "Quadrado", NameEn = "Squared" },
-                new Shape { ShapeId = 4, Name = "Flor", NameEn = "Flower" },
+                new Shape { ShapeId = 4, Name = "Flôr", NameEn = "Flower" },
                 new Shape { ShapeId = 5, Name = "Triangular", NameEn = "Triangular" }
                 );
 
             modelBuilder.Entity<Coloration>().HasData(
                 new Coloration { ColorId = 1, Name = "Colorido", NameEn = "Colored" },
-                new Coloration { ColorId = 2, Name = "Preto e Branco", NameEn = "Black & White" },
+                new Coloration { ColorId = 2, Name = "Preto & Branco", NameEn = "Black & White" },
                 new Coloration { ColorId = 3, Name = "Sépia", NameEn = "Sepia" },
                 new Coloration { ColorId = 4, Name = "Outra", NameEn = "Other" }
                 );

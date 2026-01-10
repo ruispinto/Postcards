@@ -13,7 +13,7 @@ namespace Postcards.Areas.Identity.Pages.Account
     ///     directly from your code. This API may change or be removed in future releases.
     /// </summary>
     [AllowAnonymous]
-    [Authorize(Roles = SD.Role_SuperAdmin + "," + SD.Role_Admin)]
+    //[Authorize(Roles = SD.Role_SuperAdmin + "," + SD.Role_Admin)]
     public class ForgotPasswordConfirmation : PageModel
     {
         /// <summary>

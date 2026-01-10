@@ -6,7 +6,7 @@
 
     var dataTable = $('#tblData').DataTable({
         language: {
-            url: 'https://cdn.datatables.net/plug-ins/1.11.5/i18n/en-GB.json'
+            url: 'https://cdn.datatables.net/plug-ins/1.11.5/i18n/pt-PT.json'
         },
         order: [[4, 'asc']],
         stateSave: true,
@@ -22,7 +22,7 @@
                 "data": "card1.frontImg",
                 "render": function (data, type, row) {
                     return `<a href="/admin/cardident/upsert?id=${row.identId}&details=2">
-                                <img src="${data}" width="75px" style="vertical-align:middle;text-align:center" onerror="this.onerror=null; this.src='https://postcards.ruipinto.net/images/no-image-23499.png';" />
+                                <img src="${data}" width="75px" style="vertical-align:middle;text-align:center" onerror="this.onerror=null; this.src='https://common.ruipinto.net/images/sem-imagem.webp';" />
                             </a>`;
                 }
                 , "width": "10%"
@@ -32,30 +32,30 @@
                 "render": function (data, type, row) {
                     return `<a href="/admin/cardident/upsert?id=${row.identId}&details=2" style="text-decoration: none; color: inherit;">${data}</a>`;
                 }
-                ,"width": "27%", "style": "vertical-align:middle"
+                , "width": "27%", "style": "vertical-align:middle"
             },
             {
                 "data": "card2.frontImg",
                 "render": function (data, type, row) {
                     return `<a href="/admin/cardident/upsert?id=${row.identId}&details=2">
-                                <img src="${data}" width="75px" style="vertical-align:middle;text-align:center" onerror="this.onerror=null; this.src='https://postcards.ruipinto.net/images/no-image-23499.png';" />
+                                <img src="${data}" width="75px" style="vertical-align:middle;text-align:center" onerror="this.onerror=null; this.src='https://common.ruipinto.net/images/no-imagem.webp';" />
                             </a>`;
                 }
-                ,"width": "10%"
+                , "width": "10%"
             },
             {
                 "data": "card2.cardNumber",
                 "render": function (data, type, row) {
                     return `<a href="/admin/cardident/upsert?id=${row.identId}&details=2" style="text-decoration: none; color: inherit;">${data}</a>`;
                 }
-                ,"width": "27%", "style": "vertical-align:middle"
+                , "width": "27%", "style": "vertical-align:middle"
             },
             {
                 "data": "identId",
                 "render": function (data) {
                     return `<div class="w-75 btn-group" role="group">
-                        <a href="/admin/cardident/upsert?id=${data}&details=1" class="btn btn-primary mx-1"><i class="bi bi-pencil m-2"></i>Edit</a>
-                        <a href="/admin/cardident/delete?id=${data}&details=1" class="btn btn-danger mx-1"><i class="bi bi-trash m-2"></i>Delete</a>
+                        <a href="/admin/cardident/upsert?id=${data}&details=1" class="btn btn-primary mx-1"><i class="bi bi-pencil m-2"></i>Editar</a>
+                        <a href="/admin/cardident/delete?id=${data}&details=1" class="btn btn-danger mx-1"><i class="bi bi-trash m-2"></i>Apagar</a>
                     </div>`
                 },
                 "width": "26%"

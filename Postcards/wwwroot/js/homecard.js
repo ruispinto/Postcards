@@ -6,7 +6,7 @@
 
     var dataTable = $('#tblData').DataTable({
         language: {
-            url: 'https://cdn.datatables.net/plug-ins/1.11.5/i18n/en-GB.json'
+            url: 'https://cdn.datatables.net/plug-ins/1.11.5/i18n/pt-PT.json'
         },
         order: [[2, 'asc']],
         stateSave: true,
@@ -22,16 +22,16 @@
                 "data": "frontImg",
                 "render": function (data, type, row) {
                     // Assuming row.cardId contains the ID to link to the detail page
-                    return `<a href="/customer/home/carddetail?id=${row.cardId}&details=2">
-                                <img src="${data}" width="75px" style="vertical-align:middle;text-align:center" onerror="this.onerror=null; this.src='https://postcards.ruipinto.net/images/no-image-23499.png';" />
+                    return `<a href="/customer/home/detalhespostal?id=${row.cardId}&details=2">
+                                <img src="${data}" width="75px" style="vertical-align:middle;text-align:center" onerror="this.onerror=null; this.src='https://common.ruipinto.net/images/sem-imagem.webp';" />
                             </a>`;
                 },
                 "width": "10%"
             },
             {
-                "data": "nameEn",
+                "data": "namePt",
                 "render": function (data, type, row) {
-                    return `<a href="/customer/home/carddetail?id=${row.cardId}&details=2" style="text-decoration: none; color: inherit;">${data}</a>`;
+                    return `<a href="/customer/home/detalhespostal?id=${row.cardId}&details=2" style="text-decoration: none; color: inherit;">${data}</a>`;
                 },
                 "width": "42%",
                 "style": "vertical-align:middle"
@@ -39,15 +39,15 @@
             {
                 "data": "cardNumber",
                 "render": function (data, type, row) {
-                    return `<a href="/customer/home/carddetail?id=${row.cardId}&details=2" style="text-decoration: none; color: inherit;">${data}</a>`;
+                    return `<a href="/customer/home/detalhespostal?id=${row.cardId}&details=2" style="text-decoration: none; color: inherit;">${data}</a>`;
                 },
                 "width": "15%",
                 "style": "vertical-align:middle"
             },
             {
-                "data": "brand.nameEn",
+                "data": "brand.name",
                 "render": function (data, type, row) {
-                    return `<a href="/customer/home/carddetail?id=${row.cardId}&details=2" style="text-decoration: none; color: inherit;">${data}</a>`;
+                    return `<a href="/customer/home/detalhespostal?id=${row.cardId}&details=2" style="text-decoration: none; color: inherit;">${data}</a>`;
                 },
                 "width": "33%",
                 "style": "vertical-align:middle"

@@ -8,138 +8,84 @@ namespace Postcards.Models
     public class Serie
     {
         [Key]
-        [DisplayName("Id")]
         public int SerieId { get; set; }
 
         [StringLength(4)]
-        [DisplayName("Number")]
-        public string SerieNumber { get; set; }
+        public string SerieNumber { get; set; } = string.Empty;
 
         [StringLength(250)]
-        [DisplayName("Original title")]
-        public string NameOrig { get; set; }
+        public string NameOrig { get; set; } = string.Empty;
 
         [StringLength(250)]
-        [DisplayName("Portuguese title")]
-        public string? NamePt { get; set; }
+        public string NamePt { get; set; } = string.Empty;
 
-        [DisplayName("Scanned ?")]
-        public bool? IsScan { get; set; }
+        [StringLength(250)]
+        public string NameEn { get; set; } = string.Empty;
 
-        [DisplayName("Date")]
-        public string? SerieDate { get; set; }
+        public bool IsScan { get; set; } = false;
 
-        [StringLength(4)]
-        [DisplayName("Printed year")]
-        public string? PrintYear { get; set; }
+        public DateOnly SerieDate { get; set; } = DateOnly.FromDateTime(DateTime.Now);
 
         [StringLength(4)]
-        [DisplayName("Photo year")]
-        public string? PhotoYear { get; set; }
-
-        [DisplayName("Multi-views ?")]
-        public bool? IsMultiview { get; set; }
+        public string PrintYear { get; set; } = string.Empty;
 
         [StringLength(4)]
-        [DisplayName("Total photos")]
-        public string? TotalPhotos { get; set; }
+        public string PhotoYear { get; set; } = string.Empty;
 
-        [DisplayName("Is identical ?")]
-        public bool? IsIdentical { get; set; }
+        public bool IsMultiview { get; set; } = false;
+
+        public int TotalPhotos { get; set; } = 1;
+
+        public bool IsIdentical { get; set; } = false;
 
         [StringLength(100)]
-        [DisplayName("Barcode")]
-        public string? Barcode { get; set; }
+        public string Barcode { get; set; } = string.Empty;
 
-        [DisplayName("Has frame ?")]
-        public bool? HasFrame { get; set; }
+        public bool HasFrame { get; set; } = false;
 
-        [DisplayName("Front text")]
-        public string? FrontText { get; set; }
+        public string FrontText { get; set; } = string.Empty;
 
-        [DisplayName("Front text color")]
-        public string? FrontColor { get; set; }
+        public string FrontColor { get; set; } = string.Empty;
 
-        [DisplayName("Back text")]
-        public string? BackText { get; set; }
+        public string BackText { get; set; } = string.Empty;
 
-        [DisplayName("Back text color")]
-        public string? BackColor { get; set; }
+        public string BackColor { get; set; } = string.Empty;
 
         [StringLength(150)]
-        [DisplayName("Webpage")]
-        public string? WebPage { get; set; }
+        public string WebPage { get; set; } = string.Empty;
 
-        [DisplayName("Show front image ?")]
-        public bool? ShwFrtImg { get; set; }
+        public bool ShwFrtImg { get; set; } = true;
 
         [StringLength(100)]
-        [DisplayName("Front image")]
         [ValidateNever]
-        public string? FrontImg { get; set; }
+        public string FrontImg { get; set; } = string.Empty;
 
-        [DisplayName("Show back image ?")]
-        public bool? ShwBckImg { get; set; }
+        public bool ShwBckImg { get; set; } = false;
 
         [StringLength(100)]
-        [DisplayName("Back image")]
         [ValidateNever]
-        public string? BackImg { get; set; }
+        public string BackImg { get; set; } = string.Empty;
 
-        [DisplayName("Description")]
         [ValidateNever]
-        public string? SerieDesc { get; set; }
+        public string SerieDesc { get; set; } = "-";
 
-        [DisplayName("Tags")]
         [ValidateNever]
-        public string? SerieTags { get; set; }
+        public string SerieTags { get; set; } = "-";
 
-
-
-
-        [DisplayName("Postcard")]
         [ValidateNever]
-        public int? SerieCardId { get; set; }
+        public int SerieCardId { get; set; } = 1;
 
-        [ForeignKey("SerieCardId")]
         [ValidateNever]
-        public Card Card { get; set; }
+        public int OriginCountryId { get; set; } = 250;
 
-
-        [DisplayName("Country (image)")]
         [ValidateNever]
-        public int? OriginCountryId { get; set; }
+        public int SerieColorId { get; set; } = 1;
 
-        [ForeignKey("OriginCountryId")]
         [ValidateNever]
-        public Country Country { get; set; }
+        public int FrontOrientId { get; set; } = 1;
 
-
-        [DisplayName("Coloration")]
         [ValidateNever]
-        public int? SerieColorId { get; set; }
-
-        [ForeignKey("SerieColorId")]
-        [ValidateNever]
-        public Coloration Coloration { get; set; }
-
-
-        [DisplayName("Orientation (front)")]
-        [ValidateNever]
-        public int? FrontOrientId { get; set; }
-
-        [ForeignKey("FrontOrientId")]
-        [ValidateNever]
-        public Orientation Orientation1 { get; set; }
-
-
-        [DisplayName("Orientation (back)")]
-        [ValidateNever]
-        public int? BackOrientId { get; set; }
-
-        [ForeignKey("BackOrientId")]
-        [ValidateNever]
-        public Orientation Orientation2 { get; set; }
+        public int BackOrientId { get; set; } = 1;
 
         [ValidateNever]
         public DateTime RegTime { get; set; } = DateTime.UtcNow;
@@ -147,8 +93,25 @@ namespace Postcards.Models
 
 
 
-        [StringLength(250)]
-        [DisplayName("English title")]
-        public string NameEn { get; set; }
+        [ForeignKey("SerieCardId")]
+        [ValidateNever]
+        public Card Card { get; set; }
+
+        [ForeignKey("OriginCountryId")]
+        [ValidateNever]
+        public Country Country { get; set; }
+
+        [ForeignKey("SerieColorId")]
+        [ValidateNever]
+        public Coloration Coloration { get; set; }
+
+        [ForeignKey("FrontOrientId")]
+        [ValidateNever]
+        public Orientation Orientation1 { get; set; }
+
+        [ForeignKey("BackOrientId")]
+        [ValidateNever]
+        public Orientation Orientation2 { get; set; }
+
     }
 }

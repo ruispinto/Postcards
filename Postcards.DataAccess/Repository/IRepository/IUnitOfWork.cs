@@ -18,7 +18,10 @@ namespace Postcards.DataAccess.Repository.IRepository
         IShapeRepository Shape { get; }
         ISizeRepository Size { get; }
         ICardIdentRepository CardIdent { get; }
+        ICardPuzzleRepository CardPuzzle { get; }
+        IUserCollectionRepository UserCollection { get; }
 
+        IApplicationUserRepository ApplicationUser { get; }
 
         ICountryRepository Country { get; }
 

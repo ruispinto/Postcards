@@ -19,6 +19,19 @@ namespace Postcards.DataAccess.Repository
             _db = db;
         }
 
+        public int CountAll(int? id)
+        {
+            var query = _db.Series.AsQueryable();
+
+            // Filtering
+            if (id != 0 || id != null)
+            {
+                query = query.Where(x => x.SerieCardId ==id);
+            }
+
+            return query.Count();
+        }
+
         public void Update(Serie obj)
         {
             var objFromDb = _db.Series.FirstOrDefault(u => u.SerieId == obj.SerieId);
@@ -27,7 +40,6 @@ namespace Postcards.DataAccess.Repository
                 objFromDb.SerieNumber = obj.SerieNumber;
                 objFromDb.NameOrig = obj.NameOrig;
                 objFromDb.NamePt = obj.NamePt;
-                objFromDb.NameEn = obj.NameEn;
                 objFromDb.IsScan = obj.IsScan;
                 objFromDb.SerieDate = obj.SerieDate;
                 objFromDb.PrintYear = obj.PrintYear;

@@ -56,7 +56,7 @@ namespace Postcards.Areas.Identity.Pages.Account.Manage
             ///     directly from your code. This API may change or be removed in future releases.
             /// </summary>
             [Phone]
-            [Display(Name = "Phone Number")]
+            [Display(Name = "Núm.Telemóvel")]
             public string PhoneNumber { get; set; }
         }
 

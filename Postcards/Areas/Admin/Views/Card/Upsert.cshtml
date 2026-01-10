@@ -8,7 +8,9 @@
     <div class="card-header bg-secondary bg-gradient ml-0 py-3">
         <div class="row">
             <div class="col-12 text-center">
-                <h3 class="text-white py-2">@(Model.Card.CardId != 0 ? "Edit" : "New") postcard</h3>
+                <h3 class="text-white py-2">
+                    @(Model.Card.CardId != 0 ? @Postcards.Utility.Resources.Resource.UpsertEdit : @Postcards.Utility.Resources.Resource.UpsertNew) @Postcards.Utility.Resources.Resource.UpsertCardTitle
+                </h3>
             </div>
         </div>
     </div>
@@ -23,11 +25,11 @@
                         @if (details != 2)
                         {
                             <div class="col-6 col-md-3">
-                                <button type="submit" class="btn btn-primary form-control">Save</button>
+                                <button type="submit" class="btn btn-primary form-control">@Postcards.Utility.Resources.Resource.ButtonSave</button>
                             </div>
                         }
                         <div class="col-6 col-md-3">
-                            <a asp-area="Admin" asp-controller="Card" asp-action="Index" class="btn btn-outline-info form-control">Back to list</a>
+                            <a asp-area="Admin" asp-controller="Card" asp-action="Index" class="btn btn-outline-info form-control">@Postcards.Utility.Resources.Resource.ButtonBack</a>
                         </div>
                     </div>
                     <div class="border p-3">
@@ -41,7 +43,7 @@
                                 {
                                     <input asp-for="Card.CardNumber" class="form-control border-0 shadow" />
                                 }
-                                <label asp-for="Card.CardNumber" class="ms-2"></label>
+                                <label asp-for="Card.CardNumber" class="ms-2">@Postcards.Utility.Resources.Resource.TableCardCol1</label>
                                 <span asp-validation-for="Card.CardNumber" class="text-danger"></span>
                             </div>
                         </div>
@@ -55,22 +57,8 @@
                                 {
                                     <textarea asp-for="Card.NameOrig" class="form-control border-0 shadow" rows="4"></textarea>
                                 }
-                                <label asp-for="Card.NameOrig" class="ms-2"></label>
+                                <label asp-for="Card.NameOrig" class="ms-2">@Postcards.Utility.Resources.Resource.TableCardCol2</label>
                                 <span asp-validation-for="Card.NameOrig" class="text-danger"></span>
-                            </div>
-                        </div>
-                        <div class="row py-3">
-                            <div class="form-floating py-2 col-12">
-                                @if (details == 2)
-                                {
-                                    <textarea asp-for="Card.NameEn" class="form-control border-0 shadow" rows="4" disabled></textarea>
-                                }
-                                else
-                                {
-                                    <textarea asp-for="Card.NameEn" class="form-control border-0 shadow" rows="4"></textarea>
-                                }
-                                <label asp-for="Card.NameEn" class="ms-2"></label>
-                                <span asp-validation-for="Card.NameEn" class="text-danger"></span>
                             </div>
                         </div>
                         <div class="row py-3">
@@ -83,13 +71,27 @@
                                 {
                                     <textarea asp-for="Card.NamePt" class="form-control border-0 shadow" rows="4"></textarea>
                                 }
-                                <label asp-for="Card.NamePt" class="ms-2"></label>
+                                <label asp-for="Card.NamePt" class="ms-2">@Postcards.Utility.Resources.Resource.TableCardCol3</label>
                                 <span asp-validation-for="Card.NamePt" class="text-danger"></span>
                             </div>
                         </div>
                         <div class="row py-3">
+                            <div class="form-floating py-2 col-12">
+                                @if (details == 2)
+                                {
+                                    <textarea asp-for="Card.NameEn" class="form-control border-0 shadow" rows="4" disabled></textarea>
+                                }
+                                else
+                                {
+                                    <textarea asp-for="Card.NameEn" class="form-control border-0 shadow" rows="4"></textarea>
+                                }
+                                <label asp-for="Card.NameEn" class="ms-2">@Postcards.Utility.Resources.Resource.TableCardCol4</label>
+                                <span asp-validation-for="Card.NameEn" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="row py-3">
                             <div class="form-check col-3 form-switch">
-                                <label asp-for="Card.IsActive" class="form-check-label"></label>
+                                <label asp-for="Card.IsActive" class="form-check-label">@Postcards.Utility.Resources.Resource.TableCardCol5</label>
                                 @if (details == 2)
                                 {
                                     <input type="checkbox" asp-for="Card.IsActive" class="form-check-input shadow m-1" disabled />
@@ -100,7 +102,7 @@
                                 }
                             </div>
                             <div class="form-check col-3 form-switch">
-                                <label asp-for="Card.IsVisible" class="form-check-label"></label>
+                                <label asp-for="Card.IsVisible" class="form-check-label">@Postcards.Utility.Resources.Resource.TableCardCol6</label>
                                 @if (details == 2)
                                 {
                                     <input type="checkbox" asp-for="Card.IsVisible" class="form-check-input shadow m-1" disabled />
@@ -111,7 +113,7 @@
                                 }
                             </div>
                             <div class="form-check col-3 form-switch">
-                                <label asp-for="Card.IsFav" class="form-check-label"></label>
+                                <label asp-for="Card.IsFav" class="form-check-label">@Postcards.Utility.Resources.Resource.TableCardCol7</label>
                                 @if (details == 2)
                                 {
                                     <input type="checkbox" asp-for="Card.IsFav" class="form-check-input shadow m-1" disabled />
@@ -122,7 +124,7 @@
                                 }
                             </div>
                             <div class="form-check col-3 form-switch">
-                                <label asp-for="Card.IsScan" class="form-check-label"></label>
+                                <label asp-for="Card.IsScan" class="form-check-label">@Postcards.Utility.Resources.Resource.TableCardCol8</label>
                                 @if (details == 2)
                                 {
                                     <input type="checkbox" asp-for="Card.IsScan" class="form-check-input shadow m-1" disabled />
@@ -135,7 +137,7 @@
                         </div>
                         <div class="row mt-3">
                             <div class="form-check col-3 form-switch">
-                                <label asp-for="Card.IsPuzzle" class="form-check-label"></label>
+                                <label asp-for="Card.IsPuzzle" class="form-check-label">@Postcards.Utility.Resources.Resource.TableCardCol14</label>
                                 @if (details == 2)
                                 {
                                     <input type="checkbox" asp-for="Card.IsPuzzle" class="form-check-input shadow m-1" disabled />
@@ -146,7 +148,7 @@
                                 }
                             </div>
                             <div class="form-check col-3 form-switch">
-                                <label asp-for="Card.HasFrame" class="form-check-label"></label>
+                                <label asp-for="Card.HasFrame" class="form-check-label">@Postcards.Utility.Resources.Resource.TableCardCol17</label>
                                 @if (details == 2)
                                 {
                                     <input type="checkbox" asp-for="Card.HasFrame" class="form-check-input shadow m-1" disabled />
@@ -157,7 +159,7 @@
                                 }
                             </div>
                             <div class="form-check col-3 form-switch">
-                                <label asp-for="Card.IsSeries" class="form-check-label"></label>
+                                <label asp-for="Card.IsSeries" class="form-check-label">@Postcards.Utility.Resources.Resource.TableCardCol13</label>
                                 @if (details == 2)
                                 {
                                     <input type="checkbox" asp-for="Card.IsSeries" class="form-check-input shadow m-1" disabled />
@@ -168,14 +170,14 @@
                                 }
                             </div>
                             <div class="form-check col-3 form-switch">
-                                <label asp-for="Card.IsMultiview" class="form-check-label"></label>
+                                <label asp-for="Card.IsMultiview" class="form-check-label">@Postcards.Utility.Resources.Resource.TableCardCol11</label>
                                 @if (details == 2)
                                 {
                                     <input type="checkbox" asp-for="Card.IsMultiview" class="form-check-input shadow m-1" disabled />
                                 }
                                 else
                                 {
-                                    <input type="checkbox" asp-for="Card.IsMultiview" class="form-check-input shadow m-1" />
+                                    <input type="checkbox" asp-for="Card.IsMultiview" id="multiView" class="form-check-input shadow m-1" />
                                 }
                             </div>
                         </div>
@@ -187,9 +189,9 @@
                                 }
                                 else
                                 {
-                                    <input asp-for="Card.TotalPhotos" class="form-control border-0 shadow" />
+                                    <input type="text" asp-for="Card.TotalPhotos" id="countInput" class="form-control border-0 shadow" />
                                 }
-                                <label asp-for="Card.TotalPhotos" class="ms-2"></label>
+                                <label asp-for="Card.TotalPhotos" class="ms-2">@Postcards.Utility.Resources.Resource.TableCardCol12</label>
                             </div>
                             <div class="form-floating py-2 col-3">
                                 @if (details == 2)
@@ -200,7 +202,7 @@
                                 {
                                     <input asp-for="Card.WebPage" class="form-control border-0 shadow" />
                                 }
-                                <label asp-for="Card.WebPage" class="ms-2"></label>
+                                <label asp-for="Card.WebPage" class="ms-2">@Postcards.Utility.Resources.Resource.TableCardCol23</label>
                             </div>
                             <div class="form-floating py-2 col-2">
                                 @if (details == 2)
@@ -211,7 +213,7 @@
                                 {
                                     <input asp-for="Card.PrintYear" class="form-control border-0 shadow" />
                                 }
-                                <label asp-for="Card.PrintYear" class="ms-2"></label>
+                                <label asp-for="Card.PrintYear" class="ms-2">@Postcards.Utility.Resources.Resource.TableCardCol9</label>
                             </div>
                             <div class="form-floating py-2 col-2">
                                 @if (details == 2)
@@ -222,7 +224,7 @@
                                 {
                                     <input asp-for="Card.PhotoYear" class="form-control border-0 shadow" />
                                 }
-                                <label asp-for="Card.PhotoYear" class="ms-2"></label>
+                                <label asp-for="Card.PhotoYear" class="ms-2">@Postcards.Utility.Resources.Resource.TableCardCol10</label>
                             </div>
                             <div class="form-floating py-2 col-3">
                                 @if (details == 2)
@@ -233,7 +235,7 @@
                                 {
                                     <input asp-for="Card.Barcode" class="form-control border-0 shadow" />
                                 }
-                                <label asp-for="Card.Barcode" class="ms-2"></label>
+                                <label asp-for="Card.Barcode" class="ms-2">@Postcards.Utility.Resources.Resource.TableCardCol16</label>
                             </div>
                         </div>
                         <div class="row mt-3">
@@ -246,7 +248,7 @@
                                 {
                                     <textarea asp-for="Card.FrontText" class="form-control border-0 shadow" rows="4"></textarea>
                                 }
-                                <label asp-for="Card.FrontText" class="ms-2"></label>
+                                <label asp-for="Card.FrontText" class="ms-2">@Postcards.Utility.Resources.Resource.TableCardCol19</label>
                             </div>
                             <div class="form-floating py-2 col-6">
                                 @if (details == 2)
@@ -257,7 +259,7 @@
                                 {
                                     <textarea asp-for="Card.FrontColor" class="form-control border-0 shadow" rows="4"></textarea>
                                 }
-                                <label asp-for="Card.FrontColor" class="ms-2"></label>
+                                <label asp-for="Card.FrontColor" class="ms-2">@Postcards.Utility.Resources.Resource.TableCardCol20</label>
                             </div>
                         </div>
                         <div class="row mt-3">
@@ -270,7 +272,7 @@
                                 {
                                     <textarea asp-for="Card.BackText" class="form-control border-0 shadow" rows="4"></textarea>
                                 }
-                                <label asp-for="Card.BackText" class="ms-2"></label>
+                                <label asp-for="Card.BackText" class="ms-2">@Postcards.Utility.Resources.Resource.TableCardCol21</label>
                             </div>
                             <div class="form-floating py-2 col-6">
                                 @if (details == 2)
@@ -281,7 +283,7 @@
                                 {
                                     <textarea asp-for="Card.BackColor" class="form-control border-0 shadow" rows="4"></textarea>
                                 }
-                                <label asp-for="Card.BackColor" class="ms-2"></label>
+                                <label asp-for="Card.BackColor" class="ms-2">@Postcards.Utility.Resources.Resource.TableCardCol22</label>
                             </div>
                         </div>
                         <div class="row mt-3">
@@ -289,46 +291,46 @@
                                 @if (details == 2)
                                 {
                                     <select asp-for="Card.OriginCountryId" asp-items="@Model.CountryList" class="form-control border-0 shadow" disabled>
-                                        <option disabled selected>-- Country --</option>
+                                        <option disabled selected>@Postcards.Utility.Resources.Resource.TableCardCol44</option>
                                     </select>
                                 }
                                 else
                                 {
                                     <select asp-for="Card.OriginCountryId" asp-items="@Model.CountryList" class="form-control border-0 shadow">
-                                        <option disabled selected>-- Country --</option>
+                                        <option disabled selected>@Postcards.Utility.Resources.Resource.TableCardCol44</option>
                                     </select>
                                 }
-                                <label asp-for="Card.OriginCountryId" class="ms-2"></label>
+                                <label asp-for="Card.OriginCountryId" class="ms-2">@Postcards.Utility.Resources.Resource.TableCardCol30</label>
                             </div>
                             <div class="form-floating py-2 col-4">
                                 @if (details == 2)
                                 {
                                     <select asp-for="Card.PrintedCountryId" asp-items="@Model.CountryList" class="form-control border-0 shadow" disabled>
-                                        <option disabled selected>-- Country --</option>
+                                        <option disabled selected>@Postcards.Utility.Resources.Resource.TableCardCol44</option>
                                     </select>
                                 }
                                 else
                                 {
                                     <select asp-for="Card.PrintedCountryId" asp-items="@Model.CountryList" class="form-control border-0 shadow">
-                                        <option disabled selected>-- Country --</option>
+                                        <option disabled selected>@Postcards.Utility.Resources.Resource.TableCardCol44</option>
                                     </select>
                                 }
-                                <label asp-for="Card.PrintedCountryId" class="ms-2"></label>
+                                <label asp-for="Card.PrintedCountryId" class="ms-2">@Postcards.Utility.Resources.Resource.TableCardCol31</label>
                             </div>
                             <div class="form-floating py-2 col-4">
                                 @if (details == 2)
                                 {
                                     <select asp-for="Card.CardBorderId" asp-items="@Model.BorderList" class="form-control border-0 shadow" disabled>
-                                        <option disabled selected>-- Border --</option>
+                                        <option disabled selected>@Postcards.Utility.Resources.Resource.TableCardCol45</option>
                                     </select>
                                 }
                                 else
                                 {
                                     <select asp-for="Card.CardBorderId" asp-items="@Model.BorderList" class="form-control border-0 shadow">
-                                        <option disabled selected>-- Border --</option>
+                                        <option disabled selected>@Postcards.Utility.Resources.Resource.TableCardCol45</option>
                                     </select>
                                 }
-                                <label asp-for="Card.CardBorderId" class="ms-2"></label>
+                                <label asp-for="Card.CardBorderId" class="ms-2">@Postcards.Utility.Resources.Resource.TableCardCol37</label>
                             </div>
                         </div>
                         <div class="row mt-3">
@@ -336,46 +338,46 @@
                                 @if (details == 2)
                                 {
                                     <select asp-for="Card.CardBrandId" asp-items="@Model.BrandList" class="form-control border-0 shadow" disabled>
-                                        <option disabled selected>-- Publisher --</option>
+                                        <option disabled selected>@Postcards.Utility.Resources.Resource.TableCardCol46</option>
                                     </select>
                                 }
                                 else
                                 {
                                     <select asp-for="Card.CardBrandId" asp-items="@Model.BrandList" class="form-control border-0 shadow">
-                                        <option disabled selected>-- Publisher --</option>
+                                        <option disabled selected>@Postcards.Utility.Resources.Resource.TableCardCol46</option>
                                     </select>
                                 }
-                                <label asp-for="Card.CardBrandId" class="ms-2"></label>
+                                <label asp-for="Card.CardBrandId" class="ms-2">@Postcards.Utility.Resources.Resource.TableCardCol32</label>
                             </div>
                             <div class="form-floating py-2 col-4">
                                 @if (details == 2)
                                 {
                                     <select asp-for="Card.CardColorId" asp-items="@Model.ColorationList" class="form-control border-0 shadow" disabled>
-                                        <option disabled selected>-- Coloration --</option>
+                                        <option disabled selected>@Postcards.Utility.Resources.Resource.TableCardCol47</option>
                                     </select>
                                 }
                                 else
                                 {
                                     <select asp-for="Card.CardColorId" asp-items="@Model.ColorationList" class="form-control border-0 shadow">
-                                        <option disabled selected>-- Coloration --</option>
+                                        <option disabled selected>@Postcards.Utility.Resources.Resource.TableCardCol47</option>
                                     </select>
                                 }
-                                <label asp-for="Card.CardColorId" class="ms-2"></label>
+                                <label asp-for="Card.CardColorId" class="ms-2">@Postcards.Utility.Resources.Resource.TableCardCol33</label>
                             </div>
                             <div class="form-floating py-2 col-4">
                                 @if (details == 2)
                                 {
                                     <select asp-for="Card.CardSizeId" asp-items="@Model.SizeList" class="form-control border-0 shadow" disabled>
-                                        <option disabled selected>-- Size --</option>
+                                        <option disabled selected>@Postcards.Utility.Resources.Resource.TableCardCol48</option>
                                     </select>
                                 }
                                 else
                                 {
                                     <select asp-for="Card.CardSizeId" asp-items="@Model.SizeList" class="form-control border-0 shadow">
-                                        <option disabled selected>-- Size --</option>
+                                        <option disabled selected>@Postcards.Utility.Resources.Resource.TableCardCol48</option>
                                     </select>
                                 }
-                                <label asp-for="Card.CardSizeId" class="ms-2"></label>
+                                <label asp-for="Card.CardSizeId" class="ms-2">@Postcards.Utility.Resources.Resource.TableCardCol34</label>
                             </div>
                         </div>
                         <div class="row mt-3">
@@ -388,42 +390,42 @@
                                 {
                                     <input asp-for="Card.Dimensions" class="form-control border-0 shadow" />
                                 }
-                                <label asp-for="Card.Dimensions" class="ms-2"></label>
+                                <label asp-for="Card.Dimensions" class="ms-2">@Postcards.Utility.Resources.Resource.TableCardCol18</label>
                             </div>
                             <div class="form-floating py-2 col-4">
                                 @if (details == 2)
                                 {
                                     <select asp-for="Card.CardShapeId" asp-items="@Model.ShapeList" class="form-control border-0 shadow" disabled>
-                                        <option disabled selected>-- Shape --</option>
+                                        <option disabled selected>@Postcards.Utility.Resources.Resource.TableCardCol49</option>
                                     </select>
                                 }
                                 else
                                 {
                                     <select asp-for="Card.CardShapeId" asp-items="@Model.ShapeList" class="form-control border-0 shadow">
-                                        <option disabled selected>-- Shape --</option>
+                                        <option disabled selected>@Postcards.Utility.Resources.Resource.TableCardCol49</option>
                                     </select>
                                 }
-                                <label asp-for="Card.CardShapeId" class="ms-2"></label>
+                                <label asp-for="Card.CardShapeId" class="ms-2">@Postcards.Utility.Resources.Resource.TableCardCol35</label>
                             </div>
                             <div class="form-floating py-2 col-4">
                                 @if (details == 2)
                                 {
                                     <select asp-for="Card.CardMatId" asp-items="@Model.MaterialList" class="form-control border-0 shadow" disabled>
-                                        <option disabled selected>-- Material --</option>
+                                        <option disabled selected>@Postcards.Utility.Resources.Resource.TableCardCol50</option>
                                     </select>
                                 }
                                 else
                                 {
                                     <select asp-for="Card.CardMatId" asp-items="@Model.MaterialList" class="form-control border-0 shadow">
-                                        <option disabled selected>-- Material --</option>
+                                        <option disabled selected>@Postcards.Utility.Resources.Resource.TableCardCol50</option>
                                     </select>
                                 }
-                                <label asp-for="Card.CardMatId" class="ms-2"></label>
+                                <label asp-for="Card.CardMatId" class="ms-2">@Postcards.Utility.Resources.Resource.TableCardCol36</label>
                             </div>
                         </div>
                         <div class="row mt-3">
                             <div class="form-check col-3 form-switch">
-                                <label asp-for="Card.NeedReplace" class="form-check-label"></label>
+                                <label asp-for="Card.NeedReplace" class="form-check-label">@Postcards.Utility.Resources.Resource.TableCardCol42</label>
                                 @if (details == 2)
                                 {
                                     <input type="checkbox" asp-for="Card.NeedReplace" class="form-check-input shadow m-1" disabled />
@@ -442,12 +444,12 @@
                                 {
                                     <input asp-for="Card.Number" class="form-control border-0 shadow" rows="4" />
                                 }
-                                <label asp-for="Card.Number" class="ms-2"></label>
+                                <label asp-for="Card.Number" class="ms-2">@Postcards.Utility.Resources.Resource.TableCardCol41</label>
                             </div>
                         </div>
                         <div class="row mt-3">
                             <div class="form-check col-3 form-switch">
-                                <label asp-for="Card.ShwFrtImg" class="form-check-label"></label>
+                                <label asp-for="Card.ShwFrtImg" class="form-check-label">@Postcards.Utility.Resources.Resource.TableCardCol24</label>
                                 @if (details == 2)
                                 {
                                     <input type="checkbox" asp-for="Card.ShwFrtImg" class="form-check-input shadow m-1" disabled />
@@ -461,16 +463,16 @@
                                 @if (details == 2)
                                 {
                                     <select asp-for="Card.FrontOrientId" asp-items="@Model.OrientationList" class="form-control border-0 shadow" disabled>
-                                        <option disabled selected>-- Orientation --</option>
+                                        <option disabled selected>@Postcards.Utility.Resources.Resource.TableCardCol51</option>
                                     </select>
                                 }
                                 else
                                 {
                                     <select asp-for="Card.FrontOrientId" asp-items="@Model.OrientationList" class="form-control border-0 shadow">
-                                        <option disabled selected>-- Orientation --</option>
+                                        <option disabled selected>@Postcards.Utility.Resources.Resource.TableCardCol51</option>
                                     </select>
                                 }
-                                <label asp-for="Card.FrontOrientId" class="ms-2"></label>
+                                <label asp-for="Card.FrontOrientId" class="ms-2">@Postcards.Utility.Resources.Resource.TableCardCol38</label>
                             </div>
                             <div class="form-floating py-2 col-5">
                                 @if (details == 2)
@@ -481,12 +483,12 @@
                                 {
                                     <input type="file" name="fileFront" class="form-control border-0 shadow" />
                                 }
-                                <label asp-for="Card.FrontImg" class="ms-2"></label>
+                                <label asp-for="Card.FrontImg" class="ms-2">@Postcards.Utility.Resources.Resource.TableCardCol25</label>
                             </div>
                         </div>
                         <div class="row mt-3">
                             <div class="form-check col-3 form-switch">
-                                <label asp-for="Card.ShwBckImg" class="form-check-label"></label>
+                                <label asp-for="Card.ShwBckImg" class="form-check-label">@Postcards.Utility.Resources.Resource.TableCardCol26</label>
                                 @if (details == 2)
                                 {
                                     <input type="checkbox" asp-for="Card.ShwBckImg" class="form-check-input shadow m-1" disabled />
@@ -500,16 +502,16 @@
                                 @if (details == 2)
                                 {
                                     <select asp-for="Card.BackOrientId" asp-items="@Model.OrientationList" class="form-control border-0 shadow" disabled>
-                                        <option disabled selected>-- Orientation --</option>
+                                        <option disabled selected>@Postcards.Utility.Resources.Resource.TableCardCol51</option>
                                     </select>
                                 }
                                 else
                                 {
                                     <select asp-for="Card.BackOrientId" asp-items="@Model.OrientationList" class="form-control border-0 shadow">
-                                        <option disabled selected>-- Orientation --</option>
+                                        <option disabled selected>@Postcards.Utility.Resources.Resource.TableCardCol51</option>
                                     </select>
                                 }
-                                <label asp-for="Card.BackOrientId" class="ms-2"></label>
+                                <label asp-for="Card.BackOrientId" class="ms-2">@Postcards.Utility.Resources.Resource.TableCardCol39</label>
                             </div>
                             <div class="form-floating py-2 col-5">
                                 @if (details == 2)
@@ -520,7 +522,7 @@
                                 {
                                     <input type="file" name="fileBack" class="form-control border-0 shadow" />
                                 }
-                                <label asp-for="Card.BackImg" class="ms-2"></label>
+                                <label asp-for="Card.BackImg" class="ms-2">@Postcards.Utility.Resources.Resource.TableCardCol27</label>
                             </div>
                         </div>
                         <div class="row mt-3">
@@ -533,7 +535,7 @@
                                 {
                                     <textarea asp-for="Card.CardDesc" class="form-control border-0 shadow" rows="4"></textarea>
                                 }
-                                <label asp-for="Card.CardDesc" class="ms-2"></label>
+                                <label asp-for="Card.CardDesc" class="ms-2">@Postcards.Utility.Resources.Resource.TableCardCol28</label>
                             </div>
                         </div>
                         <div class="row mt-3">
@@ -546,18 +548,18 @@
                                 {
                                     <textarea asp-for="Card.CardTags" class="form-control border-0 shadow" rows="4"></textarea>
                                 }
-                                <label asp-for="Card.CardTags" class="ms-2"></label>
+                                <label asp-for="Card.CardTags" class="ms-2">@Postcards.Utility.Resources.Resource.TableCardCol29</label>
                             </div>
                         </div>
                         <div class="row mt-3">
                             @if (details != 2)
                             {
                                 <div class="col-6 col-md-3">
-                                    <button type="submit" class="btn btn-primary form-control">Save</button>
+                                    <button type="submit" class="btn btn-primary form-control">@Postcards.Utility.Resources.Resource.UpsertSaveButton</button>
                                 </div>
                             }
                             <div class="col-6 col-md-3">
-                                <a asp-area="Admin" asp-controller="Card" asp-action="Index" class="btn btn-outline-info form-control">Back to list</a>
+                                <a asp-area="Admin" asp-controller="Card" asp-action="Index" class="btn btn-outline-info form-control">@Postcards.Utility.Resources.Resource.ButtonBack</a>
                             </div>
                         </div>
                     </div>
@@ -568,15 +570,15 @@
                         @if (!string.IsNullOrEmpty(Model.Card.FrontImg) || Model.Card.CardId != 0)
                         {
                             <div class="row">
-                                <img src="@Model.Card.FrontImg" style="width:250px;text-align:center" />
+                                <img src="@Model.Card.FrontImg" style="width:250px;text-align:center" onerror="this.onerror=null; this.src='https://common.ruipinto.net/images/sem-imagem.webp';" />
                             </div>
                             @if (Model.Card.IsPuzzle)
                             {
                                 <div class="row mt-2">
-                                    <div style="text-align:center">Puzzle</div>
+                                    <div style="text-align:center">@Postcards.Utility.Resources.Resource.TableCardCol14</div>
                                 </div>
                                 <div class="row">
-                                    <img src="@Model.Card.PuzzleFrtImg" style="width:250px;text-align:center" />
+                                    <img src="@Model.Card.PuzzleFrtImg" style="width:250px;text-align:center" onerror="this.onerror=null; this.src='https://common.ruipinto.net/images/sem-imagem.webp';" />
                                 </div>
                             }
                         }
@@ -587,20 +589,32 @@
                         @if (!string.IsNullOrEmpty(Model.Card.BackImg) || Model.Card.CardId != 0)
                         {
                             <div class="row">
-                                <img src="@Model.Card.BackImg" style="width:250px;text-align:center" />
+                                <img src="@Model.Card.BackImg" style="width:250px;text-align:center" onerror="this.onerror=null; this.src='https://common.ruipinto.net/images/sem-imagem.webp';" />
                             </div>
                         }
                     }
                     @if (Model.Card.FrontImg != null || Model.Card.BackImg != null)
                     {
-                        @if (User.IsInRole(SD.Role_SuperAdmin))
+                        @if(details != 2)
                         {
-                            <div class="row mt-4">
-                                <div class="col-12 col-md-12" style="text-align:center;">
-                                    @* <a asp-area="Admin" asp-controller="Card" asp-action="DeleteImage" asp-route-id="@Model.Card.CardId" class="btn btn-danger form-control">Apagar imagens</a> *@
+                            @if (User.IsInRole(SD.Role_SuperAdmin) && @Model.Card.CardId != 0)
+                            {
+                                <div class="row mt-4">
+                                    <div class="col-12 col-md-12" style="text-align:center;">
+                                        <a asp-area="Admin" asp-controller="Card" asp-action="DeleteImage" asp-route-id="@Model.Card.CardId" class="btn btn-danger form-control">@Postcards.Utility.Resources.Resource.CardDeleteImage</a>
+                                    </div>
                                 </div>
-                            </div>
+                            }
                         }
+                    }
+                    @if (User.IsInRole(SD.Role_SuperAdmin) && @Model.Card.CardId != 0)
+                    {
+                        <div class="row mt-4">
+                            @foreach (var tag in @Model.Card.CardTags.Split(';'))
+                            {
+                                <span class="badge bg-primary text-center text-light rounded mx-1 my-1">@tag</span>
+                            }
+                        </div>
                     }
                 </div>
             </div>
@@ -614,4 +628,48 @@
     @{
         <partial name="_ValidationScriptsPartial" />
     }
+
+    @* <script>
+        document.addEventListener('DOMContentLoaded', () => {
+          const multi = document.getElementById('multiView');
+          const count = document.getElementById('countInput');
+
+          if (!multi || !count) {
+            return;
+          }
+
+          function updateState() {
+            if (multi.checked) {
+              count.disabled = false;
+              count.min = 2;
+              // keep current value if >=2, otherwise set to 2
+              const val = Number(count.value);
+              if (!count.value || isNaN(val) || val < 2) count.value = 2;
+            } else {
+              count.disabled = true;
+              count.min = 1;
+              count.value = 1;
+            }
+          }
+
+          // Guard: ensure number cannot be set below 2 when enabled
+          count.addEventListener('input', () => {
+            if (!multi.checked) return;
+            const v = count.value;
+            if (v === '') return;
+            const n = Number(v);
+            if (isNaN(n)) {
+              count.value = 2;
+              return;
+            }
+            if (n < 2) count.value = 2;
+          });
+
+          multi.addEventListener('change', updateState);
+
+          // initialize
+          updateState();
+        });
+    </script> *@
+
 }

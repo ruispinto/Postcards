@@ -1,0 +1,93 @@
+﻿@{
+    int totalRecords = Convert.ToInt32(ViewBag.TotalRecords);
+}
+
+<div class="card shadow border-0 mt-4" style="background-image:url('../../wwwroot/images/postais.jpg');background-attachment:revert-layer;">
+    <div class="card-header bg-secondary bg-gradient ml-0 py-3">
+        <div class="row">
+            <div class="col-12 text-center">
+                <h3 class="text-white py-2">@Postcards.Utility.Resources.Resource.AboutTitle</h3>
+            </div>
+        </div>
+    </div>
+    <div class="card-body p-4">
+        <div class="row pb-3">
+            <div class="col-6">
+            </div>
+            <div class="col-6 text-end">
+            </div>
+            <div class="col-12">
+                <p>@Postcards.Utility.Resources.Resource.AboutLine1</p>
+                <br />
+                <p>
+                    @Postcards.Utility.Resources.Resource.AboutLine2Part1 
+                    @if(totalRecords == 1)
+                    {
+                        @Postcards.Utility.Resources.Resource.AboutLine2CountSingle
+                    }
+                    else
+                    {
+                        @Postcards.Utility.Resources.Resource.AboutLine2CountMany
+                    }
+                    <strong>@totalRecords</strong>
+                    @if(totalRecords == 1)
+                    {
+                        @Postcards.Utility.Resources.Resource.AboutLine2CountedSingle
+                    }
+                    else
+                    {
+                        @Postcards.Utility.Resources.Resource.AboutLine2CountedMany
+                    }
+                </p>
+                <p></p>
+                <p>@Postcards.Utility.Resources.Resource.AboutLine3</p>
+                <p></p>
+                <table class="display table table-bordered" style="width:23%">
+                    <thead>
+                        <tr class="text-center">
+                            <th class="col-1">@Postcards.Utility.Resources.Resource.AboutLine4Title1</th>
+                            <th class="col-2">@Postcards.Utility.Resources.Resource.AboutLine4Title2</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="text-center"><i class="bi bi-eye"></i></td>
+                            <td>@Postcards.Utility.Resources.Resource.AboutLine5</td>
+                        </tr>
+                        <tr>
+                            <td class="text-center"><i class="bi bi-camera"></i></td>
+                            <td>@Postcards.Utility.Resources.Resource.AboutLine6</td>
+                        </tr>
+                        <tr>
+                            <td class="text-center"><i class="bi bi-back"></i></td>
+                            <td>@Postcards.Utility.Resources.Resource.AboutLine7</td>
+                        </tr>
+                        <tr>
+                            <td class="text-center"><i class="bi bi-puzzle"></i></td>
+                            <td>@Postcards.Utility.Resources.Resource.AboutLine8</td>
+                        </tr>
+                        <tr>
+                            <td class="text-center"><i class="bi bi-border-all"></i></td>
+                            <td>@Postcards.Utility.Resources.Resource.AboutLine9</td>
+                        </tr>
+                        @* <tr>
+                            <td class="text-center"><i class="bi bi-card-list"></i></td>
+                            <td>@Postcards.Utility.Resources.Resource.AboutLine10</td>
+                        </tr> *@
+                    </tbody>
+                </table>
+                <br />
+                <br />
+                <p></p>
+                <p></p>
+                <p>@Postcards.Utility.Resources.Resource.AboutLine14</p>
+                <p>@Postcards.Utility.Resources.Resource.AboutLine15</p>
+                <p>@Postcards.Utility.Resources.Resource.AboutLine16</p>
+                <br />
+                <br />
+                <p></p>
+                <p>@Postcards.Utility.Resources.Resource.AboutLine17 <strong><a href="mailto:ruipinto.collections@gmail.com">ruipinto.collections@gmail.com</a></strong></p>  
+            </div>
+        </div>
+    </div>
+</div>

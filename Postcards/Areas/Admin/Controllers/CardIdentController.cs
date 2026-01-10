@@ -42,15 +42,11 @@ namespace Postcards.Areas.Admin.Controllers
             };
             if (id == null || id == 0)
             {
-                if (identVM.CardIdent.DescFrtIdentEn == null) identVM.CardIdent.DescFrtIdentEn = "-";
-                if (identVM.CardIdent.DescBckIdentEn == null) identVM.CardIdent.DescBckIdentEn = "-";
                 return View(identVM);
             }
             else
             {
                 identVM.CardIdent = _unitOfWork.CardIdent.Get(u => u.IdentId == id);
-                if (identVM.CardIdent.DescFrtIdentEn == null) identVM.CardIdent.DescFrtIdentEn = "-";
-                if (identVM.CardIdent.DescBckIdentEn == null) identVM.CardIdent.DescBckIdentEn = "-";
                 return View(identVM);
             }
         }
@@ -65,14 +61,14 @@ namespace Postcards.Areas.Admin.Controllers
                     _unitOfWork.CardIdent.Add(obj.CardIdent);
                     Card card = _unitOfWork.Card.Get(u => u.CardId == obj.CardIdent.CardOrigId);
                     if (card.IsIdentical != true) card.IsIdentical = true;
-                    TempData["success"] = "Postais idênticos adicionados";
+                    TempData["success"] = @Postcards.Utility.Resources.Resource.UpsertRegistry + " " + @Postcards.Utility.Resources.Resource.UpsertAddedSuccess;
                 }
                 else
                 {
                     _unitOfWork.CardIdent.Update(obj.CardIdent);
                     Card card = _unitOfWork.Card.Get(u => u.CardId == obj.CardIdent.CardOrigId);
                     if (card.IsIdentical != true) card.IsIdentical = true;
-                    TempData["success"] = "Postais idênticos editados";
+                    TempData["success"] = @Postcards.Utility.Resources.Resource.UpsertRegistry + " " + @Postcards.Utility.Resources.Resource.UpsertEditedSuccess;
                 }
                 _unitOfWork.Save();
                 return RedirectToAction("Index", "CardIdent");
@@ -119,7 +115,7 @@ namespace Postcards.Areas.Admin.Controllers
             }
             _unitOfWork.CardIdent.Remove(objFromDb);
             _unitOfWork.Save();
-            TempData["success"] = "Postais idênticos apagados";
+            TempData["success"] = @Postcards.Utility.Resources.Resource.UpsertRegistry + " " + @Postcards.Utility.Resources.Resource.DeletedSuccess;
             return RedirectToAction("Index", "Identical");
         }
 

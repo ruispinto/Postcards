@@ -1,0 +1,313 @@
+﻿@model List<CardVM>
+
+@{
+    int currentPage = Convert.ToInt32(ViewBag.PageNumber);
+    int totalPages = Convert.ToInt32(ViewBag.TotalPages);
+    int previousPage = Math.Max(currentPage - 1, 1);
+    int nextPage = Math.Min(currentPage + 1, totalPages);
+    int totalRecords = Convert.ToInt32(ViewBag.TotalRecords);
+
+    int pageWindow = 2;     // pages before & after current
+}
+
+
+<div class="card shadow border-0 mt-4">
+    <div class="card-header bg-secondary bg-gradient ml-0 py-3">
+        <div class="row">
+            <div class="col-12 text-center">
+                <h3 class="text-white py-2">@Postcards.Utility.Resources.Resource.CatalogTitle</h3>
+            </div>
+        </div>
+    </div>
+</div>
+
+<form method="get" asp-area="Customer",asp-controller="Home",asp-action="Catalogo",asp-route-searchItems="">
+    <div class="container mt-5">
+        <div class="row">
+            <div class="col-12 col-md-5 d-flex">
+                <input type="text" id="searchItems" class="form-control" name="searchItems" placeholder=@Postcards.Utility.Resources.Resource.CatalogSearchText value="@ViewBag.SearchItems" />
+                <button type="submit" class="btn btn-outline-secondary ms-3"><i class="bi bi-search"></i></button>
+            </div>
+            <div class="col-12 col-md-5 d-flex text-center mt-2 mt-md-0">
+                @if (totalRecords == 1)
+                {
+                    <label style="line-height:36px;">@totalRecords @Postcards.Utility.Resources.Resource.CatalogFoundOne</label>
+                }
+                else
+                {
+                    <label style="line-height:36px;">@totalRecords @Postcards.Utility.Resources.Resource.CatalogFoundMany</label>
+                }
+            </div>
+            <div class="col-12 col-md-1 d-flex text-end mt-2 mt-md-0">
+                <a asp-area="Customer" asp-controller="Home" asp-action="MeuCatalogo" class="btn btn-outline-secondary" asp-route-sortBy="Number" asp-route-sortDirection="Asc" asp-route-searchItems="@ViewBag.SearchItems"><i class="bi bi-arrow-up"></i></a>
+                <a asp-area="Customer" asp-controller="Home" asp-action="MeuCatalogo" class="btn btn-outline-secondary" asp-route-sortBy="Number" asp-route-sortDirection="Desc" asp-route-searchItems="@ViewBag.SearchItems"><i class="bi bi-arrow-down"></i></a>
+            </div>
+        </div>
+    </div>
+</form>
+
+
+@if (Model != null && Model.Any())
+{
+    <div class="p-4">
+        <div class="row">
+            <style>
+                /* Image container */
+                .image-container {
+                    max-height: 17rem;
+                }
+
+                /* Horizontal image */
+                .img-horizontal {
+                    max-width: 100%;
+                    max-height: 9rem;
+                    object-fit: contain;
+                }
+
+                /* Vertical image */
+                .img-vertical {
+                    max-height: 9rem;
+                    width: auto;
+                    object-fit: contain;
+                }
+
+                /* Icons column */
+                .icon-column i {
+                    font-size: 1.1rem;
+                }
+
+                .icon-link {
+                    color: inherit;
+                    text-decoration: none;
+                }
+
+                .icon-link:hover {
+                    color: #0d6efd;
+                }
+            </style>
+            <div class="row g-3">
+                @foreach (var card in Model)
+                {
+                    <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                        <div class="card shadow border-0 h-100 card-fixed-width">
+                            <div class="card-body p-2">
+
+                                <!-- ROW 1 : IMAGE + ICONS -->
+                                <div class="row g-0 align-items-center">
+
+                                    <!-- COL-10 : IMAGE -->
+                                    <div class="col-10 d-flex justify-content-center image-container">
+                                        @if (card.Card.IsVisible && card.Card.ShwFrtImg)
+                                        {
+                                            <a asp-area="Customer"
+                                               asp-controller="Home"
+                                               asp-action="DetalhesPostal"
+                                               asp-route-id="@card.Card.CardId"
+                                               asp-route-details="5"
+                                               class="w-100 text-center">
+                                                <img src="@card.Card.FrontImg"
+                                                     class="card-image @(card.Card.FrontOrientId == 1 ? "img-horizontal" : "img-vertical")"
+                                                     data-bs-toggle="tooltip"
+                                                     data-bs-html="true"
+                                                     data-bs-title="@($"{card.Card.CardNumber}<br />{card.Card.Number}")"
+                                                     onerror="this.onerror=null; this.src='https://common.ruipinto.net/images/sem-imagem.webp';" />
+                                            </a>
+                                        }
+                                    </div>
+
+                                    <!-- COL-1 : SPACER -->
+                                    <div class="col-1"></div>
+
+                                    <!-- COL-1 : ICONS -->
+                                    <div class="col-1 d-flex flex-column align-items-center icon-column">
+                                        @if (card.Card.IsVisible)
+                                        {
+                                            <a asp-controller="Home"
+                                               asp-action="DetalhesPostal"
+                                               asp-route-id="@card.Card.CardId"
+                                               asp-route-details="6"
+                                               class="icon-link mb-2">
+                                                <i class="bi bi-camera"></i>
+                                            </a>
+
+                                            @if (card.Card.IsPuzzle)
+                                            {
+                                                <a asp-controller="Home"
+                                                   asp-action="DetalhesPostal"
+                                                   asp-route-id="@card.Card.CardId"
+                                                   asp-route-details="6"
+                                                   class="icon-link mb-2">
+                                                    <i class="bi bi-puzzle"></i>
+                                                </a>
+                                            }
+
+                                            @if (card.Card.IsSeries)
+                                            {
+                                                <a asp-area="Customer"
+                                                   asp-controller="Home"
+                                                   asp-action="Conjuntos"
+                                                   asp-route-details="@card.Card.CardNumber"
+                                                   asp-route-returnUrl="@Context.Request.Path@Context.Request.QueryString"
+                                                   class="icon-link mb-2">
+                                                    <i class="bi bi-border-all"></i>
+                                                </a>
+                                            }
+
+                                            @if (card.Card.IsIdentical)
+                                            {
+                                                <a asp-controller="Home"
+                                                   asp-action="Identicos"
+                                                   class="icon-link">
+                                                    <i class="bi bi-back"></i>
+                                                </a>
+                                            }
+                                        }
+                                    </div>
+                                </div>
+
+                                <!-- ROW 2 : DROPDOWN -->
+                                @if (card.Card.IsVisible)
+                                {
+                                    <div class="row mt-2">
+                                        <div class="col-12 text-center">
+                                            <div class="dropdown">
+                                                <button class="btn btn-sm btn-outline-primary dropdown-toggle w-100"
+                                                        type="button"
+                                                        data-bs-toggle="dropdown">
+                                                    @card.ButtonText
+                                                </button>
+
+                                                <ul class="dropdown-menu w-100 text-center">
+                                                    @foreach (var option in HomeController.Options)
+                                                    {
+                                                        <li>
+                                                            <a class="dropdown-item"
+                                                               asp-area="Customer"
+                                                               asp-controller="Home"
+                                                               asp-action="SetUserType"
+                                                               asp-route-cardId="@card.Card.CardId"
+                                                               asp-route-value="@option.Key">
+                                                                @option.Value
+                                                            </a>
+                                                        </li>
+                                                    }
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                }
+
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+        <div class="mt-5">
+            <ul class="pagination justify-content-center">
+
+                <!-- PREVIOUS -->
+                <li class="page-item @(currentPage == 1 ? "disabled" : "")">
+                    <a class="page-link"
+                       asp-area="Customer"
+                       asp-controller="Home"
+                       asp-action="MeuCatalogo"
+                       asp-route-pageNumber="@previousPage"
+                       asp-route-sortBy="Number"
+                       asp-route-sortDirection="@ViewBag.SortDirection"
+                       asp-route-searchItems="@ViewBag.SearchItems">
+                        @Postcards.Utility.Resources.Resource.CatalogPrevious
+                    </a>
+                </li>
+
+                <!-- FIRST PAGE -->
+                <li class="page-item @(currentPage == 1 ? "active" : "")">
+                    <a class="page-link"
+                       asp-area="Customer"
+                       asp-controller="Home"
+                       asp-action="MeuCatalogo"
+                       asp-route-pageNumber="1"
+                       asp-route-sortBy="Number"
+                       asp-route-sortDirection="@ViewBag.SortDirection"
+                       asp-route-searchItems="@ViewBag.SearchItems">
+                        1
+                    </a>
+                </li>
+
+                <!-- LEFT ELLIPSIS -->
+                @if (currentPage > pageWindow + 2)
+                {
+                    <li class="page-item disabled">
+                        <span class="page-link">…</span>
+                    </li>
+                }
+
+                <!-- PAGE WINDOW -->
+                @for (int i = Math.Max(2, currentPage - pageWindow);
+                            i <= Math.Min(totalPages - 1, currentPage + pageWindow);
+                            i++)
+                {
+                    <li class="page-item @(i == currentPage ? "active" : "")">
+                        <a class="page-link"
+                           asp-area="Customer"
+                           asp-controller="Home"
+                           asp-action="MeuCatalogo"
+                           asp-route-pageNumber="@i"
+                           asp-route-sortBy="Number"
+                           asp-route-sortDirection="@ViewBag.SortDirection"
+                           asp-route-searchItems="@ViewBag.SearchItems">
+                            @i
+                        </a>
+                    </li>
+                }
+
+                <!-- RIGHT ELLIPSIS -->
+                @if (currentPage < totalPages - pageWindow - 1)
+                {
+                    <li class="page-item disabled">
+                        <span class="page-link">…</span>
+                    </li>
+                }
+
+                <!-- LAST PAGE -->
+                @if (totalPages > 1)
+                {
+                    <li class="page-item @(currentPage == totalPages ? "active" : "")">
+                        <a class="page-link"
+                           asp-area="Customer"
+                           asp-controller="Home"
+                           asp-action="MeuCatalogo"
+                           asp-route-pageNumber="@totalPages"
+                           asp-route-sortBy="Number"
+                           asp-route-sortDirection="@ViewBag.SortDirection"
+                           asp-route-searchItems="@ViewBag.SearchItems">
+                            @totalPages
+                        </a>
+                    </li>
+                }
+
+                <!-- NEXT -->
+                <li class="page-item @(currentPage == totalPages ? "disabled" : "")">
+                    <a class="page-link"
+                       asp-area="Customer"
+                       asp-controller="Home"
+                       asp-action="MeuCatalogo"
+                       asp-route-pageNumber="@nextPage"
+                       asp-route-sortBy="Number"
+                       asp-route-sortDirection="@ViewBag.SortDirection"
+                       asp-route-searchItems="@ViewBag.SearchItems">
+                        @Postcards.Utility.Resources.Resource.CatalogNext
+                    </a>
+                </li>
+
+            </ul>
+        </div>
+    </div>
+}
+else
+{
+    <div class="p-4">
+        <p>@Postcards.Utility.Resources.Resource.CatalogNoResults</p>
+    </div>
+}
+

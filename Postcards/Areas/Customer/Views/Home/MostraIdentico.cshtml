@@ -9,7 +9,7 @@
     <div class="card-header bg-secondary bg-gradient ml-0 py-3">
         <div class="row">
             <div class="col-12 text-center">
-                <h3 class="text-white py-2">Identical postcards details</h3>
+                <h3 class="text-white py-2">@Postcards.Utility.Resources.Resource.ShowIdentTitle</h3>
             </div>
         </div>
     </div>
@@ -24,17 +24,17 @@
         <div class="row">
             <div class="border p-3" style="width:100%">
                 <div class="text-center">
-                    <a asp-area="Customer" asp-controller="Home" asp-action="Identicals" class="btn btn-outline-info form-control">Go back</a>
+                    <a asp-area="Customer" asp-controller="Home" asp-action="Identicos" class="btn btn-outline-info form-control">Voltar atrás</a>
                 </div>
                 <div class="row mt-4">
                     <div class="row mb-3">
                         @if (Model.Card1.IsPuzzle == true || Model.Card1.IsSeries == true || Model.Card1.IsIdentical == true || Model.Card2.IsPuzzle == true || Model.Card2.IsSeries == true || Model.Card2.IsIdentical == true)
-                            {
-                                <div class="text-center" style="text-align:center;">
-                                    @numberCard
-                                    <p>@Model.Card1.NameOrig</p>
-                                </div>
-                            }
+                        {
+                            <div class="text-center" style="text-align:center;">
+                                @numberCard
+                                <p>@Model.Card1.NameOrig</p>
+                            </div>
+                        }
                     </div>
                 </div>
                 <div class="row">
@@ -45,13 +45,13 @@
                             {
                                 @if (!string.IsNullOrEmpty(Model.Card1.PuzzleFrtImg) || Model.Card1.CardId != 0)
                                 {
-                                    <img src="@Model.Card1.PuzzleFrtImg" alt="@Model.Card1.CardNumber" width="50%" class="img-fluid" />
+                                    <img src="@Model.Card1.PuzzleFrtImg" alt="@Model.Card1.CardNumber" width="50%" class="img-fluid" onerror="this.onerror=null; this.src='https://common.ruipinto.net/images/sem-imagem.webp';" />
                                 }
 
                             }
                             else if (!string.IsNullOrEmpty(Model.Card1.FrontImg) || Model.Card1.CardId != 0)
                             {
-                                <img src="@Model.Card1.FrontImg" alt="@Model.Card1.CardNumber" width="50%" class="img-fluid" />
+                                <img src="@Model.Card1.FrontImg" alt="@Model.Card1.CardNumber" width="50%" class="img-fluid" onerror="this.onerror=null; this.src='https://common.ruipinto.net/images/sem-imagem.webp';" />
                             }
                         }
                     </div>
@@ -62,22 +62,19 @@
                             {
                                 @if (!string.IsNullOrEmpty(Model.Card2.PuzzleFrtImg) || Model.Card2.CardId != 0)
                                 {
-                                    <img src="@Model.Card2.PuzzleFrtImg" alt="@Model.Card2.CardNumber" width="50%" class="img-fluid" />
+                                    <img src="@Model.Card2.PuzzleFrtImg" alt="@Model.Card2.CardNumber" width="50%" class="img-fluid" onerror="this.onerror=null; this.src='https://common.ruipinto.net/images/sem-imagem.webp';" />
                                 }
 
                             }
                             else if (!string.IsNullOrEmpty(Model.Card2.FrontImg) || Model.Card2.CardId != 0)
                             {
-                                <img src="@Model.Card2.FrontImg" alt="@Model.Card2.CardNumber" width="50%" class="img-fluid" />
+                                <img src="@Model.Card2.FrontImg" alt="@Model.Card2.CardNumber" width="50%" class="img-fluid" onerror="this.onerror=null; this.src='https://common.ruipinto.net/images/sem-imagem.webp';" />
                             }
                         }
                     </div>
                 </div>
                 <div class="text-center mt-1 mb-4">
-                    @if(Model.CardIdent.DescFrtIdentEn != null)
-                    {
-                        @Model.CardIdent.DescFrtIdent
-                    }
+                    @Model.CardIdent.DescFrtIdent
                 </div>
                 <div class="row mt-4">
                     <div class="text-center mb-3">
@@ -85,7 +82,7 @@
                         {
                             @if (!string.IsNullOrEmpty(Model.Card1.BackImg) || Model.Card1.CardId != 0)
                             {
-                                <img src="@Model.Card1.BackImg" alt="@Model.Card1.CardNumber" width="50%" class="img-fluid" />
+                                <img src="@Model.Card1.BackImg" alt="@Model.Card1.CardNumber" width="50%" class="img-fluid" onerror="this.onerror=null; this.src='https://common.ruipinto.net/images/sem-imagem.webp';" />
                             }
                         }
                     </div>
@@ -94,15 +91,12 @@
                         {
                             @if (!string.IsNullOrEmpty(Model.Card2.BackImg) || Model.Card2.CardId != 0)
                             {
-                                <img src="@Model.Card2.BackImg" alt="@Model.Card2.CardNumber" width="50%" class="img-fluid" />
+                                <img src="@Model.Card2.BackImg" alt="@Model.Card2.CardNumber" width="50%" class="img-fluid" onerror="this.onerror=null; this.src='https://common.ruipinto.net/images/sem-imagem.webp';" />
                             }
                         }
                     </div>
                     <div class="text-center mt-1 mb-4">
-                        @if (Model.CardIdent.DescBckIdentEn != null)
-                        {
-                            @Model.CardIdent.DescBckIdent
-                        }
+                        @Model.CardIdent.DescBckIdent
                     </div>
                 </div>
             </div>

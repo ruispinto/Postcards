@@ -1,0 +1,201 @@
+﻿@model CardPuzzleVM
+
+@{
+    int details = Convert.ToInt32(ViewBag.Details);
+}
+
+<div class="card shadow border-0 mt-4">
+    <div class="card-header bg-secondary bg-gradient ml-0 py-3">
+        <div class="row">
+            <div class="col-12 text-center">
+                <h3 class="text-white py-2">
+                    @(Model.CardPuzzle.PuzzleId != 0 ? @Postcards.Utility.Resources.Resource.UpsertEdit : @Postcards.Utility.Resources.Resource.UpsertNew) @Postcards.Utility.Resources.Resource.UpsertCardPuzzleTitle
+                </h3>
+            </div>
+        </div>
+    </div>
+    <div class="card-body p-4">
+        <form method="post" class="row">
+            <input asp-for="CardPuzzle.PuzzleId" hidden />
+            <input asp-for="CardPuzzle.FrontImg" hidden />
+            <input asp-for="CardPuzzle.BackImg" hidden />
+            <div class="row">
+                <div class="col-10">
+                    <div class="border p-3">
+                        <div class="row mt-3">
+                            @if (details != 2)
+                            {
+                                <div class="col-6 col-md-3">
+                                    <button type="submit" class="btn btn-primary form-control">@Postcards.Utility.Resources.Resource.ButtonSave</button>
+                                </div>
+                            }
+                            <div class="col-6 col-md-3">
+                                <a asp-area="Admin" asp-controller="CardPuzzle" asp-action="Index" class="btn btn-outline-info form-control">@Postcards.Utility.Resources.Resource.ButtonBack</a>
+                            </div>
+                        </div>
+                        <div class="row mt-2">
+                            <div class="form-floating py-2 col-4">
+                                @if (details == 2)
+                                {
+                                    <select asp-for="CardPuzzle.PuzzleCardId" asp-items="@Model.CardList" class="form-control border-0 shadow" disabled>
+                                        <option disabled selected>@Postcards.Utility.Resources.Resource.TableCardIdentCol7</option>
+                                    </select>
+                                }
+                                else
+                                {
+                                    <select asp-for="CardPuzzle.PuzzleCardId" asp-items="@Model.CardList" class="form-control border-0 shadow">
+                                        <option disabled selected>@Postcards.Utility.Resources.Resource.TableCardIdentCol7</option>
+                                    </select>
+                                }
+                                <label asp-for="CardPuzzle.PuzzleCardId" class="ms-2">@Postcards.Utility.Resources.Resource.TablePuzzleCol1</label>
+                            </div>
+                            <div class="form-floating py-2 col-2">
+                                @if (details == 2)
+                                {
+                                    <input asp-for="CardPuzzle.PuzzleNumber" class="form-control border-0 shadow" disabled />
+                                }
+                                else
+                                {
+                                    <input asp-for="CardPuzzle.PuzzleNumber" class="form-control border-0 shadow" />
+                                }
+                                <label asp-for="CardPuzzle.PuzzleNumber" class="ms-2">@Postcards.Utility.Resources.Resource.TablePuzzleCol2</label>
+                            </div>
+                            <div class="form-floating py-2 col-3">
+                                <input type="text" value="@Model.CardPuzzle.Card.CardNumber@Model.CardPuzzle.PuzzleNumber.ToString()" class="form-control border-0 shadow" disabled />
+                                <label asp-for="CardPuzzle.PuzzleNumber" class="ms-2">@Postcards.Utility.Resources.Resource.TablePuzzleCol2</label>
+                            </div>
+                        </div>
+                        <div class="row py-3">
+                            <div class="form-floating col-12">
+                                @if (details == 2)
+                                {
+                                    <textarea asp-for="CardPuzzle.NameOrig" class="form-control border-0 shadow" rows="4" disabled></textarea>
+                                }
+                                else
+                                {
+                                    <textarea asp-for="CardPuzzle.NameOrig" class="form-control border-0 shadow" rows="4"></textarea>
+                                }
+                                <label asp-for="CardPuzzle.NameOrig" class="ms-2">@Postcards.Utility.Resources.Resource.TableCardCol2</label>
+                                <span asp-validation-for="CardPuzzle.NameOrig" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="row py-3">
+                            <div class="form-floating col-12">
+                                @if (details == 2)
+                                {
+                                    <textarea asp-for="CardPuzzle.NamePt" class="form-control border-0 shadow" rows="4" disabled></textarea>
+                                }
+                                else
+                                {
+                                    <textarea asp-for="CardPuzzle.NamePt" class="form-control border-0 shadow" rows="4"></textarea>
+                                }
+                                <label asp-for="CardPuzzle.NamePt" class="ms-2">@Postcards.Utility.Resources.Resource.TableCardCol3</label>
+                                <span asp-validation-for="CardPuzzle.NamePt" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="row py-3">
+                            <div class="form-floating col-12">
+                                @if (details == 2)
+                                {
+                                    <textarea asp-for="CardPuzzle.NameEn" class="form-control border-0 shadow" rows="4" disabled></textarea>
+                                }
+                                else
+                                {
+                                    <textarea asp-for="CardPuzzle.NameEn" class="form-control border-0 shadow" rows="4"></textarea>
+                                }
+                                <label asp-for="CardPuzzle.NameEn" class="ms-2">@Postcards.Utility.Resources.Resource.TableCardCol4</label>
+                                <span asp-validation-for="CardPuzzle.NameEn" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="form-check col-3 form-switch">
+                                <label asp-for="CardPuzzle.ShwFrtImg" class="form-check-label">@Postcards.Utility.Resources.Resource.TablePuzzleCol3</label>
+                                @if (details == 2)
+                                {
+                                    <input type="checkbox" asp-for="CardPuzzle.ShwFrtImg" class="form-check-input shadow m-1" disabled />
+                                }
+                                else
+                                {
+                                    <input type="checkbox" asp-for="CardPuzzle.ShwFrtImg" class="form-check-input shadow m-1" />
+                                }
+                            </div>
+                            <div class="form-floating py-2 col-5">
+                                @if (details == 2)
+                                {
+                                    <input type="file" name="fileFront" class="form-control border-0 shadow" disabled />
+                                }
+                                else
+                                {
+                                    <input type="file" name="fileFront" class="form-control border-0 shadow" />
+                                }
+                                <label asp-for="CardPuzzle.FrontImg" class="ms-2">@Postcards.Utility.Resources.Resource.TablePuzzleCol4</label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="form-check col-3 form-switch">
+                                <label asp-for="CardPuzzle.ShwBckImg" class="form-check-label">@Postcards.Utility.Resources.Resource.TablePuzzleCol5</label>
+                                @if (details == 2)
+                                {
+                                    <input type="checkbox" asp-for="CardPuzzle.ShwBckImg" class="form-check-input shadow m-1" disabled />
+                                }
+                                else
+                                {
+                                    <input type="checkbox" asp-for="CardPuzzle.ShwBckImg" class="form-check-input shadow m-1" />
+                                }
+                            </div>
+                            <div class="form-floating py-2 col-5">
+                                @if (details == 2)
+                                {
+                                    <input type="file" name="fileBack" class="form-control border-0 shadow" disabled />
+                                }
+                                else
+                                {
+                                    <input type="file" name="fileBack" class="form-control border-0 shadow" />
+                                }
+                                <label asp-for="CardPuzzle.BackImg" class="ms-2">@Postcards.Utility.Resources.Resource.TablePuzzleCol6</label>
+                            </div>
+                        </div>
+                        <div class="row mt-3">
+                            <div class="form-floating py-2 col-12">
+                                @if (details == 2)
+                                {
+                                    <textarea asp-for="CardPuzzle.PuzzleDesc" class="form-control border-0 shadow" rows="4" disabled></textarea>
+                                }
+                                else
+                                {
+                                    <textarea asp-for="CardPuzzle.PuzzleDesc" class="form-control border-0 shadow" rows="4"></textarea>
+                                }
+                                <label asp-for="CardPuzzle.PuzzleDesc" class="ms-2">@Postcards.Utility.Resources.Resource.TablePuzzleCol7</label>
+                            </div>
+                        </div>
+                        <div class="row mt-3">
+                            @if (details != 2)
+                            {
+                                <div class="col-6 col-md-3">
+                                    <button type="submit" class="btn btn-primary form-control">@Postcards.Utility.Resources.Resource.ButtonSave</button>
+                                </div>
+                            }
+                            <div class="col-6 col-md-3">
+                                <a asp-area="Admin" asp-controller="CardPuzzle" asp-action="Index" class="btn btn-outline-info form-control">@Postcards.Utility.Resources.Resource.ButtonBack</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-2">
+                    @if (!string.IsNullOrEmpty(Model.CardPuzzle.FrontImg) && (Model.CardPuzzle.Card.IsPuzzle == true || Model.CardPuzzle.PuzzleId != 0))
+                    {
+                        <img src="@Model.CardPuzzle.FrontImg" style="width:200px;" onerror="this.onerror=null; this.src='https://common.ruipinto.net/images/sem-imagem.webp';" />
+                    }
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+
+@section Scripts {
+    @{
+        <partial name="_ValidationScriptsPartial" />
+    }
+}

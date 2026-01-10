@@ -24,6 +24,9 @@ namespace Postcards.DataAccess.Repository
         public IShapeRepository Shape { get; private set; }
         public ISizeRepository Size { get; private set; }
         public ICardIdentRepository CardIdent { get; private set; }
+        public ICardPuzzleRepository CardPuzzle { get; private set; }
+        public IUserCollectionRepository UserCollection { get; private set; }
+        public IApplicationUserRepository ApplicationUser { get; private set; }
 
         public UnitOfWork(ApplicationDbContext db)
         {
@@ -38,6 +41,9 @@ namespace Postcards.DataAccess.Repository
             Shape = new ShapeRepository(_db);
             Size = new SizeRepository(_db);
             CardIdent = new CardIdentRepository(_db);
+            CardPuzzle = new CardPuzzleRepository(_db);
+            UserCollection = new UserCollectionRepository(_db);
+            ApplicationUser = new ApplicationUserRepository(_db);
 
             Country = new CountryRepository(_db);
         }

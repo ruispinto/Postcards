@@ -50,12 +50,12 @@ namespace Postcards.Areas.Admin.Controllers
             if (obj.ColorId == 0)
             {
                 _unitOfWork.Coloration.Add(obj);
-                TempData["success"] = "Coloration created successfully";
+                TempData["success"] = @Postcards.Utility.Resources.Resource.TableCardCol33 + " " + @Postcards.Utility.Resources.Resource.UpsertAddedSuccess;
             }
             else
             {
                 _unitOfWork.Coloration.Update(obj);
-                TempData["success"] = "Coloration updated successfully";
+                TempData["success"] = @Postcards.Utility.Resources.Resource.TableCardCol33 + " " + @Postcards.Utility.Resources.Resource.UpsertEditedSuccess;
             }
             _unitOfWork.Save();
             return RedirectToAction("Index", "Coloration");
@@ -87,7 +87,7 @@ namespace Postcards.Areas.Admin.Controllers
             }
             _unitOfWork.Coloration.Remove(objFromDb);
             _unitOfWork.Save();
-            TempData["success"] = "Coloration deleted successfully";
+            TempData["success"] = @Postcards.Utility.Resources.Resource.TableCardCol33 + " " + @Postcards.Utility.Resources.Resource.DeletedSuccess;
             return RedirectToAction("Index", "Coloration");
         }
 

@@ -6,9 +6,9 @@
 
     var dataTable = $('#tblData').DataTable({
         language: {
-            url: 'https://cdn.datatables.net/plug-ins/1.11.5/i18n/en-GB.json'
+            url: 'https://cdn.datatables.net/plug-ins/1.11.5/i18n/pt-PT.json'
         },
-        order: [[1, 'asc']],
+        order: [[0, 'asc']],
         stateSave: true,
         "ajax": {
             url: '/admin/size/datashw',
@@ -24,8 +24,8 @@
                 "data": "sizeId",
                 "render": function (data) {
                     return `<div class="w-75 btn-group" role="group">
-                        <a href="/admin/size/upsert?id=${data}" class="btn btn-primary mx-2"><i class="bi bi-pencil m-2"></i>Edit</a>
-                        <a href="/admin/size/delete?id=${data}" class="btn btn-danger mx-2"><i class="bi bi-trash m-2"></i>Delete</a>
+                        <a href="/admin/size/upsert?id=${data}" class="btn btn-primary mx-2"><i class="bi bi-pencil m-2"></i>Editar</a>
+                        <a href="/admin/size/delete?id=${data}" class="btn btn-danger mx-2"><i class="bi bi-trash m-2"></i>Apagar</a>
                     </div>`
                 }
                 , "width": "25%"

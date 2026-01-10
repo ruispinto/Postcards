@@ -12,8 +12,8 @@ using Postcards.DataAccess.Data;
 namespace Postcards.DataAccess.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20250724104158_AddTablesToDatabase")]
-    partial class AddTablesToDatabase
+    [Migration("20251105174450_AddTableUserCollections")]
+    partial class AddTableUserCollections
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -542,6 +542,62 @@ namespace Postcards.DataAccess.Migrations
                     b.ToTable("CardIdents");
                 });
 
+            modelBuilder.Entity("Postcards.Models.CardPuzzle", b =>
+                {
+                    b.Property<int>("PuzzleId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("PuzzleId"));
+
+                    b.Property<string>("BackImg")
+                        .IsRequired()
+                        .HasMaxLength(120)
+                        .HasColumnType("nvarchar(120)");
+
+                    b.Property<string>("FrontImg")
+                        .IsRequired()
+                        .HasMaxLength(120)
+                        .HasColumnType("nvarchar(120)");
+
+                    b.Property<string>("NameEn")
+                        .IsRequired()
+                        .HasMaxLength(250)
+                        .HasColumnType("nvarchar(250)");
+
+                    b.Property<string>("NameOrig")
+                        .IsRequired()
+                        .HasMaxLength(250)
+                        .HasColumnType("nvarchar(250)");
+
+                    b.Property<string>("NamePt")
+                        .IsRequired()
+                        .HasMaxLength(250)
+                        .HasColumnType("nvarchar(250)");
+
+                    b.Property<int>("PuzzleCardId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("PuzzleDesc")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("PuzzleNumber")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("ShwBckImg")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("ShwFrtImg")
+                        .HasColumnType("bit");
+
+                    b.HasKey("PuzzleId");
+
+                    b.HasIndex("PuzzleCardId");
+
+                    b.ToTable("CardPuzzles");
+                });
+
             modelBuilder.Entity("Postcards.Models.Coloration", b =>
                 {
                     b.Property<int>("ColorId")
@@ -574,7 +630,7 @@ namespace Postcards.DataAccess.Migrations
                         new
                         {
                             ColorId = 2,
-                            Name = "Preto e Branco",
+                            Name = "Preto & Branco",
                             NameEn = "Black & White"
                         },
                         new
@@ -672,7 +728,7 @@ namespace Postcards.DataAccess.Migrations
                         new
                         {
                             MatId = 4,
-                            Name = "Papel/Cartão",
+                            Name = "Papel/Cardtão",
                             NameEn = "Paper/Cardboard"
                         },
                         new
@@ -909,7 +965,7 @@ namespace Postcards.DataAccess.Migrations
                         new
                         {
                             ShapeId = 4,
-                            Name = "Flor",
+                            Name = "Flôr",
                             NameEn = "Flower"
                         },
                         new
@@ -979,6 +1035,63 @@ namespace Postcards.DataAccess.Migrations
                             Name = "N/D",
                             NameEn = "N/A"
                         });
+                });
+
+            modelBuilder.Entity("Postcards.Models.UserCollection", b =>
+                {
+                    b.Property<int>("ColId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ColId"));
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("IsFav")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("QtyOwned")
+                        .HasColumnType("int");
+
+                    b.Property<double>("TansactValue")
+                        .HasColumnType("float");
+
+                    b.Property<DateOnly>("TransactDate")
+                        .HasColumnType("date");
+
+                    b.Property<string>("TransactPlace")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<int>("TransactType")
+                        .HasColumnType("int");
+
+                    b.Property<int>("UserCardId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("UserChoosing")
+                        .HasColumnType("int");
+
+                    b.Property<string>("UserCollectorId")
+                        .IsRequired()
+                        .HasMaxLength(450)
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<int>("UserCountryId")
+                        .HasColumnType("int");
+
+                    b.HasKey("ColId");
+
+                    b.HasIndex("UserCardId");
+
+                    b.HasIndex("UserCollectorId");
+
+                    b.HasIndex("UserCountryId");
+
+                    b.ToTable("UserCollections");
                 });
 
             modelBuilder.Entity("Postcards.Models.ApplicationUser", b =>
@@ -1151,6 +1264,17 @@ namespace Postcards.DataAccess.Migrations
                     b.Navigation("Card2");
                 });
 
+            modelBuilder.Entity("Postcards.Models.CardPuzzle", b =>
+                {
+                    b.HasOne("Postcards.Models.Card", "Card")
+                        .WithMany()
+                        .HasForeignKey("PuzzleCardId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Card");
+                });
+
             modelBuilder.Entity("Postcards.Models.Serie", b =>
                 {
                     b.HasOne("Postcards.Models.Orientation", "Orientation2")
@@ -1182,6 +1306,33 @@ namespace Postcards.DataAccess.Migrations
                     b.Navigation("Orientation1");
 
                     b.Navigation("Orientation2");
+                });
+
+            modelBuilder.Entity("Postcards.Models.UserCollection", b =>
+                {
+                    b.HasOne("Postcards.Models.Card", "Card")
+                        .WithMany()
+                        .HasForeignKey("UserCardId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Postcards.Models.ApplicationUser", "ApplicationUser")
+                        .WithMany()
+                        .HasForeignKey("UserCollectorId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Postcards.Models.Country", "Country")
+                        .WithMany()
+                        .HasForeignKey("UserCountryId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("ApplicationUser");
+
+                    b.Navigation("Card");
+
+                    b.Navigation("Country");
                 });
 #pragma warning restore 612, 618
         }

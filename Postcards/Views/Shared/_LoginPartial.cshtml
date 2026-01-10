@@ -4,24 +4,40 @@
 @inject UserManager<IdentityUser> UserManager
 
 <ul class="navbar-nav">
-@if (SignInManager.IsSignedIn(User))
-{
-    <li class="nav-item">
-            <a id="manage" class="nav-link" asp-area="Identity" asp-page="/Account/Manage/Index" title="Manage account">Manage @UserManager.GetUserName(User)</a>
-    </li>
-    <li class="nav-item">
-        <form id="logoutForm" class="form-inline" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })">
-            <button id="logout" type="submit" class="nav-link btn btn-link border-0"><i class="bi bi-unlock m-2"></i>Logout</button>
-        </form>
-    </li>
-}
-else
-{
-    <li class="nav-item">
-        <a class="nav-link disabled" id="register" asp-area="Identity" asp-page="/Account/Register">Register</a>
-    </li>
-    <li class="nav-item">
-            <a class="nav-link" id="login" asp-area="Identity" asp-page="/Account/Login"><i class="bi bi-lock m-2"></i>Login</a>
-    </li>
-}
+    @* <li class="nav-item dropdown">
+        <a class="nav-link dropdown-toggle disabled" href="#" id="navbarDarkDropdownMenuLink" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            @if (Thread.CurrentThread.CurrentCulture.ToString() == "pt")
+            {
+                <span>@Postcards.Utility.Resources.Resource.LangENMenu</span>
+            }
+            else
+            {
+                <span>@Postcards.Utility.Resources.Resource.LangPTMenu</span>
+            }
+        </a>
+        <ul class="dropdown-menu dropdown-menu-dark" aria-labelledby="navbarDarkDropdownMenuLink">
+            <li><a class="dropdown-item" asp-action="ChangeLanguage" asp-route-lang="pt">@Postcards.Utility.Resources.Resource.LangPTMenu</a></li>
+            <li><a class="dropdown-item" asp-action="ChangeLanguage" asp-route-lang="en">@Postcards.Utility.Resources.Resource.LangENMenu</a></li>
+        </ul>
+    </li> *@
+    @if (SignInManager.IsSignedIn(User))
+    {
+        <li class="nav-item">
+            <a id="manage" class="nav-link" asp-area="Identity" asp-page="/Account/Manage/Index" title="@Postcards.Utility.Resources.Resource.LoginManageUserAccount">@Postcards.Utility.Resources.Resource.UsersManageMenu @UserManager.GetUserName(User)</a>
+        </li>
+        <li class="nav-item">
+            <form id="logoutForm" class="form-inline" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })">
+                <button id="logout" type="submit" class="nav-link btn btn-link border-0"><i class="bi bi-unlock m-2"></i>@Postcards.Utility.Resources.Resource.LoginExitUser</button>
+            </form>
+        </li>
+    }
+    else
+    {
+        <li class="nav-item">
+            <a class="nav-link disabled" id="register" asp-area="Identity" asp-page="/Account/Register">@Postcards.Utility.Resources.Resource.UsersNew</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" id="login" asp-area="Identity" asp-page="/Account/Login"><i class="bi bi-lock m-2"></i>@Postcards.Utility.Resources.Resource.LoginLoginMenu</a>
+        </li>
+    }
 </ul>

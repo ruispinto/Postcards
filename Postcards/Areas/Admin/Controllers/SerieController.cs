@@ -29,23 +29,23 @@ namespace Postcards.Areas.Admin.Controllers
             return View(objList);
         }
 
-        public IActionResult Upsert(int? id, bool? copyData)
+        public IActionResult Upsert(int? id, int? details, bool? copyData)
         {
             SerieVM serieVM = new()
             {
                 CardList = _unitOfWork.Card.GetAll().Where(u => u.IsSeries == true).Select(u => new SelectListItem
                 {
-                    Text = u.CardNumber + " > " + u.NameEn,
+                    Text = u.CardNumber,// + " > " + u.NamePt,
                     Value = u.CardId.ToString()
                 }),
                 ColorationList = _unitOfWork.Coloration.GetAll().Select(u => new SelectListItem
                 {
-                    Text = u.NameEn,
+                    Text = u.Name,
                     Value = u.ColorId.ToString()
                 }),
-                CountryList = _unitOfWork.Country.GetAll().OrderBy(u => u.NameEn).Select(u => new SelectListItem
+                CountryList = _unitOfWork.Country.GetAll().OrderBy(u => u.NamePt).Select(u => new SelectListItem
                 {
-                    Text = u.NameEn,
+                    Text = u.NamePt,
                     Value = u.CountryId.ToString()
                 }),
                 OrientationList = _unitOfWork.Orientation.GetAll().Select(u => new SelectListItem
@@ -64,7 +64,7 @@ namespace Postcards.Areas.Admin.Controllers
                 serieVM.Serie.HasFrame = false;
                 serieVM.Serie.ShwFrtImg = true;
                 serieVM.Serie.ShwBckImg = true;
-                serieVM.Serie.SerieDesc = ".";
+                serieVM.Serie.SerieDesc = "-";
                 return View(serieVM);
             }
             else
@@ -83,7 +83,7 @@ namespace Postcards.Areas.Admin.Controllers
                         serieVM.Serie.SerieNumber = lastSerie.SerieNumber + "A";
                         serieVM.Serie.NameOrig = lastSerie.NameOrig;
                         serieVM.Serie.NamePt = lastSerie.NamePt;
-                        //serieVM.Serie.NameEn = lastSerie.NameEn;
+                        serieVM.Serie.NameEn = lastSerie.NameEn;
                         serieVM.Serie.PrintYear = lastSerie.PrintYear;
                         serieVM.Serie.PhotoYear = lastSerie.PhotoYear;
                         serieVM.Serie.TotalPhotos = lastSerie.TotalPhotos;
@@ -103,8 +103,8 @@ namespace Postcards.Areas.Admin.Controllers
                         serieVM.Serie.SerieColorId = lastSerie.SerieColorId;
                         serieVM.Serie.FrontOrientId = lastSerie.FrontOrientId;
                         serieVM.Serie.BackOrientId = lastSerie.BackOrientId;
-                        serieVM.Serie.BackImg = "https://postais.ruipinto.net/images/cards/" + serieVM.Serie.Card.CardNumber + serieVM.Serie.SerieNumber.ToString().Trim() + "b.png";
-                        serieVM.Serie.FrontImg = "https://postais.ruipinto.net/images/cards/" + serieVM.Serie.Card.CardNumber + serieVM.Serie.SerieNumber.ToString().Trim() + "f.png";
+                        serieVM.Serie.BackImg = "https://common.ruipinto.net/images/cards/" + serieVM.Serie.Card.CardNumber + serieVM.Serie.SerieNumber.ToString().Trim() + "b.webp";
+                        serieVM.Serie.FrontImg = "https://common.ruipinto.net/images/cards/" + serieVM.Serie.Card.CardNumber + serieVM.Serie.SerieNumber.ToString().Trim() + "f.webp";
                     }
                 }
                 return View(serieVM);
@@ -120,7 +120,7 @@ namespace Postcards.Areas.Admin.Controllers
             if (fileFront != null)
             {
                 string fileNameFront = Path.GetFileName(fileFront.FileName);
-                string newFileFront = "https://postais.ruipinto.net/images/cards/" + obj.Serie.Card.CardNumber.Trim() + obj.Serie.SerieNumber.Trim() + "f" + Path.GetExtension(fileNameFront);
+                string newFileFront = "https://common.ruipinto.net/images/cards/" + obj.Serie.Card.CardNumber.Trim() + obj.Serie.SerieNumber.Trim() + "f" + Path.GetExtension(fileNameFront);
 
                 if (!string.IsNullOrEmpty(obj.Serie.FrontImg))
                 {
@@ -145,12 +145,12 @@ namespace Postcards.Areas.Admin.Controllers
                     Console.WriteLine(ex);
                     throw;
                 }
-                obj.Serie.FrontImg = @"https://postais.ruipinto.net/images/cards/" + newFileFront;
+                obj.Serie.FrontImg = @"https://common.ruipinto.net/images/cards/" + newFileFront;
             }
             if (fileBack != null)
             {
                 string fileNameBack = Path.GetFileName(fileBack.FileName);
-                string newFileBack = "https://postais.ruipinto.net/images/cards/" + obj.Serie.Card.CardNumber.Trim() + obj.Serie.SerieNumber.Trim() + "b" + Path.GetExtension(fileNameBack);
+                string newFileBack = "https://common.ruipinto.net/images/cards/" + obj.Serie.Card.CardNumber.Trim() + obj.Serie.SerieNumber.Trim() + "b" + Path.GetExtension(fileNameBack);
 
                 if (!string.IsNullOrEmpty(obj.Serie.BackImg))
                 {
@@ -175,25 +175,23 @@ namespace Postcards.Areas.Admin.Controllers
                     Console.WriteLine(ex);
                     throw;
                 }
-                obj.Serie.FrontImg = @"https://postais.ruipinto.net/images/cards/" + fileNameBack;
+                obj.Serie.FrontImg = @"https://common.ruipinto.net/images/cards/" + fileNameBack;
             }
 
-            obj.Serie.FrontImg = "https://postais.ruipinto.net/images/cards/" + obj.Serie.SerieNumber.Trim() + "f.png";
-            obj.Serie.BackImg = "https://postais.ruipinto.net/images/cards/" + obj.Serie.SerieNumber.Trim() + "b.png";
-            //if (string.IsNullOrEmpty(obj.Serie.FrontImg)) obj.Serie.FrontImg = " ";
-            //if (string.IsNullOrEmpty(obj.Serie.BackImg)) obj.Serie.BackImg = " ";
+            obj.Serie.FrontImg = "https://common.ruipinto.net/images/cards/" + obj.Serie.Card.CardNumber.Trim() + obj.Serie.SerieNumber.Trim() + "f.webp";
+            obj.Serie.BackImg = "https://common.ruipinto.net/images/cards/" + obj.Serie.Card.CardNumber.Trim() + obj.Serie.SerieNumber.Trim() + "b.webp";
             if (string.IsNullOrEmpty(obj.Serie.SerieDesc)) obj.Serie.SerieDesc = " ";
             if (string.IsNullOrEmpty(obj.Serie.SerieTags)) obj.Serie.SerieTags = " ";
 
             if (obj.Serie.SerieId == 0)
             {
                 _unitOfWork.Serie.Add(obj.Serie);
-                TempData["success"] = "Postcard created successfully";
+                TempData["success"] = @Postcards.Utility.Resources.Resource.TableCardCol13 + " " + @Postcards.Utility.Resources.Resource.UpsertAddedSuccess;
             }
             else
             {
                 _unitOfWork.Serie.Update(obj.Serie);
-                TempData["success"] = "Postcard updated successfully";
+                TempData["success"] = @Postcards.Utility.Resources.Resource.TableCardCol13 + " " + @Postcards.Utility.Resources.Resource.UpsertEditedSuccess;
             }
             _unitOfWork.Save();
             return RedirectToAction("Index", "Serie");
@@ -225,7 +223,7 @@ namespace Postcards.Areas.Admin.Controllers
             }
             _unitOfWork.Serie.Remove(objFromDb);
             _unitOfWork.Save();
-            TempData["success"] = "Postcard deleted successfully";
+            TempData["success"] = @Postcards.Utility.Resources.Resource.TableCardCol13 + " " + @Postcards.Utility.Resources.Resource.DeletedSuccess;
             return RedirectToAction("Index", "Serie");
         }
 
@@ -280,7 +278,7 @@ namespace Postcards.Areas.Admin.Controllers
             objFromDb.BackImg = "";
             _unitOfWork.Serie.Update(objFromDb);
             _unitOfWork.Save();
-            return RedirectToAction("Upsert", "Serie", id);
+            return RedirectToAction("Index", "Serie", id);
         }
 
 

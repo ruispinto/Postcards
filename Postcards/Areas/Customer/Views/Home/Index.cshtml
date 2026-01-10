@@ -4,7 +4,7 @@
     <div class="card-header bg-secondary bg-gradient ml-0 py-3">
         <div class="row">
             <div class="col-12 text-center">
-                <h3 class="text-white py-2">Favorites</h3>
+                <h3 class="text-white py-2">@Postcards.Utility.Resources.Resource.HomeFavTitle</h3>
             </div>
         </div>
     </div>
@@ -23,8 +23,8 @@
                                         {
                                             @if (String.IsNullOrEmpty(cards.FrontImg) != null)
                                             {
-                                                <a asp-area="Customer" asp-controller="Home" asp-action="CardDetail" asp-route-id="@cards.CardId" asp-route-details="1" class="btn form-control">
-                                                    <img src="@cards.FrontImg" style="width:100%;border-radius:8px" alt="@cards.NamePt" class="card-img-top rounded" onerror="this.onerror=null; this.src='https://postcards.ruipinto.net/images/no-image-23499.png';" title="@cards.CardNumber
+                                                <a asp-area="Customer" asp-controller="Home" asp-action="DetalhesPostal" asp-route-id="@cards.CardId" asp-route-details="1" class="btn form-control">
+                                                    <img src="@cards.FrontImg" style="width:100%;height:90%;border-radius:8px" alt="@cards.NamePt" class="card-img-top rounded" onerror="this.onerror=null; this.src='https://common.ruipinto.net/images/sem-imagem.webp';" title="@cards.CardNumber
 @cards.Number" />
                                                 </a>
                                             }
@@ -37,8 +37,8 @@
                                         {
                                             @if (String.IsNullOrEmpty(cards.FrontImg) != null)
                                             {
-                                                <a asp-area="Customer" asp-controller="Home" asp-action="CardDetail" asp-route-id="@cards.CardId" asp-route-details="1" class="btn form-control">
-                                                    <img src="@cards.FrontImg" style="height:30%;width:50%;border-radius:8px" alt="@cards.NamePt" class="card-img-top rounded" onerror="this.onerror=null; this.src='https://postcards.ruipinto.net/images/no-image-23499.png';" title="@cards.CardNumber
+                                                <a asp-area="Customer" asp-controller="Home" asp-action="DetalhesPostal" asp-route-id="@cards.CardId" asp-route-details="1" class="btn form-control">
+                                                    <img src="@cards.FrontImg" style="height:30%;width:50%;border-radius:8px" alt="@cards.NamePt" class="card-img-top rounded" onerror="this.onerror=null; this.src='https://common.ruipinto.net/images/sem-imagem.webp';" title="@cards.CardNumber
 @cards.Number" />
                                                 </a>
                                             }
@@ -57,4 +57,6 @@
         </div>
     </div>
 </div>
+
+
 

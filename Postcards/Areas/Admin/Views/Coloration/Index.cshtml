@@ -4,7 +4,7 @@
     <div class="card-header bg-secondary bg-gradient ml-0 py-3">
         <div class="row">
             <div class="col-12 text-center">
-                <h3 class="text-white py-2">Coloration list</h3>
+                <h3 class="text-white py-2">@Postcards.Utility.Resources.Resource.ManageColorMenu</h3>
             </div>
         </div>
     </div>
@@ -15,15 +15,15 @@
             </div>
             <div class="col-6 text-end">
                 <a asp-area="Admin" asp-controller="Coloration" asp-action="Upsert" class="btn btn-primary">
-                    <i class="bi bi-plus-square-fill m-2"></i>Add
+                    <i class="bi bi-plus-square-fill m-2"></i>@Postcards.Utility.Resources.Resource.UpsertAdd
                 </a>
             </div>
         </div>
         <table class="table table-bordered table-striped">
             <thead>
                 <tr>
-                    <th>Coloration (PT)</th>
-                    <th>Coloration (EN)</th>
+                    <th>@Postcards.Utility.Resources.Resource.TableColorName</th>
+                    <th>@Postcards.Utility.Resources.Resource.TableColorNameEn</th>
                     <th></th>
                 </tr>
             </thead>
@@ -36,4 +36,3 @@
 {
     <script src="~/js/coloration.js"></script>
 }
-

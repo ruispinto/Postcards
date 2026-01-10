@@ -1,0 +1,46 @@
+﻿Latest Version:
+
+	2.53 (current) (2026-01-09):
+		- Added: added a new page when the user clicks in a postcard in the sets listing page, showing all images of the postcards in that set with pagination
+	2.52 (2026-01-06):
+		- Added: added the option 'Sets' to the menu
+		- Added: the 'Sets' page to show postcard sets
+		- Added: two buttons to the Sets page - one gos back to the previous page and the other clears the filter used
+		- Fixed: minor visual issues in the sets admin page
+		- Fixed: the 'set' link in the catalog page now redirects to the correct set page
+		- Fixed: when in the catalog if the user clicks in the 'set' button it jumps to the sets page filtering the result by the postcard set clicked (logged in or not)
+	2.51a (2025-12-27):
+		- Fixed: catalog page now is equal before and after login (showing independent postcards and icons)
+	2.51 (2025-12-27):
+		- Added: an icon to show only the photos in the catalog (no postcards info)
+		- Fixed: catalog page after login wasn't showing the postcards and icons correctly
+		- Fixed: when clicking in an icon in the catalog, it is showing the correct details page now, both before and after login
+	2.50 (2025-12-22):
+		- When adding new postcards, it uses username and also creates a new record with default options for the user to be used in cataloging postcards
+		- Fixed: when a user was logged in and was viewing a postcard (or just its image), it was returning back to the wrong catalog
+		- Fixed: renewed catalog page to show the postcards in a more pleasant format
+		- Fixed: centered page numbers in the bottom of the catalog have been fixed to show a small amount of pages despite the total number of pages
+	2.40c (2025-12-08):
+		- Fixed the icons in the catalog / my catalog page
+		- Added all the translation resources in english (not available yet)
+	2.40b (2025-11-26):
+		- Added login by a facebook account
+		- Added login by a google account
+		- Added login by a microsoft account
+	2.40a (2025-11-25):
+		- small fixes in the catalog page after login
+	2.40 (2025-10-31):
+		- Added default resource language file in Portuguese (Portugal)
+		- Added new resource language file in English (United States)
+	2.33 (2025-10-15):
+		- Added default image when no image was found
+		- Changed the image links to be from common folder instead of the postcards folder
+		- Changed the images links to be used only in webp format
+	2.32 (2025-10-02):
+		- Removed the language menu
+		- Fixed the delete image button in the postcard upsert page to show only when updating
+		- Changed the height in the footer and moved the style to the footer page only
+		- Added a version control info file into the webpage
+
+	2.00 (January 2025):
+		- created the web version of the postcards catalog to be able to work in every device using a web browser (windows, mac, linux, android, ios, eReaders with browser, etc)

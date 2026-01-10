@@ -6,9 +6,9 @@
 
     var dataTable = $('#tblData').DataTable({
         language: {
-            url: 'https://cdn.datatables.net/plug-ins/1.11.5/i18n/en-GB.json'
+            url: 'https://cdn.datatables.net/plug-ins/1.11.5/i18n/pt-PT.json'
         },
-        order: [[, 'asc']],
+        order: [[0, 'asc']],
         stateSave: true,
         "ajax": {
             url: '/admin/orientation/datashw',
@@ -18,14 +18,14 @@
             }
         },
         "columns": [
-            { "data": "nameEn", "width": "32%", "style": "vertical-align:middle" },
             { "data": "name", "width": "32%", "style": "vertical-align:middle" },
+            { "data": "nameEn", "width": "32%", "style": "vertical-align:middle" },
             {
                 "data": "orientId",
                 "render": function (data) {
                     return `<div class="w-75 btn-group" role="group">
-                        <a href="/admin/orientation/upsert?id=${data}" class="btn btn-primary mx-2"><i class="bi bi-pencil m-2"></i>Edit</a>
-                        <a href="/admin/orientation/delete?id=${data}" class="btn btn-danger mx-2"><i class="bi bi-trash m-2"></i>Delete</a>
+                        <a href="/admin/orientation/upsert?id=${data}" class="btn btn-primary mx-2"><i class="bi bi-pencil m-2"></i>Editar</a>
+                        <a href="/admin/orientation/delete?id=${data}" class="btn btn-danger mx-2"><i class="bi bi-trash m-2"></i>Apagar</a>
                     </div>`
                 }
                 , "width": "25%"

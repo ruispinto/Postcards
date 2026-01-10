@@ -10,5 +10,6 @@ namespace Postcards.DataAccess.Repository.IRepository
     public interface ISerieRepository : IRepository<Serie>
     {
         void Update(Serie obj);
+        int CountAll(int? id);
     }
 }

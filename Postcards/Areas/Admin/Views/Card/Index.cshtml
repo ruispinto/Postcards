@@ -4,7 +4,7 @@
     <div class="card-header bg-secondary bg-gradient ml-0 py-3">
         <div class="row">
             <div class="col-12 text-center">
-                <h3 class="text-white py-2">Postcards list</h3>
+                <h3 class="text-white py-2">@Postcards.Utility.Resources.Resource.ManagePostcardsMenu</h3>
             </div>
         </div>
     </div>
@@ -15,18 +15,18 @@
             </div>
             <div class="col-6 text-end">
                 <a asp-area="Admin" asp-controller="Card" asp-action="Upsert" class="btn btn-primary">
-                    <i class="bi bi-plus-square-fill m-2"></i>Add
+                    <i class="bi bi-plus-square-fill m-2"></i>@Postcards.Utility.Resources.Resource.UpsertAdd
                 </a>
             </div>
         </div>
         <table id="tblData" class="display table table-bordered table-striped" style="width:100%">
             <thead>
                 <tr class="text-center">
-                    <th>Photo</th>
-                    <th>Title</th>
-                    <th>Number</th>
-                    <th>Publisher</th>
-                    <th>Options</th>
+                    <th>@Postcards.Utility.Resources.Resource.ListPhotoTitle</th>
+                    <th>@Postcards.Utility.Resources.Resource.ListTitleTitle</th>
+                    <th>@Postcards.Utility.Resources.Resource.ListNumberTitle</th>
+                    <th>@Postcards.Utility.Resources.Resource.ListPubTitle</th>
+                    <th></th>
                 </tr>
             </thead>
         </table>

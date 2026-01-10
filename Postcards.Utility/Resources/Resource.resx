@@ -1,0 +1,1011 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AboutMenu" xml:space="preserve">
+    <value>Sobre</value>
+  </data>
+  <data name="CatalogOption1" xml:space="preserve">
+    <value>O meu catálogo</value>
+  </data>
+  <data name="IdenticalMenu" xml:space="preserve">
+    <value>Idênticos</value>
+  </data>
+  <data name="ListOption" xml:space="preserve">
+    <value>Lista</value>
+  </data>
+  <data name="ManageMenu" xml:space="preserve">
+    <value>Gestão</value>
+  </data>
+  <data name="ManageSeriesMenu" xml:space="preserve">
+    <value>Conjuntos</value>
+  </data>
+  <data name="ManagePostcardsMenu" xml:space="preserve">
+    <value>Postais</value>
+  </data>
+  <data name="NavHeader" xml:space="preserve">
+    <value>Postais</value>
+  </data>
+  <data name="ManageIdenticalMenu" xml:space="preserve">
+    <value>Idênticos</value>
+  </data>
+  <data name="ManagePuzzleMenu" xml:space="preserve">
+    <value>Puzzles</value>
+  </data>
+  <data name="ManageBorderMenu" xml:space="preserve">
+    <value>Rebordos</value>
+  </data>
+  <data name="ManageBrandMenu" xml:space="preserve">
+    <value>Editoras</value>
+  </data>
+  <data name="ManageColorMenu" xml:space="preserve">
+    <value>Coloração</value>
+  </data>
+  <data name="ManageMaterialMenu" xml:space="preserve">
+    <value>Materiais</value>
+  </data>
+  <data name="ManageOrientMenu" xml:space="preserve">
+    <value>Orientação</value>
+  </data>
+  <data name="ManageShapeMenu" xml:space="preserve">
+    <value>Formas</value>
+  </data>
+  <data name="ManageSizeMenu" xml:space="preserve">
+    <value>Tamanhos</value>
+  </data>
+  <data name="UsersMenu" xml:space="preserve">
+    <value>Utilizadores</value>
+  </data>
+  <data name="UsersNew" xml:space="preserve">
+    <value>Registar</value>
+  </data>
+  <data name="UsersManageMenu" xml:space="preserve">
+    <value>Gerir</value>
+  </data>
+  <data name="LangPTMenu" xml:space="preserve">
+    <value>Português</value>
+  </data>
+  <data name="LangENMenu" xml:space="preserve">
+    <value>English</value>
+  </data>
+  <data name="LoginManageUserAccount" xml:space="preserve">
+    <value>Gerir conta</value>
+  </data>
+  <data name="LoginExitUser" xml:space="preserve">
+    <value>Sair</value>
+  </data>
+  <data name="LoginNewMenu" xml:space="preserve">
+    <value>Registar</value>
+  </data>
+  <data name="LoginLoginMenu" xml:space="preserve">
+    <value>Iniciar sessão</value>
+  </data>
+  <data name="HomeFavTitle" xml:space="preserve">
+    <value>Favoritos</value>
+  </data>
+  <data name="PostcardsListTitle" xml:space="preserve">
+    <value>Lista de postais</value>
+  </data>
+  <data name="ListPhotoTitle" xml:space="preserve">
+    <value>Foto</value>
+  </data>
+  <data name="ListTitleTitle" xml:space="preserve">
+    <value>Título</value>
+  </data>
+  <data name="ListNumberTitle" xml:space="preserve">
+    <value>Código</value>
+  </data>
+  <data name="ListPubTitle" xml:space="preserve">
+    <value>Editora</value>
+  </data>
+  <data name="CatalogTitle" xml:space="preserve">
+    <value>Catálogo de postais</value>
+  </data>
+  <data name="CatalogSearchText" xml:space="preserve">
+    <value>Texto a pesquisar</value>
+  </data>
+  <data name="CatalogFoundOne" xml:space="preserve">
+    <value>postal encontrado</value>
+  </data>
+  <data name="CatalogFoundMany" xml:space="preserve">
+    <value>postais encontrados</value>
+  </data>
+  <data name="CatalogPrevious" xml:space="preserve">
+    <value>Anterior</value>
+  </data>
+  <data name="CatalogNext" xml:space="preserve">
+    <value>Próximo</value>
+  </data>
+  <data name="CatalogNoResults" xml:space="preserve">
+    <value>Pesquisa sem resultados.</value>
+  </data>
+  <data name="IdenticalImage1Title" xml:space="preserve">
+    <value>Imagem 1</value>
+  </data>
+  <data name="IdenticalImage2Title" xml:space="preserve">
+    <value>Imagem 2</value>
+  </data>
+  <data name="IdenticalNumber1Title" xml:space="preserve">
+    <value>Cód.Original</value>
+  </data>
+  <data name="IdenticalNumber2Title" xml:space="preserve">
+    <value>Cód.Idêntico</value>
+  </data>
+  <data name="AboutTitle" xml:space="preserve">
+    <value>Sobre esta página</value>
+  </data>
+  <data name="AboutLine1" xml:space="preserve">
+    <value>Projecto para catalogação de postais ilustrados e outros (publicidade, etc.)</value>
+  </data>
+  <data name="AboutLine2Part1" xml:space="preserve">
+    <value>Actualmente</value>
+  </data>
+  <data name="AboutLine2CountSingle" xml:space="preserve">
+    <value>existe</value>
+  </data>
+  <data name="AboutLine2CountMany" xml:space="preserve">
+    <value>existem</value>
+  </data>
+  <data name="AboutLine2CountedSingle" xml:space="preserve">
+    <value>postal registado</value>
+  </data>
+  <data name="AboutLine2CountedMany" xml:space="preserve">
+    <value>postais registados</value>
+  </data>
+  <data name="AboutLine3" xml:space="preserve">
+    <value>Legenda:</value>
+  </data>
+  <data name="AboutLine4Title1" xml:space="preserve">
+    <value>Ícone</value>
+  </data>
+  <data name="AboutLine4Title2" xml:space="preserve">
+    <value>Significado</value>
+  </data>
+  <data name="AboutLine5" xml:space="preserve">
+    <value>Ver postal</value>
+  </data>
+  <data name="AboutLine6" xml:space="preserve">
+    <value>Ver imagens</value>
+  </data>
+  <data name="AboutLine7" xml:space="preserve">
+    <value>Tem postais idênticos</value>
+  </data>
+  <data name="AboutLine8" xml:space="preserve">
+    <value>É um puzzle</value>
+  </data>
+  <data name="AboutLine9" xml:space="preserve">
+    <value>É um conjunto (série)</value>
+  </data>
+  <data name="AboutLine10" xml:space="preserve">
+    <value>Detalhes</value>
+  </data>
+  <data name="AboutLine14" xml:space="preserve">
+    <value>Nota: todas as imagens de postais são propriedade das suas editoras e/ou dos seus autores.</value>
+  </data>
+  <data name="AboutLine15" xml:space="preserve">
+    <value>A imagem do logótipo e do ícone do website são propriedade de Rui Pinto.</value>
+  </data>
+  <data name="AboutLine16" xml:space="preserve">
+    <value>Qualquer utilização sem consentimento do autor do website é estritamente proibida e punível por lei.</value>
+  </data>
+  <data name="AboutNoUsage" xml:space="preserve">
+    <value>- reservado -</value>
+  </data>
+  <data name="LoginPageTitle" xml:space="preserve">
+    <value>Iniciar sessão</value>
+  </data>
+  <data name="LoginPageLine1" xml:space="preserve">
+    <value>Utilize uma conta local para iniciar sessão.</value>
+  </data>
+  <data name="LoginPageLine2" xml:space="preserve">
+    <value>nome@exemplo.com</value>
+  </data>
+  <data name="LoginPageLine3" xml:space="preserve">
+    <value>E-mail</value>
+  </data>
+  <data name="LoginPageLine4" xml:space="preserve">
+    <value>palavra-passe</value>
+  </data>
+  <data name="LoginPageLine5" xml:space="preserve">
+    <value>Palavra-passe</value>
+  </data>
+  <data name="LoginPageLine6" xml:space="preserve">
+    <value>Esqueceu-se da palavra-passe ?</value>
+  </data>
+  <data name="LoginPageLine7" xml:space="preserve">
+    <value>Reenviar email de confirmação</value>
+  </data>
+  <data name="LoginPageLine8" xml:space="preserve">
+    <value>ou</value>
+  </data>
+  <data name="LoginPageLine9" xml:space="preserve">
+    <value>Utilize outro serviço para iniciar sessão.</value>
+  </data>
+  <data name="LoginPageNoServices" xml:space="preserve">
+    <value>Não existem serviços externos de autenticação configurados.</value>
+  </data>
+  <data name="LoginPageLine10" xml:space="preserve">
+    <value>Entre utilizando a sua conta</value>
+  </data>
+  <data name="LoginPageLoginOk" xml:space="preserve">
+    <value>O utilizador iniciou sessão.</value>
+  </data>
+  <data name="LoginPageLocked" xml:space="preserve">
+    <value>A conta está bloqueada.</value>
+  </data>
+  <data name="LoginPageFailed" xml:space="preserve">
+    <value>Início de sessão inválido.</value>
+  </data>
+  <data name="LogoutPageHere" xml:space="preserve">
+    <value>Clique aqui para sair da sessão</value>
+  </data>
+  <data name="LogoutPageLogoutOk" xml:space="preserve">
+    <value>Terminou a sessão com sucesso.</value>
+  </data>
+  <data name="NewUserTitleAdmin" xml:space="preserve">
+    <value>Novo Utilizador - Admin</value>
+  </data>
+  <data name="NewUserTitle" xml:space="preserve">
+    <value>Novo Utilizador</value>
+  </data>
+  <data name="NewUserLine1" xml:space="preserve">
+    <value>Criar uma nova conta.</value>
+  </data>
+  <data name="NewUserPwdConf" xml:space="preserve">
+    <value>Confirmar Palavra-passe</value>
+  </data>
+  <data name="NewUserNamePlaceholder" xml:space="preserve">
+    <value>nome e apelido</value>
+  </data>
+  <data name="NewUserName" xml:space="preserve">
+    <value>Nome</value>
+  </data>
+  <data name="NewUserRoleList" xml:space="preserve">
+    <value>-- perfil --</value>
+  </data>
+  <data name="NewUserOtherServices" xml:space="preserve">
+    <value>Utilize outro serviço para se registar.</value>
+  </data>
+  <data name="NewUserLoginService" xml:space="preserve">
+    <value>Crie a sua conta utilizando</value>
+  </data>
+  <data name="NewUserPwdMsg1" xml:space="preserve">
+    <value>deve ter no mínimo</value>
+  </data>
+  <data name="NewUserDiffPwd" xml:space="preserve">
+    <value>As palavras-passe são diferentes.</value>
+  </data>
+  <data name="NewUserAccountCreated" xml:space="preserve">
+    <value>Foi criado um novo utilizador com palavra-passe.</value>
+  </data>
+  <data name="NewUserConfirmEmail" xml:space="preserve">
+    <value>Confirme o endereço de e-mail</value>
+  </data>
+  <data name="NewUserConfirmPart1" xml:space="preserve">
+    <value>Confirme a sua conta</value>
+  </data>
+  <data name="NewUserConfirmPart2" xml:space="preserve">
+    <value>clicando aqui</value>
+  </data>
+  <data name="NewUserCreated" xml:space="preserve">
+    <value>Novo utilizador criado!</value>
+  </data>
+  <data name="NewUserInvalidNewUser" xml:space="preserve">
+    <value>Impossível criar a conta</value>
+  </data>
+  <data name="NewUserErrorException" xml:space="preserve">
+    <value>Obrigatório ter nome de utilizador e e-mail para suporte.</value>
+  </data>
+  <data name="LoginAccessDeniedMessage" xml:space="preserve">
+    <value>Não tem permissão para aceder a esta opção.</value>
+  </data>
+  <data name="LoginUserLoginFailed" xml:space="preserve">
+    <value>Impossível ler dados do utilizador</value>
+  </data>
+  <data name="LoginEmailConfirmation" xml:space="preserve">
+    <value>Obrigado por confirmar o seu e-mail.</value>
+  </data>
+  <data name="LoginEmailNoConfirmation" xml:space="preserve">
+    <value>Impossível confirmar o e-mail.</value>
+  </data>
+  <data name="IdenticalListTitle" xml:space="preserve">
+    <value>Lista de postais idênticos</value>
+  </data>
+  <data name="LoginEmailNoChange" xml:space="preserve">
+    <value>Impossível alterar o e-mail.</value>
+  </data>
+  <data name="LoginUserNameDenied" xml:space="preserve">
+    <value>Impossível alterar o nome de utilizador.</value>
+  </data>
+  <data name="LoginExternalLine1" xml:space="preserve">
+    <value>Associar a sua conta.</value>
+  </data>
+  <data name="LoginExternalLine2" xml:space="preserve">
+    <value>Autenticou-se com sucesso pelo</value>
+  </data>
+  <data name="LoginExternalLine3" xml:space="preserve">
+    <value>Escreva o seu endereço de e-mail abaixo e clique no botão 'Registar' para concluir o início de sessão.</value>
+  </data>
+  <data name="LoginExternalError" xml:space="preserve">
+    <value>Erro no fornecedor externo:</value>
+  </data>
+  <data name="LoginExternalLoading" xml:space="preserve">
+    <value>Impossível ler a informação de início de sessão externa.</value>
+  </data>
+  <data name="NewUserPwdMsg2" xml:space="preserve">
+    <value>até</value>
+  </data>
+  <data name="NewUserPwdMsg3" xml:space="preserve">
+    <value>caracteres.</value>
+  </data>
+  <data name="LoginExternalLoggedIn" xml:space="preserve">
+    <value>iniciou sessão em</value>
+  </data>
+  <data name="LoginExternalCreatedAccount" xml:space="preserve">
+    <value>Foi criada uma conta utilizando</value>
+  </data>
+  <data name="LoginExternalAccountConfirmation" xml:space="preserve">
+    <value>Confirme a sua conta</value>
+  </data>
+  <data name="LoginForgotPwdButton" xml:space="preserve">
+    <value>Reiniciar a palavra-passe</value>
+  </data>
+  <data name="LoginForgotPwdTitle" xml:space="preserve">
+    <value>Esqueci-me da palavra-passe</value>
+  </data>
+  <data name="LoginForgotPwdText" xml:space="preserve">
+    <value>Verifique no e-mail que recebeu como reiniciar a palavra-passe.</value>
+  </data>
+  <data name="LoginLockedTitle" xml:space="preserve">
+    <value>Conta bloqueada</value>
+  </data>
+  <data name="LoginLockedText" xml:space="preserve">
+    <value>Esta conta está bloqueada. Por favor tente mais tarde.</value>
+  </data>
+  <data name="Login2FactorTitle" xml:space="preserve">
+    <value>Autenticação 2 factores</value>
+  </data>
+  <data name="Login2FactorCode" xml:space="preserve">
+    <value>Código de autenticação</value>
+  </data>
+  <data name="LoginPageRemember" xml:space="preserve">
+    <value>Lembrar sessão ?</value>
+  </data>
+  <data name="Login2FactorText2P2" xml:space="preserve">
+    <value>iniciar sessão com um código de recuperação</value>
+  </data>
+  <data name="Login2FactorUserLoadError" xml:space="preserve">
+    <value>O utilizador não tem autenticação de 2 factores activa.</value>
+  </data>
+  <data name="Login2FactorNone" xml:space="preserve">
+    <value>Impossível ler dados autenticação 2 factores para este utilizador.</value>
+  </data>
+  <data name="AboutLine17" xml:space="preserve">
+    <value>Para mais informação sobre esta página, contacte</value>
+  </data>
+  <data name="LoginExternalConfirmEmail" xml:space="preserve">
+    <value>Confirme o seu endereço de e-mail</value>
+  </data>
+  <data name="LogoutPageTitle" xml:space="preserve">
+    <value>Terminar a sessão</value>
+  </data>
+  <data name="Login2FactorText" xml:space="preserve">
+    <value>O seu início de sessão está protegido por uma aplicação de autenticação. Escreva o código de autenticação abaixo.</value>
+  </data>
+  <data name="Login2FactorText2P1" xml:space="preserve">
+    <value>Não tem acesso à aplicação de autenticação ? Pode</value>
+  </data>
+  <data name="LoginEmailChangeOk" xml:space="preserve">
+    <value>Obrigado por alterar o endereço de e-mail.</value>
+  </data>
+  <data name="LoginEmailChangeTitle" xml:space="preserve">
+    <value>Confirme a alteração de e-mail</value>
+  </data>
+  <data name="ResetPwdTitle" xml:space="preserve">
+    <value>Redefinir palavra-passe</value>
+  </data>
+  <data name="ResetPwdLine1" xml:space="preserve">
+    <value>Redefina a sua palavra-passe.</value>
+  </data>
+  <data name="ResetPwdLine2" xml:space="preserve">
+    <value>actual</value>
+  </data>
+  <data name="ResetPwdConfirmPwd" xml:space="preserve">
+    <value>Confirme a palavra-passe.</value>
+  </data>
+  <data name="ResetPwdBtn" xml:space="preserve">
+    <value>Redefinir</value>
+  </data>
+  <data name="ResetPwdCodeNeed" xml:space="preserve">
+    <value>Um código é necessário para definir a palavra-passe.</value>
+  </data>
+  <data name="LoginAccessDeniedTitle" xml:space="preserve">
+    <value>Acesso recusado</value>
+  </data>
+  <data name="TableAllId" xml:space="preserve">
+    <value>Nº</value>
+  </data>
+  <data name="TableUserCol1" xml:space="preserve">
+    <value>Postal</value>
+  </data>
+  <data name="TableUserCol2" xml:space="preserve">
+    <value>Opção</value>
+  </data>
+  <data name="TableUserCol3" xml:space="preserve">
+    <value>Qtd.</value>
+  </data>
+  <data name="TableUserCol4" xml:space="preserve">
+    <value>Favorito</value>
+  </data>
+  <data name="TableUserCol6" xml:space="preserve">
+    <value>Data</value>
+  </data>
+  <data name="TableUserCol7" xml:space="preserve">
+    <value>Tipo</value>
+  </data>
+  <data name="TableUserCol8" xml:space="preserve">
+    <value>Valor</value>
+  </data>
+  <data name="TableUserCol9" xml:space="preserve">
+    <value>Local</value>
+  </data>
+  <data name="TableUserCol10" xml:space="preserve">
+    <value>Comentários</value>
+  </data>
+  <data name="TableAllCountry" xml:space="preserve">
+    <value>País</value>
+  </data>
+  <data name="TableSizeName" xml:space="preserve">
+    <value>Tamanho (PT)</value>
+  </data>
+  <data name="TableSizeNameEn" xml:space="preserve">
+    <value>Tamanho (EN)</value>
+  </data>
+  <data name="TableShapeName" xml:space="preserve">
+    <value>Formato (PT)</value>
+  </data>
+  <data name="TableShapeNameEn" xml:space="preserve">
+    <value>Formato (EN)</value>
+  </data>
+  <data name="TableAllName" xml:space="preserve">
+    <value>Nome (PT)</value>
+  </data>
+  <data name="TableAllNameEn" xml:space="preserve">
+    <value>Nome (EN)</value>
+  </data>
+  <data name="TableColorName" xml:space="preserve">
+    <value>Coloração (PT)</value>
+  </data>
+  <data name="TableColorNameEn" xml:space="preserve">
+    <value>Coloração (EN)</value>
+  </data>
+  <data name="TableCardCol1" xml:space="preserve">
+    <value>Código do postal</value>
+  </data>
+  <data name="TableCardCol43" xml:space="preserve">
+    <value>Código do postal</value>
+  </data>
+  <data name="TableCardCol44" xml:space="preserve">
+    <value>-- País --</value>
+  </data>
+  <data name="TableCardCol45" xml:space="preserve">
+    <value>-- Rebordo --</value>
+  </data>
+  <data name="TableCardCol46" xml:space="preserve">
+    <value>-- Editora --</value>
+  </data>
+  <data name="TableCardCol48" xml:space="preserve">
+    <value>-- Tamanho --</value>
+  </data>
+  <data name="TableCardCol50" xml:space="preserve">
+    <value>-- Material --</value>
+  </data>
+  <data name="TableCardCol49" xml:space="preserve">
+    <value>-- Formato --</value>
+  </data>
+  <data name="TableCardCol47" xml:space="preserve">
+    <value>-- Coloração --</value>
+  </data>
+  <data name="TableCardCol2" xml:space="preserve">
+    <value>Título (original)</value>
+  </data>
+  <data name="TableCardCol3" xml:space="preserve">
+    <value>Título (português)</value>
+  </data>
+  <data name="TableCardCol4" xml:space="preserve">
+    <value>Título (inglês)</value>
+  </data>
+  <data name="TableCardCol5" xml:space="preserve">
+    <value>Activo ?</value>
+  </data>
+  <data name="TableCardCol26" xml:space="preserve">
+    <value>Mostra imagem verso ?</value>
+  </data>
+  <data name="TableCardCol34" xml:space="preserve">
+    <value>Tamanho</value>
+  </data>
+  <data name="TableCardCol41" xml:space="preserve">
+    <value>Número postal</value>
+  </data>
+  <data name="TableCardCol42" xml:space="preserve">
+    <value>Necessita substituição</value>
+  </data>
+  <data name="TableCardCol40" xml:space="preserve">
+    <value>Imagem puzzle (frente)</value>
+  </data>
+  <data name="TableCardCol39" xml:space="preserve">
+    <value>Orientação (verso)</value>
+  </data>
+  <data name="TableCardCol38" xml:space="preserve">
+    <value>Orientação (frente)</value>
+  </data>
+  <data name="TableCardCol37" xml:space="preserve">
+    <value>Rebordo</value>
+  </data>
+  <data name="TableCardCol36" xml:space="preserve">
+    <value>Material</value>
+  </data>
+  <data name="TableCardCol35" xml:space="preserve">
+    <value>Formato</value>
+  </data>
+  <data name="TableCardCol33" xml:space="preserve">
+    <value>Coloração</value>
+  </data>
+  <data name="TableCardCol32" xml:space="preserve">
+    <value>Editora</value>
+  </data>
+  <data name="TableCardCol31" xml:space="preserve">
+    <value>País (impressão)</value>
+  </data>
+  <data name="TableCardCol30" xml:space="preserve">
+    <value>País (foto)</value>
+  </data>
+  <data name="TableCardCol29" xml:space="preserve">
+    <value>Etiquetas</value>
+  </data>
+  <data name="TableCardCol28" xml:space="preserve">
+    <value>Comentários</value>
+  </data>
+  <data name="TableCardCol27" xml:space="preserve">
+    <value>Imagem (verso)</value>
+  </data>
+  <data name="TableCardCol25" xml:space="preserve">
+    <value>Imagem (frente)</value>
+  </data>
+  <data name="TableCardCol24" xml:space="preserve">
+    <value>Mostra imagem frente ?</value>
+  </data>
+  <data name="TableCardCol23" xml:space="preserve">
+    <value>Página web</value>
+  </data>
+  <data name="TableCardCol22" xml:space="preserve">
+    <value>Cores (texto verso)</value>
+  </data>
+  <data name="TableCardCol21" xml:space="preserve">
+    <value>Texto (verso)</value>
+  </data>
+  <data name="TableCardCol20" xml:space="preserve">
+    <value>Cores (texto frente)</value>
+  </data>
+  <data name="TableCardCol19" xml:space="preserve">
+    <value>Texto (frente)</value>
+  </data>
+  <data name="TableCardCol18" xml:space="preserve">
+    <value>Dimensões (mm)</value>
+  </data>
+  <data name="TableCardCol17" xml:space="preserve">
+    <value>Moldura</value>
+  </data>
+  <data name="TableCardCol16" xml:space="preserve">
+    <value>Cód.Barras</value>
+  </data>
+  <data name="TableCardCol15" xml:space="preserve">
+    <value>Idênticos</value>
+  </data>
+  <data name="TableCardCol14" xml:space="preserve">
+    <value>Puzzle</value>
+  </data>
+  <data name="TableCardCol13" xml:space="preserve">
+    <value>Conjunto</value>
+  </data>
+  <data name="TableCardCol12" xml:space="preserve">
+    <value>Nº imagens</value>
+  </data>
+  <data name="TableCardCol11" xml:space="preserve">
+    <value>Multi-vista</value>
+  </data>
+  <data name="TableCardCol10" xml:space="preserve">
+    <value>Ano (imagem)</value>
+  </data>
+  <data name="TableCardCol9" xml:space="preserve">
+    <value>Ano (impressão)</value>
+  </data>
+  <data name="TableCardCol8" xml:space="preserve">
+    <value>Digitalizado ?</value>
+  </data>
+  <data name="TableCardCol7" xml:space="preserve">
+    <value>Favorito ?</value>
+  </data>
+  <data name="TableCardCol6" xml:space="preserve">
+    <value>Visível ?</value>
+  </data>
+  <data name="TableCardIdentCol1" xml:space="preserve">
+    <value>Descrição (frente) (PT)</value>
+  </data>
+  <data name="TableCardIdentCol2" xml:space="preserve">
+    <value>Descrição (verso) (PT)</value>
+  </data>
+  <data name="TableCardIdentCol5" xml:space="preserve">
+    <value>Descrição (frente) (EN)</value>
+  </data>
+  <data name="TableCardIdentCol6" xml:space="preserve">
+    <value>Descrição (verso) (EN)</value>
+  </data>
+  <data name="TableCardIdentCol4" xml:space="preserve">
+    <value>Código idêntico</value>
+  </data>
+  <data name="TableCardIdentCol3" xml:space="preserve">
+    <value>Código original</value>
+  </data>
+  <data name="TableBrandCol1" xml:space="preserve">
+    <value>Editora (PT)</value>
+  </data>
+  <data name="TableBrandCol2" xml:space="preserve">
+    <value>Editora (EN)</value>
+  </data>
+  <data name="TableBrandCol6" xml:space="preserve">
+    <value>País</value>
+  </data>
+  <data name="TableBrandCol7" xml:space="preserve">
+    <value>Logo</value>
+  </data>
+  <data name="TableBrandCol5" xml:space="preserve">
+    <value>Página web</value>
+  </data>
+  <data name="TableBrandCol4" xml:space="preserve">
+    <value>Abreviação</value>
+  </data>
+  <data name="TableBrandCol3" xml:space="preserve">
+    <value>Grupo</value>
+  </data>
+  <data name="TableBorderCol1" xml:space="preserve">
+    <value>Rebordo (PT)</value>
+  </data>
+  <data name="TableBorderCol2" xml:space="preserve">
+    <value>Rebordo (EN)</value>
+  </data>
+  <data name="ButtonBack" xml:space="preserve">
+    <value>Voltar atrás</value>
+  </data>
+  <data name="CardDetailsTitleShort" xml:space="preserve">
+    <value>Fotos do postal</value>
+  </data>
+  <data name="CardDetailsTitle" xml:space="preserve">
+    <value>Fotos e detalhes do postal</value>
+  </data>
+  <data name="TablePuzzleCol1" xml:space="preserve">
+    <value>Código principal</value>
+  </data>
+  <data name="TablePuzzleCol7" xml:space="preserve">
+    <value>Comentário</value>
+  </data>
+  <data name="TablePuzzleCol6" xml:space="preserve">
+    <value>Imagem (verso)</value>
+  </data>
+  <data name="TablePuzzleCol5" xml:space="preserve">
+    <value>Mostra imagem verso ?</value>
+  </data>
+  <data name="TablePuzzleCol4" xml:space="preserve">
+    <value>Imagem (frente)</value>
+  </data>
+  <data name="TablePuzzleCol3" xml:space="preserve">
+    <value>Mostra imagem frente ?</value>
+  </data>
+  <data name="TablePuzzleCol2" xml:space="preserve">
+    <value>Núm. Postal</value>
+  </data>
+  <data name="ShowIdentTitle" xml:space="preserve">
+    <value>Detalhes dos postais idênticos</value>
+  </data>
+  <data name="UpsertNew" xml:space="preserve">
+    <value>Novo</value>
+  </data>
+  <data name="UpsertEdit" xml:space="preserve">
+    <value>Editar</value>
+  </data>
+  <data name="UpsertCardTitle" xml:space="preserve">
+    <value>Postal</value>
+  </data>
+  <data name="UpsertSaveButton" xml:space="preserve">
+    <value>Guardar</value>
+  </data>
+  <data name="TableCardCol51" xml:space="preserve">
+    <value>-- Orientação --</value>
+  </data>
+  <data name="TableCardCol52" xml:space="preserve">
+    <value>Ver</value>
+  </data>
+  <data name="CardDeleteImage" xml:space="preserve">
+    <value>Apagar imagem</value>
+  </data>
+  <data name="UpsertAddedSuccess" xml:space="preserve">
+    <value>adicionado/a com sucesso</value>
+  </data>
+  <data name="UpsertEditedSuccess" xml:space="preserve">
+    <value>alterado/a com sucesso</value>
+  </data>
+  <data name="DeletedSuccess" xml:space="preserve">
+    <value>apagado/a com sucesso</value>
+  </data>
+  <data name="UpsertAdd" xml:space="preserve">
+    <value>Criar novo</value>
+  </data>
+  <data name="UpsertClone" xml:space="preserve">
+    <value>Clonar</value>
+  </data>
+  <data name="UpsertDelete" xml:space="preserve">
+    <value>Apagar</value>
+  </data>
+  <data name="UpsertRegistry" xml:space="preserve">
+    <value>Registo</value>
+  </data>
+  <data name="ButtonDelete" xml:space="preserve">
+    <value>Apagar</value>
+  </data>
+  <data name="CountryNamePT" xml:space="preserve">
+    <value>País (PT)</value>
+  </data>
+  <data name="CountryNameEN" xml:space="preserve">
+    <value>País (EN)</value>
+  </data>
+  <data name="CountryIsoRegion" xml:space="preserve">
+    <value>Região (ISO)</value>
+  </data>
+  <data name="CountryIsoLanguage" xml:space="preserve">
+    <value>Idioma (ISO)</value>
+  </data>
+  <data name="CountryComments" xml:space="preserve">
+    <value>Comentários</value>
+  </data>
+  <data name="SerieNumber" xml:space="preserve">
+    <value>Número</value>
+  </data>
+  <data name="SerieDate" xml:space="preserve">
+    <value>Data</value>
+  </data>
+  <data name="LangCode" xml:space="preserve">
+    <value>pt-PT</value>
+  </data>
+  <data name="ManageUserMenu" xml:space="preserve">
+    <value>Utilizadores</value>
+  </data>
+  <data name="TableUserCol11" xml:space="preserve">
+    <value>Nome</value>
+  </data>
+  <data name="TableUserCol12" xml:space="preserve">
+    <value>E-mail</value>
+  </data>
+  <data name="TableUserCol13" xml:space="preserve">
+    <value>Função</value>
+  </data>
+  <data name="TableUserCol14" xml:space="preserve">
+    <value>Foto</value>
+  </data>
+  <data name="TableSerieCol1" xml:space="preserve">
+    <value>Cód. primário</value>
+  </data>
+  <data name="TableSerieCol2" xml:space="preserve">
+    <value>Número</value>
+  </data>
+  <data name="TableOrientName" xml:space="preserve">
+    <value>Orientação (PT)</value>
+  </data>
+  <data name="TableOrientNameEn" xml:space="preserve">
+    <value>Orientação (EN)</value>
+  </data>
+  <data name="TableMaterialName" xml:space="preserve">
+    <value>Material (PT)</value>
+  </data>
+  <data name="TableMaterialNameEn" xml:space="preserve">
+    <value>Material (EN)</value>
+  </data>
+  <data name="TableUserCol15" xml:space="preserve">
+    <value>Postal principal</value>
+  </data>
+  <data name="TableUserCol16" xml:space="preserve">
+    <value>Nº</value>
+  </data>
+  <data name="ButtonSave" xml:space="preserve">
+    <value>Guardar</value>
+  </data>
+  <data name="ButtonImageDelete" xml:space="preserve">
+    <value>Apagar imagem</value>
+  </data>
+  <data name="UpsertCardIdentTitle" xml:space="preserve">
+    <value>postais idênticos</value>
+  </data>
+  <data name="TableCardIdentCol7" xml:space="preserve">
+    <value>-- postal --</value>
+  </data>
+  <data name="UpsertCardPuzzleTitle" xml:space="preserve">
+    <value>postal do puzzle</value>
+  </data>
+  <data name="UpsertColorationTitle" xml:space="preserve">
+    <value>Coloração</value>
+  </data>
+  <data name="UpsertShapeTitle" xml:space="preserve">
+    <value>Formato</value>
+  </data>
+  <data name="UpsertSizeTitle" xml:space="preserve">
+    <value>Tamanho</value>
+  </data>
+  <data name="UpsertMaterialTitle" xml:space="preserve">
+    <value>Material</value>
+  </data>
+  <data name="UpsertOrientTitle" xml:space="preserve">
+    <value>Orientação</value>
+  </data>
+  <data name="UpsertSerieTitle" xml:space="preserve">
+    <value>Conjunto</value>
+  </data>
+  <data name="TableSerieCol3" xml:space="preserve">
+    <value>Data</value>
+  </data>
+  <data name="CatalogOption2" xml:space="preserve">
+    <value>Catálogo</value>
+  </data>
+  <data name="TableUserType1" xml:space="preserve">
+    <value>Eu tenho</value>
+  </data>
+  <data name="TableUserType5" xml:space="preserve">
+    <value>A quem falta</value>
+  </data>
+  <data name="TableUserType6" xml:space="preserve">
+    <value>Quem tem repetido</value>
+  </data>
+  <data name="TableUserType4" xml:space="preserve">
+    <value>Tenho repetido</value>
+  </data>
+  <data name="TableUserType3" xml:space="preserve">
+    <value>Sem interesse</value>
+  </data>
+  <data name="TableUserType2" xml:space="preserve">
+    <value>Eu quero</value>
+  </data>
+  <data name="UpsertUserRegistry" xml:space="preserve">
+    <value>para utilizador</value>
+  </data>
+  <data name="ImageTitle" xml:space="preserve">
+    <value>Imagens</value>
+  </data>
+  <data name="ErrorTitle" xml:space="preserve">
+    <value>Página em manutenção</value>
+  </data>
+  <data name="ErrorLine1" xml:space="preserve">
+    <value>De momento não é possível mostrar o pretendido.</value>
+  </data>
+  <data name="ErrorLine2" xml:space="preserve">
+    <value>Estamos a trabalhar para melhorar a sua experiência. Volte mais tarde!</value>
+  </data>
+  <data name="SerieListTitle" xml:space="preserve">
+    <value>Lista de Conjuntos</value>
+  </data>
+  <data name="ButtonClean" xml:space="preserve">
+    <value>Limpar pesquisa</value>
+  </data>
+</root>

@@ -50,12 +50,12 @@ namespace Postcards.Areas.Admin.Controllers
             if (obj.MatId == 0)
             {
                 _unitOfWork.Material.Add(obj);
-                TempData["success"] = "Material created successfully";
+                TempData["success"] = @Postcards.Utility.Resources.Resource.TableCardCol36 + " " + @Postcards.Utility.Resources.Resource.UpsertAddedSuccess;
             }
             else
             {
                 _unitOfWork.Material.Update(obj);
-                TempData["success"] = "Material updated successfully";
+                TempData["success"] = @Postcards.Utility.Resources.Resource.TableCardCol36 + " " + @Postcards.Utility.Resources.Resource.UpsertEditedSuccess;
             }
             _unitOfWork.Save();
             return RedirectToAction("Index", "Material");
@@ -87,7 +87,7 @@ namespace Postcards.Areas.Admin.Controllers
             }
             _unitOfWork.Material.Remove(objFromDb);
             _unitOfWork.Save();
-            TempData["success"] = "Material deleted successfully";
+            TempData["success"] = @Postcards.Utility.Resources.Resource.TableCardCol36 + " " + @Postcards.Utility.Resources.Resource.DeletedSuccess;
             return RedirectToAction("Index", "Material");
         }
 

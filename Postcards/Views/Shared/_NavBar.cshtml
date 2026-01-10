@@ -1,7 +1,7 @@
 ﻿<nav class="navbar navbar-expand-lg bg-primary" data-bs-theme="dark">
     <div class="container-fluid">
         <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">
-            <i class="bi bi-house-door m-2"></i>Postcards
+            <i class="bi bi-house-door m-2"></i>@Postcards.Utility.Resources.Resource.NavHeader
         </a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarColor01" aria-controls="navbarColor01" aria-expanded="false" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>
@@ -9,60 +9,57 @@
         <div class="collapse navbar-collapse" id="navbarColor01">
             <ul class="navbar-nav me-auto">
                 <li class="nav-item">
-                    <a class="nav-link" asp-area="Customer" asp-controller="Home" asp-action="Postcards">List</a>
+                    <a class="nav-link" asp-area="Customer" asp-controller="Home" asp-action="Postais">@Postcards.Utility.Resources.Resource.ListOption</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" asp-area="Customer" asp-controller="Home" asp-action="Catalog">Catalog</a>
+                    @if(User.IsInRole(SD.Role_User) || User.IsInRole(SD.Role_Admin) || User.IsInRole(SD.Role_SuperAdmin))
+                    {
+                        <a class="nav-link" asp-area="Customer" asp-controller="Home" asp-action="MeuCatalogo">@Postcards.Utility.Resources.Resource.CatalogOption1</a>
+                    }
+                    else
+                    {
+                        <a class="nav-link" asp-area="Customer" asp-controller="Home" asp-action="Catalogo">@Postcards.Utility.Resources.Resource.CatalogOption2</a>
+                    }
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" asp-area="Customer" asp-controller="Home" asp-action="Identicals">Identicals</a>
+                    <a class="nav-link" asp-area="Customer" asp-controller="Home" asp-action="Identicos">@Postcards.Utility.Resources.Resource.IdenticalMenu</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" asp-area="Customer" asp-controller="Home" asp-action="About">About</a>
+                    <a class="nav-link" asp-area="Customer" asp-controller="Home" asp-action="Conjuntos">@Postcards.Utility.Resources.Resource.ManageSeriesMenu</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" asp-area="Customer" asp-controller="Home" asp-action="Sobre">@Postcards.Utility.Resources.Resource.AboutMenu</a>
                 </li>
                 @if(User.IsInRole(SD.Role_Admin) || User.IsInRole(SD.Role_SuperAdmin))
                 {
                     <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" role="button" aria-haspopup="true" aria-expanded="false">Management</a>
+                        <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" role="button" aria-haspopup="true" aria-expanded="false">@Postcards.Utility.Resources.Resource.ManageMenu</a>
                         <div class="dropdown-menu bg-primary">
-                            <a class="dropdown-item" asp-area="Admin" asp-controller="Card" asp-action="Index">Postcards</a>
-                            @* <a class="dropdown-item" asp-area="Admin" asp-controller="Card" asp-action="Index">Series</a> *@
-                            <a class="dropdown-item" asp-area="Admin" asp-controller="CardIdent" asp-action="Index">Identicals</a>
+                            <a class="dropdown-item" asp-area="Admin" asp-controller="Card" asp-action="Index">@Postcards.Utility.Resources.Resource.ManagePostcardsMenu</a>
+                            <a class="dropdown-item" asp-area="Admin" asp-controller="Serie" asp-action="Index">@Postcards.Utility.Resources.Resource.ManageSeriesMenu</a>
+                            <a class="dropdown-item" asp-area="Admin" asp-controller="CardIdent" asp-action="Index">@Postcards.Utility.Resources.Resource.ManageIdenticalMenu</a>
+                            <a class="dropdown-item" asp-area="Admin" asp-controller="CardPuzzle" asp-action="Index">@Postcards.Utility.Resources.Resource.ManagePuzzleMenu</a>
                             <div class="dropdown-divider"></div>
-                            <a class="dropdown-item" asp-area="Admin" asp-controller="Border" asp-action="Index">Borders</a>
-                            <a class="dropdown-item" asp-area="Admin" asp-controller="Brand" asp-action="Index">Publishers</a>
-                            <a class="dropdown-item" asp-area="Admin" asp-controller="Coloration" asp-action="Index">Colorations</a>
-                            <a class="dropdown-item" asp-area="Admin" asp-controller="Material" asp-action="Index">Materials</a>
-                            <a class="dropdown-item" asp-area="Admin" asp-controller="Orientation" asp-action="Index">Orientation</a>
-                            <a class="dropdown-item" asp-area="Admin" asp-controller="Shape" asp-action="Index">Shapes</a>
-                            <a class="dropdown-item" asp-area="Admin" asp-controller="Size" asp-action="Index">Sizes</a>
+                            <a class="dropdown-item" asp-area="Admin" asp-controller="Border" asp-action="Index">@Postcards.Utility.Resources.Resource.ManageBorderMenu</a>
+                            <a class="dropdown-item" asp-area="Admin" asp-controller="Brand" asp-action="Index">@Postcards.Utility.Resources.Resource.ManageBrandMenu</a>
+                            <a class="dropdown-item" asp-area="Admin" asp-controller="Coloration" asp-action="Index">@Postcards.Utility.Resources.Resource.ManageColorMenu</a>
+                            <a class="dropdown-item" asp-area="Admin" asp-controller="Material" asp-action="Index">@Postcards.Utility.Resources.Resource.ManageMaterialMenu</a>
+                            <a class="dropdown-item" asp-area="Admin" asp-controller="Orientation" asp-action="Index">@Postcards.Utility.Resources.Resource.ManageOrientMenu</a>
+                            <a class="dropdown-item" asp-area="Admin" asp-controller="Shape" asp-action="Index">@Postcards.Utility.Resources.Resource.ManageShapeMenu</a>
+                            <a class="dropdown-item" asp-area="Admin" asp-controller="Size" asp-action="Index">@Postcards.Utility.Resources.Resource.ManageSizeMenu</a>
                         </div>
                     </li>
                     @if (User.IsInRole(SD.Role_SuperAdmin))
                     {
                         <li class="nav-item dropdown">
-                            <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" role="button" aria-haspopup="true" aria-expanded="false">Users</a>
+                            <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" role="button" aria-haspopup="true" aria-expanded="false">@Postcards.Utility.Resources.Resource.UsersMenu</a>
                             <div class="dropdown-menu bg-primary">
-                                <a class="dropdown-item" asp-area="Identity" asp-page="/Account/Register">New user</a>
-                                <a class="dropdown-item" asp-area="Admin" asp-controller="User" asp-action="Index">Manage users</a>
+                                <a class="dropdown-item" asp-area="Identity" asp-page="/Account/Register">@Postcards.Utility.Resources.Resource.UsersNew</a>
+                                <a class="dropdown-item" asp-area="Admin" asp-controller="User" asp-action="Index">@Postcards.Utility.Resources.Resource.UsersManageMenu</a>
                             </div>
                         </li>
                     }
                 }
-
-                <li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" role="button" aria-haspopup="true" aria-expanded="false">Language</a>
-                    <div class="dropdown-menu bg-primary">
-                        <a class="dropdown-item" href="https://postais.ruipinto.net" target="_self">
-                            <img src="~/images/flags/pt.png" width="30px" class="m-2" />
-                            Português
-                        </a>
-                        <a class="dropdown-item" href="https://postcards.ruipinto.net" target="_self">
-                            <img src="~/images/flags/us.png" width="30px" class="m-2" />
-                            English
-                        </a>
-                    </div>
-                </li>
             </ul>
             <partial name="_LoginPartial" />
         </div>

@@ -4,7 +4,7 @@
     <div class="card-header bg-secondary bg-gradient ml-0 py-3">
         <div class="row">
             <div class="col-12 text-center">
-                <h3 class="text-white py-2">Publisher list</h3>
+                <h3 class="text-white py-2">@Postcards.Utility.Resources.Resource.ManageBrandMenu</h3>
             </div>
         </div>
     </div>
@@ -15,17 +15,18 @@
             </div>
             <div class="col-6 text-end">
                 <a asp-area="Admin" asp-controller="Brand" asp-action="Upsert" class="btn btn-primary">
-                    <i class="bi bi-plus-square-fill m-2"></i>Add
+                    <i class="bi bi-plus-square-fill m-2"></i>@Postcards.Utility.Resources.Resource.UpsertAdd
                 </a>
             </div>
         </div>
-        <table id="tblData" class="display table table-bordered table-striped" style="width:100%">
+        
+        <table id="tblData"  class="display table table-bordered table-striped" style="width:100%">
             <thead>
                 <tr style="text-align:center">
-                    <th class="col-1" style="text-align:center">Logo</th>
-                    <th class="col-3" style="text-align:center">Publisher</th>
-                    <th class="col-2" style="text-align:center">Abr.</th>
-                    <th class="col-2" style="text-align:center">Country</th>
+                    <th class="col-1" style="text-align:center">@Postcards.Utility.Resources.Resource.TableBrandCol7</th>
+                    <th class="col-3" style="text-align:center">@Postcards.Utility.Resources.Resource.TableBrandCol1</th>
+                    <th class="col-2" style="text-align:center">@Postcards.Utility.Resources.Resource.TableBrandCol4</th>
+                    <th class="col-2" style="text-align:center">@Postcards.Utility.Resources.Resource.TableBrandCol6</th>
                     <th style="text-align:center"></th>
                 </tr>
             </thead>

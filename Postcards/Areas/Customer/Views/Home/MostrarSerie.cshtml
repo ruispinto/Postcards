@@ -1,0 +1,224 @@
+﻿@model List<Serie>
+
+@{
+    int currentPage = Convert.ToInt32(ViewBag.PageNumber);
+    int totalPages = Convert.ToInt32(ViewBag.TotalPages);
+    int previousPage = Math.Max(currentPage - 1, 1);
+    int nextPage = Math.Min(currentPage + 1, totalPages);
+    int totalRecords = Convert.ToInt32(ViewBag.TotalRecords);
+
+    int pageWindow = 2;     // pages before & after current
+}
+
+
+<div class="card shadow border-0 mt-4">
+    <div class="card-header bg-secondary bg-gradient ml-0 py-3">
+        <div class="row">
+            <div class="col-12 text-center">
+                <h3 class="text-white py-2">@Postcards.Utility.Resources.Resource.UpsertSerieTitle</h3>
+                @* <h5 class="text-light py-1">@Model -> título.pt</h5> *@
+            </div>
+        </div>
+    </div>
+</div>
+
+<form method="get" asp-area="Customer",asp-controller="Home",asp-action="Catalogo",asp-route-searchItems="">
+    <div class="container mt-5">
+        <div class="row">
+            <div class="col-6 col-md-6 d-flex text-center mt-2 mt-md-0">
+                @if (totalRecords == 1)
+                {
+                    <label style="line-height:36px;">@totalRecords @Postcards.Utility.Resources.Resource.CatalogFoundOne</label>
+                }
+                else
+                {
+                    <label style="line-height:36px;">@totalRecords @Postcards.Utility.Resources.Resource.CatalogFoundMany</label>
+                }
+            </div>
+            <div class="col-6 text-end">
+                <a asp-area="Customer" asp-controller="Home" asp-action="Conjuntos" class="btn btn-primary mx-2" id="backLink">
+                    <i class="bi bi-skip-backward m-2"></i>
+                    @Postcards.Utility.Resources.Resource.ButtonBack
+                </a>
+            </div>
+        </div>
+    </div>
+</form>
+
+
+@if (Model != null && Model.Any())
+{
+    <div class="p-4">
+        <div class="row">
+            <style>
+                /* Image container */
+                .image-container {
+                    max-height: 25rem;
+                }
+
+                /* Horizontal image */
+                .img-horizontal {
+                    max-width: 100%;
+                    max-height: 22rem;
+                    object-fit: contain;
+                }
+
+                /* Vertical image */
+                .img-vertical {
+                    max-height: 22rem;
+                    width: auto;
+                    object-fit: contain;
+                }
+
+                /* Icons column */
+                .icon-column i {
+                    font-size: 1.1rem;
+                }
+
+                .icon-link {
+                    color: inherit;
+                    text-decoration: none;
+                }
+
+                .icon-link:hover {
+                    color: #0d6efd;
+                }
+            </style>
+            <div class="row g-3">
+                @foreach (var card in Model)
+                {
+                    <div class="col-12 col-sm-6 col-lg-6">
+                        <div class="card shadow border-0 h-100">
+                            <div class="card-body p-2">
+
+                                <!-- IMAGE ONLY -->
+                                <div class="d-flex justify-content-center image-container">
+                                    @if (card.Card.IsActive && card.Card.IsVisible && card.ShwFrtImg)
+                                    {
+                                        <img src="@card.FrontImg"
+                                             class="w-100 card-image @(card.FrontOrientId == 1 ? "img-horizontal" : "img-vertical")"
+                                             data-bs-toggle="tooltip"
+                                             data-bs-html="true"
+                                             data-bs-title="@($"{card.SerieNumber}<br />{card.NamePt}")"
+                                             onerror="this.onerror=null; this.src='https://common.ruipinto.net/images/sem-imagem.webp';" />
+
+                                        @* <a asp-area="Customer"
+                                           asp-controller="Home"
+                                           asp-action="DetalhesPostal"
+                                           asp-route-id="@card.SerieId"
+                                           asp-route-details="7"
+                                           class="w-100 text-center">
+
+                                            <img src="@card.FrontImg"
+                                                 class="w-100 card-image @(card.FrontOrientId == 1 ? "img-horizontal" : "img-vertical")"
+                                                 data-bs-toggle="tooltip"
+                                                 data-bs-html="true"
+                                                 data-bs-title="@($"{card.SerieNumber}<br />{card.NamePt}")"
+                                                 onerror="this.onerror=null; this.src='https://common.ruipinto.net/images/sem-imagem.webp';" />
+                                        </a> *@
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+        <div class="mt-5">
+            <ul class="pagination justify-content-center">
+
+                <!-- PREVIOUS -->
+                <li class="page-item @(currentPage == 1 ? "disabled" : "")">
+                    <a class="page-link"
+                       asp-area="Customer"
+                       asp-controller="Home"
+                       asp-action="MostrarSerie"
+                       asp-route-pageNumber="@previousPage"
+                       asp-route-sortBy="Number">
+                        @Postcards.Utility.Resources.Resource.CatalogPrevious
+                    </a>
+                </li>
+
+                <!-- FIRST PAGE -->
+                <li class="page-item @(currentPage == 1 ? "active" : "")">
+                    <a class="page-link"
+                       asp-area="Customer"
+                       asp-controller="Home"
+                       asp-action="MostrarSerie"
+                       asp-route-pageNumber="1"
+                       asp-route-sortBy="Number">
+                        1
+                    </a>
+                </li>
+
+                <!-- LEFT ELLIPSIS -->
+                @if (currentPage > pageWindow + 2)
+                {
+                    <li class="page-item disabled">
+                        <span class="page-link">…</span>
+                    </li>
+                }
+
+                <!-- PAGE WINDOW -->
+                @for (int i = Math.Max(2, currentPage - pageWindow);
+                            i <= Math.Min(totalPages - 1, currentPage + pageWindow);
+                            i++)
+                {
+                    <li class="page-item @(i == currentPage ? "active" : "")">
+                        <a class="page-link"
+                           asp-area="Customer"
+                           asp-controller="Home"
+                           asp-action="MostrarSerie"
+                           asp-route-pageNumber="@i"
+                           asp-route-sortBy="Number">
+                            @i
+                        </a>
+                    </li>
+                }
+
+                <!-- RIGHT ELLIPSIS -->
+                @if (currentPage < totalPages - pageWindow - 1)
+                {
+                    <li class="page-item disabled">
+                        <span class="page-link">…</span>
+                    </li>
+                }
+
+                <!-- LAST PAGE -->
+                @if (totalPages > 1)
+                {
+                    <li class="page-item @(currentPage == totalPages ? "active" : "")">
+                        <a class="page-link"
+                           asp-area="Customer"
+                           asp-controller="Home"
+                           asp-action="MostrarSerie"
+                           asp-route-pageNumber="@totalPages"
+                           asp-route-sortBy="Number">
+                            @totalPages
+                        </a>
+                    </li>
+                }
+
+                <!-- NEXT -->
+                <li class="page-item @(currentPage == totalPages ? "disabled" : "")">
+                    <a class="page-link"
+                       asp-area="Customer"
+                       asp-controller="Home"
+                       asp-action="MostrarSerie"
+                       asp-route-pageNumber="@nextPage"
+                       asp-route-sortBy="Number">
+                        @Postcards.Utility.Resources.Resource.CatalogNext
+                    </a>
+                </li>
+
+            </ul>
+        </div>
+    </div>
+}
+else
+{
+    <div class="p-4">
+        <p>@Postcards.Utility.Resources.Resource.CatalogNoResults</p>
+    </div>
+}
+

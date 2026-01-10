@@ -7,7 +7,7 @@
 
     var dataTable = $('#tblData').DataTable({
         language: {
-            url: 'https://cdn.datatables.net/plug-ins/1.11.5/i18n/en-GB.json'
+            url: 'https://cdn.datatables.net/plug-ins/1.11.5/i18n/pt-PT.json'
         },
         order: [[0, 'asc']],
         stateSave: true,
@@ -22,15 +22,15 @@
             {
                 "data": "identId",
                 "render": function (data, type, row) {
-                    return `<a href="/customer/home/viewidentical?id=${row.identId}" class="text-center" style="text-decoration: none;color:inherit;vertical-align:middle;text-align:center">${data}</a>`;
+                    return `<a href="/customer/home/mostraidentico?id=${row.identId}" class="text-center" style="text-decoration: none;color:inherit;vertical-align:middle;text-align:center">${data}</a>`;
                 }
                 , "witdh": "0%", visible: false
             },
             {
                 "data": "card1.frontImg",
                 "render": function (data, type, row) {
-                    return `<a href="/customer/home/viewidentical?id=${row.identId}" >
-                    <img src="${data}" width="200px" style="vertical-align:middle;display:block;margin-left:auto;margin-right:auto;" onerror="this.onerror=null; this.src='https://postcards.ruipinto.net/images/no-image-23499.png';" />
+                    return `<a href="/customer/home/mostraidentico?id=${row.identId}" >
+                    <img src="${data}" width="200px" style="vertical-align:middle;display:block;margin-left:auto;margin-right:auto;" onerror="this.onerror=null; this.src='https://common.ruipinto.net/images/sem-imagem.webp';" />
                     </a>`;
                 }
                 , "width": "27%"
@@ -38,15 +38,15 @@
             {
                 "data": "card1.cardNumber",
                 "render": function (data, type, row) {
-                    return `<a href="/customer/home/viewidentical?id=${row.identId}" class="text-center" style="text-decoration: none;color:inherit;vertical-align:middle;text-align:center">${data}</a>`;
+                    return `<a href="/customer/home/mostraidentico?id=${row.identId}" class="text-center" style="text-decoration: none;color:inherit;vertical-align:middle;text-align:center">${data}</a>`;
                 }
                 , "width": "20%", "style": "vertical-align:middle"
             },
             {
                 "data": "card2.frontImg",
                 "render": function (data, type, row) {
-                    return `<a href="/customer/home/viewidentical?id=${row.identId}" >
-                    <img src="${data}" width="200px" style="vertical-align:middle;display:block;margin-left:auto;margin-right:auto;" onerror="this.onerror=null; this.src='https://postcards.ruipinto.net/images/no-image-23499.png';" />
+                    return `<a href="/customer/home/mostraidentico?id=${row.identId}" >
+                    <img src="${data}" width="200px" style="vertical-align:middle;display:block;margin-left:auto;margin-right:auto;" onerror="this.onerror=null; this.src='https://common.ruipinto.net/images/sem-imagem.webp';" />
                     </a>`;
                 }
                 , "width": "27%"
@@ -54,10 +54,10 @@
             {
                 "data": "card2.cardNumber",
                 "render": function (data, type, row) {
-                    return `<a href="/customer/home/viewidentical?id=${row.identId}" class="text-center" style="text-decoration: none; color: inherit;vertical-align:middle;text-align:center">${data}</a>`;
+                    return `<a href="/customer/home/mostraidentico?id=${row.identId}" class="text-center" style="text-decoration: none; color: inherit;vertical-align:middle;text-align:center">${data}</a>`;
                 }
                 , "width": "20%", "style": "vertical-align:middle"
-            },
+            }
         ]
     });
 
@@ -75,4 +75,3 @@
         clearCacheAndReload();
     });
 });
-

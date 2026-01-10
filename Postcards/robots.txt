@@ -1,5 +1,4 @@
 ﻿User-agent: *
 Allow: /
 
-Sitemap: https://postcards.ruipinto.net/sitemap.xml
 Sitemap: https://postais.ruipinto.net/sitemap.xml

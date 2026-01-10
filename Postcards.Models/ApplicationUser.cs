@@ -12,8 +12,8 @@ namespace Postcards.Models
 {
     public class ApplicationUser : IdentityUser
     {
+        // Name of the user
         [StringLength(30)]
-        [DisplayName("Name")]
         [Required]
         public string Name { get; set; }
 

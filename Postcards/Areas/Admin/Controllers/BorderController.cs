@@ -50,12 +50,12 @@ namespace Postcards.Areas.Admin.Controllers
             if (obj.BorderId == 0)
             {
                 _unitOfWork.Border.Add(obj);
-                TempData["success"] = "Border created successfully";
+                TempData["success"] = @Postcards.Utility.Resources.Resource.TableCardCol37 + " " + @Postcards.Utility.Resources.Resource.UpsertAddedSuccess;
             }
             else
             {
                 _unitOfWork.Border.Update(obj);
-                TempData["success"] = "Border updated successfully";
+                TempData["success"] = @Postcards.Utility.Resources.Resource.TableCardCol37 + " " + @Postcards.Utility.Resources.Resource.UpsertEditedSuccess;
             }
             _unitOfWork.Save();
             return RedirectToAction("Index", "Border");
@@ -87,7 +87,7 @@ namespace Postcards.Areas.Admin.Controllers
             }
             _unitOfWork.Border.Remove(objFromDb);
             _unitOfWork.Save();
-            TempData["success"] = "Border deleted successfully";
+            TempData["success"] = @Postcards.Utility.Resources.Resource.TableCardCol37 + " " + @Postcards.Utility.Resources.Resource.DeletedSuccess;
             return RedirectToAction("Index", "Border");
         }
 

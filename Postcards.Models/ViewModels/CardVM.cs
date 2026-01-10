@@ -39,5 +39,15 @@ namespace Postcards.Models.ViewModels
         [ValidateNever]
         public IEnumerable<SelectListItem> TagList { get; set; }
 
+        [ValidateNever]
+        public IEnumerable<SelectListItem> UserCollectionList { get; set; }
+
+
+        [ValidateNever]
+        public int? UserChoosing { get; set; }
+        [ValidateNever]
+        public int? UserCardId { get; set; }
+        [ValidateNever]
+        public string ButtonText { get; set; }
     }
 }

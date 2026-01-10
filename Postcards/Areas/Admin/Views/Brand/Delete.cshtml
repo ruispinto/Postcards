@@ -4,7 +4,7 @@
     <div class="card-header bg-secondary bg-gradient ml-0 py-3">
         <div class="row">
             <div class="col-12 text-center">
-                <h3 class="text-white py-2">Delete publisher</h3>
+                <h3 class="text-white py-2">@Postcards.Utility.Resources.Resource.ButtonDelete @Postcards.Utility.Resources.Resource.TableCardCol32.ToLower()</h3>
             </div>
         </div>
     </div>
@@ -19,46 +19,44 @@
                         <div class="border p-3">
                             <div class="row">
                                 <div class="form-floating py-2 col-5">
-                                    <input asp-for="Brand.NameEn" class="form-control border-0 shadow" disabled />
-                                    <label asp-for="Brand.NameEn" class="ms-2"></label>
+                                    <input asp-for="Brand.Name" class="form-control border-0 shadow" disabled />
+                                    <label asp-for="Brand.Name" class="ms-2">@Postcards.Utility.Resources.Resource.TableBrandCol1</label>
                                 </div>
                                 <div class="form-floating py-2 col-5">
-                                    <input asp-for="Brand.Name" class="form-control border-0 shadow" disabled />
-                                    <label asp-for="Brand.Name" class="ms-2"></label>
+                                    <input asp-for="Brand.NameEn" class="form-control border-0 shadow" disabled />
+                                    <label asp-for="Brand.NameEn" class="ms-2">@Postcards.Utility.Resources.Resource.TableBrandCol2</label>
                                 </div>
-                            </div>
-                            <div class="row">
                                 <div class="form-floating py-2 col-4">
                                     <input asp-for="Brand.CompanyGroup" class="form-control border-0 shadow" disabled />
-                                    <label asp-for="Brand.CompanyGroup" class="ms-2"></label>
+                                    <label asp-for="Brand.CompanyGroup" class="ms-2">@Postcards.Utility.Resources.Resource.TableBrandCol3</label>
                                 </div>
                                 <div class="form-floating py-2 col-3">
                                     <input asp-for="Brand.BrandAbr" class="form-control border-0 shadow" disabled />
-                                    <label asp-for="Brand.BrandAbr" class="ms-2"></label>
+                                    <label asp-for="Brand.BrandAbr" class="ms-2">@Postcards.Utility.Resources.Resource.TableBrandCol4</label>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="form-floating py-2 col-4">
                                     <input asp-for="Brand.WebPage" class="form-control border-0 shadow" disabled />
-                                    <label asp-for="Brand.WebPage" class="ms-2"></label>
+                                    <label asp-for="Brand.WebPage" class="ms-2">@Postcards.Utility.Resources.Resource.TableBrandCol5</label>
                                 </div>
                                 <div class="form-floating py-2 col-4">
                                     <select asp-for="Brand.BrandCountryId" asp-items="@Model.CountryList" class="form-control border-0 shadow" disabled>
-                                        <option disabled selected>-- Country --</option>
+                                        <option disabled selected>@Postcards.Utility.Resources.Resource.TableCardCol44</option>
                                     </select>
-                                    <label asp-for="Brand.BrandCountryId" class="ms-2"></label>
+                                    <label asp-for="Brand.BrandCountryId" class="ms-2">@Postcards.Utility.Resources.Resource.TableBrandCol6</label>
                                 </div>
                                 <div class="form-floating py-2 col-4">
                                     <input type="file" name="file" class="form-control border-0 shadow" />
-                                    <label asp-for="Brand.BrandImage" class="ms-2"></label>
+                                    <label asp-for="Brand.BrandImage" class="ms-2">@Postcards.Utility.Resources.Resource.TableBrandCol7</label>
                                 </div>
                             </div>
                             <div class="row mt-3">
                                 <div class="col-6 col-md-3">
-                                    <button type="submit" class="btn btn-danger form-control">Delete</button>
+                                    <button type="submit" class="btn btn-danger form-control">@Postcards.Utility.Resources.Resource.ButtonDelete</button>
                                 </div>
                                 <div class="col-6 col-md-3">
-                                    <a asp-area="Admin" asp-controller="Brand" asp-action="Index" class="btn btn-outline-info form-control">Back to list</a>
+                                    <a asp-area="Admin" asp-controller="Brand" asp-action="Index" class="btn btn-outline-info form-control">@Postcards.Utility.Resources.Resource.ButtonBack</a>
                                 </div>
                             </div>
                         </div>
@@ -74,7 +72,7 @@
         }
         else
         {
-            <p>You don't have enouth permissions to access this option</p>
+            <p>@Postcards.Utility.Resources.Resource.LoginAccessDeniedMessage</p>
         }
     </div>
 </div>

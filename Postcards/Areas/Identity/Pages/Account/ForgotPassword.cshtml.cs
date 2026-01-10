@@ -17,7 +17,7 @@ using Microsoft.AspNetCore.WebUtilities;
 
 namespace Postcards.Areas.Identity.Pages.Account
 {
-    [Authorize(Roles = SD.Role_SuperAdmin + "," + SD.Role_Admin)]
+    //[Authorize(Roles = SD.Role_SuperAdmin + "," + SD.Role_Admin)]
     public class ForgotPasswordModel : PageModel
     {
         private readonly UserManager<IdentityUser> _userManager;
@@ -72,10 +72,8 @@ namespace Postcards.Areas.Identity.Pages.Account
                     values: new { area = "Identity", code },
                     protocol: Request.Scheme);
 
-                await _emailSender.SendEmailAsync(
-                    Input.Email,
-                    "Reset password",
-                    $"Please reset your password by <a href='{HtmlEncoder.Default.Encode(callbackUrl)}'>clicking here</a>.");
+                await _emailSender.SendEmailAsync(Input.Email, @Postcards.Utility.Resources.Resource.NewUserConfirmEmail,
+                    $"@Postcards.Utility.Resources.Resource.NewUserConfirmPart1 <a href='{HtmlEncoder.Default.Encode(callbackUrl)}'>@Postcards.Utility.Resources.Resource.NewUserConfirmPart2</a>.");
 
                 return RedirectToPage("./ForgotPasswordConfirmation");
             }

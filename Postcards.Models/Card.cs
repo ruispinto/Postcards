@@ -8,111 +8,109 @@ namespace Postcards.Models
     public class Card
     {
         [Key]
-        [DisplayName("Id")]
         public int CardId { get; set; }
 
+        // Postcard Number
         [StringLength(50)]
-        [DisplayName("Code")]
-        public string CardNumber { get; set; }
+        public string CardNumber { get; set; } = string.Empty;
 
+        // Original Title
         [StringLength(250)]
-        [DisplayName("Original title")]
-        public string NameOrig { get; set; }
+        public string NameOrig { get; set; } = string.Empty;
 
+        // Title in Portuguese
         [StringLength(250)]
-        [DisplayName("Portuguese title")]
-        public string NamePt { get; set; }
+        public string NamePt { get; set; } = string.Empty;
 
-        [DisplayName("Is active ?")]
-        public bool IsActive { get; set; }
+        // Is active ?
+        public bool IsActive { get; set; } = true;
 
-        [DisplayName("Visible ?")]
-        public bool IsVisible { get; set; }
+        // Is visible ?
+        public bool IsVisible { get; set; } = true;
 
-        [DisplayName("Favorite ?")]
-        public bool IsFav { get; set; }
+        // Is favorite ?
+        public bool IsFav { get; set; } = false;
 
-        [DisplayName("Scanned ?")]
-        public bool IsScan { get; set; }
+        // Has been scanned ?
+        public bool IsScan { get; set; } = true;
 
+        // Year of Print
         [StringLength(4)]
-        [DisplayName("Printed year")]
-        public string PrintYear { get; set; }
+        public string PrintYear { get; set; } = string.Empty;
 
+        // Year of the Image
         [StringLength(4)]
-        [DisplayName("Image year")]
-        public string PhotoYear { get; set; }
+        public string PhotoYear { get; set; } = string.Empty;
 
-        [DisplayName("Multi-view ?")]
-        public bool IsMultiview { get; set; }
+        // Multi-view postcard ?
+        public bool IsMultiview { get; set; } = false;
 
-        [StringLength(4)]
-        [DisplayName("Number of images")]
-        public string TotalPhotos { get; set; }
+        // Number of photos (if multiview)
+        public int TotalPhotos { get; set; } = 1;
 
-        [DisplayName("Part of a series ?")]
-        public bool IsSeries { get; set; }
+        // Is a set ?
+        public bool IsSeries { get; set; } = false;
 
-        [DisplayName("Puzzle ?")]
-        public bool IsPuzzle { get; set; }
+        // Is a puzzle ?
+        public bool IsPuzzle { get; set; } = false;
 
-        [DisplayName("Identical ?")]
-        public bool IsIdentical { get; set; }
+        // Are there identical postcards ?
+        public bool IsIdentical { get; set; } = false;
 
+        // Barcode
         [StringLength(100)]
-        [DisplayName("Barcode")]
-        public string Barcode { get; set; }
+        public string Barcode { get; set; } = string.Empty;
 
-        [DisplayName("Frame ?")]
-        public bool HasFrame { get; set; }
+        // Has frame ?
+        public bool HasFrame { get; set; } = false;
 
+        // Size in mm
         [StringLength(15)]
-        [DisplayName("Dimensions (mm)")]
-        public string Dimensions { get; set; }
+        public string Dimensions { get; set; } = string.Empty;
 
-        [DisplayName("Front text")]
-        public string FrontText { get; set; }
+        // Front Text
+        public string FrontText { get; set; } = string.Empty;
 
-        [DisplayName("Front text color")]
-        public string FrontColor { get; set; }
+        // Front Text Color
+        public string FrontColor { get; set; } = string.Empty;
 
-        [DisplayName("Back text")]
-        public string BackText { get; set; }
+        // Back Text
+        public string BackText { get; set; } = string.Empty;
 
-        [DisplayName("Back text color")]
-        public string BackColor { get; set; }
+        // Back Text Color
+        public string BackColor { get; set; } = string.Empty;
 
+        // Web Page
         [StringLength(150)]
-        [DisplayName("Webpage")]
-        public string WebPage { get; set; }
+        public string WebPage { get; set; } = string.Empty;
 
-        [DisplayName("Show front image ?")]
-        public bool ShwFrtImg { get; set; }
+        // Show Front Image ?
+        public bool ShwFrtImg { get; set; } = true;
 
+        // Front Image
         [StringLength(100)]
-        [DisplayName("Front image")]
         [ValidateNever]
-        public string FrontImg { get; set; }
+        public string FrontImg { get; set; } = string.Empty;
 
-        [DisplayName("Show back image ?")]
-        public bool ShwBckImg { get; set; }
+        // Show Back Image ?
+        public bool ShwBckImg { get; set; } = false;
 
+        // Back Image
         [StringLength(100)]
-        [DisplayName("Back image")]
         [ValidateNever]
-        public string BackImg { get; set; }
+        public string BackImg { get; set; } = string.Empty;
 
-        [DisplayName("Description")]
+        // Comments
         [ValidateNever]
-        public string CardDesc { get; set; }
+        public string CardDesc { get; set; } = "-";
 
-        [DisplayName("Tags")]
-        public string? CardTags { get; set; }
-
-
+        // Tags
+        public string CardTags { get; set; } = "-";
 
 
-        [DisplayName("Country (photo)")]
+
+
+        // Country (photo)
         [ValidateNever]
         public int OriginCountryId { get; set; }
 
@@ -121,7 +119,7 @@ namespace Postcards.Models
         public Country Country1 { get; set; }
 
 
-        [DisplayName("Country (print)")]
+        // Country (print)
         [ValidateNever]
         public int PrintedCountryId { get; set; }
 
@@ -130,7 +128,7 @@ namespace Postcards.Models
         public Country Country2 { get; set; }
 
 
-        [DisplayName("Publisher")]
+        // Publisher
         [ValidateNever]
         public int CardBrandId { get; set; }
 
@@ -139,7 +137,7 @@ namespace Postcards.Models
         public Brand Brand { get; set; }
 
 
-        [DisplayName("Coloration")]
+        // Coloration
         [ValidateNever]
         public int CardColorId { get; set; }
 
@@ -148,7 +146,7 @@ namespace Postcards.Models
         public Coloration Coloration { get; set; }
 
 
-        [DisplayName("Size")]
+        // Size
         [ValidateNever]
         public int CardSizeId { get; set; }
 
@@ -157,7 +155,7 @@ namespace Postcards.Models
         public Size Size { get; set; }
 
 
-        [DisplayName("Shape")]
+        // Shape
         [ValidateNever]
         public int CardShapeId { get; set; }
 
@@ -166,7 +164,7 @@ namespace Postcards.Models
         public Shape Shape { get; set; }
 
 
-        [DisplayName("Material")]
+        // Material
         [ValidateNever]
         public int CardMatId { get; set; }
 
@@ -175,7 +173,7 @@ namespace Postcards.Models
         public Material Material { get; set; }
 
 
-        [DisplayName("Border")]
+        // Border
         [ValidateNever]
         public int CardBorderId { get; set; }
 
@@ -184,7 +182,7 @@ namespace Postcards.Models
         public Border Border { get; set; }
 
 
-        [DisplayName("Orientation (front)")]
+        // Orientation (front)
         [ValidateNever]
         public int FrontOrientId { get; set; }
 
@@ -193,7 +191,7 @@ namespace Postcards.Models
         public Orientation Orientation1 { get; set; }
 
 
-        [DisplayName("Orientation (back)")]
+        // Orientation (back)
         [ValidateNever]
         public int BackOrientId { get; set; }
 
@@ -203,17 +201,17 @@ namespace Postcards.Models
 
 
 
+        // Puzzle Image (front)
         [StringLength(100)]
-        [DisplayName("Puzzle image (front)")]
         [ValidateNever]
         public string PuzzleFrtImg { get; set; }
 
+        // Postcard Number
         [StringLength(10)]
-        [DisplayName("Postcard number")]
         [ValidateNever]
         public string Number { get; set; }
 
-        [DisplayName("Need replacement ?")]
+        // Need replacement ?
         [ValidateNever]
         public bool NeedReplace { get; set; }
 
@@ -223,8 +221,9 @@ namespace Postcards.Models
 
 
 
+        // Title in English
         [StringLength(250)]
-        [DisplayName("English title")]
         public string NameEn { get; set; }
+
     }
 }

@@ -1,17 +1,16 @@
 ﻿@page
 @model ExternalLoginModel
 @{
-    ViewData["Title"] = "Register";
+    ViewData["Title"] = @Postcards.Utility.Resources.Resource.LoginNewMenu;
 }
 
 <h1>@ViewData["Title"]</h1>
-<h2 id="external-login-title">Associate your @Model.ProviderDisplayName account.</h2>
+<h2 id="external-login-title">@Postcards.Utility.Resources.Resource.LoginExternalLine1 @Model.ProviderDisplayName</h2>
 <hr />
 
 <p id="external-login-description" class="text-info">
-    You've successfully authenticated with <strong>@Model.ProviderDisplayName</strong>.
-    Please enter an email address for this site below and click the Register button to finish
-    logging in.
+    @Postcards.Utility.Resources.Resource.LoginExternalLine2 <strong>@Model.ProviderDisplayName</strong>.
+    @Postcards.Utility.Resources.Resource.LoginExternalLine3
 </p>
 
 <div class="row">
@@ -19,16 +18,16 @@
         <form asp-page-handler="Confirmation" asp-route-returnUrl="@Model.ReturnUrl" method="post">
             <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
             <div class="form-floating mb-3">
-                <input asp-for="Input.Email" class="form-control" autocomplete="email" placeholder="EPlease enter your email." />
-                <label asp-for="Input.Email" class="form-label"></label>
+                <input asp-for="Input.Email" class="form-control" autocomplete="email" placeholder="@Postcards.Utility.Resources.Resource.LoginPageLine4" />
+                <label asp-for="Input.Email" class="ms-2 text-muted">@Postcards.Utility.Resources.Resource.LoginPageLine5</label>
                 <span asp-validation-for="Input.Email" class="text-danger"></span>
             </div>
             <div class="form-floating mb-3 col-md-6">
-                <input asp-for="Input.Name" class="form-control" placeholder="Name" />
-                <label asp-for="Input.Name" class="ms-2 text-muted">Nome</label>
+                <input asp-for="Input.Name" class="form-control" placeholder="@Postcards.Utility.Resources.Resource.NewUserNamePlaceholder" />
+                <label asp-for="Input.Name" class="ms-2 text-muted">@Postcards.Utility.Resources.Resource.NewUserName</label>
                 <span asp-validation-for="Input.Name" class="text-danger"></span>
             </div>
-            <button type="submit" class="w-100 btn btn-lg btn-primary">Register</button>
+            <button type="submit" class="w-100 btn btn-lg btn-primary">@Postcards.Utility.Resources.Resource.LoginNewMenu</button>
         </form>
     </div>
 </div>

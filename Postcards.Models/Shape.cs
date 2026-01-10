@@ -6,15 +6,14 @@ namespace Postcards.Models
     public class Shape
     {
         [Key]
-        [DisplayName("Id")]
         public int ShapeId { get; set; }
 
+        // Name PT
         [StringLength(15)]
-        [DisplayName("Shape")]
         public string Name { get; set; }
 
+        // Name EN
         [StringLength(15)]
-        [DisplayName("Shape (EN)")]
         public string NameEn { get; set; }
     }
 }

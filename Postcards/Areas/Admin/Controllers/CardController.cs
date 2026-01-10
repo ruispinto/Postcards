@@ -1,12 +1,13 @@
-﻿using Postcards.DataAccess.Data;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.IdentityModel.Tokens;
+using Postcards.DataAccess.Data;
 using Postcards.DataAccess.Repository.IRepository;
 using Postcards.Models;
 using Postcards.Models.ViewModels;
 using Postcards.Utility;
-using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.Rendering;
-using Microsoft.IdentityModel.Tokens;
+using System.Security.Claims;
 
 namespace Postcards.Areas.Admin.Controllers
 {
@@ -36,48 +37,46 @@ namespace Postcards.Areas.Admin.Controllers
             {
                 BorderList = _unitOfWork.Border.GetAll().Select(u => new SelectListItem
                 {
-                    Text = u.NameEn,
+                    Text = u.Name,
                     Value = u.BorderId.ToString()
                 }),
                 BrandList = _unitOfWork.Brand.GetAll().OrderBy(u => u.Name).Select(u => new SelectListItem
                 {
-                    Text = u.NameEn,
+                    Text = u.Name,
                     Value = u.BrandId.ToString()
                 }),
                 ColorationList = _unitOfWork.Coloration.GetAll().Select(u => new SelectListItem
                 {
-                    Text = u.NameEn,
+                    Text = u.Name,
                     Value = u.ColorId.ToString()
                 }),
-                CountryList = _unitOfWork.Country.GetAll().OrderBy(u => u.NameEn).Select(u => new SelectListItem
+                CountryList = _unitOfWork.Country.GetAll().OrderBy(u => u.NamePt).Select(u => new SelectListItem
                 {
-                    Text = u.NameEn,
+                    Text = u.NamePt,
                     Value = u.CountryId.ToString()
                 }),
                 MaterialList = _unitOfWork.Material.GetAll().Select(u => new SelectListItem
                 {
-                    Text = u.NameEn,
+                    Text = u.Name,
                     Value = u.MatId.ToString()
                 }),
                 OrientationList = _unitOfWork.Orientation.GetAll().Select(u => new SelectListItem
                 {
-                    Text = u.NameEn,
+                    Text = u.Name,
                     Value = u.OrientId.ToString()
                 }),
                 ShapeList = _unitOfWork.Shape.GetAll().Select(u => new SelectListItem
                 {
-                    Text = u.NameEn,
+                    Text = u.Name,
                     Value = u.ShapeId.ToString()
                 }),
                 SizeList = _unitOfWork.Size.GetAll().OrderBy(u => u.Name).Select(u => new SelectListItem
                 {
-                    Text = u.NameEn,
+                    Text = u.Name,
                     Value = u.SizeId.ToString()
                 }),
                 Card = new Card()
             };
-
-            if (cardVM.Card.NameEn == null) cardVM.Card.NameEn = "--";
 
             if (id == null || id == 0)
             {
@@ -141,13 +140,13 @@ namespace Postcards.Areas.Admin.Controllers
                         cardVM.Card.CardBorderId = lastCard.CardBorderId;
                         cardVM.Card.FrontOrientId = lastCard.FrontOrientId;
                         cardVM.Card.BackOrientId = lastCard.BackOrientId;
-                        cardVM.Card.BackImg = "https://postcards.ruipinto.net/images/cards/" + cardVM.Card.CardNumber.ToString().Trim() + "b.png";
-                        cardVM.Card.FrontImg = "https://postcards.ruipinto.net/images/cards/" + cardVM.Card.CardNumber.ToString().Trim() + "f.png";
+                        cardVM.Card.BackImg = "https://common.ruipinto.net/images/cards/" + cardVM.Card.CardNumber.ToString().Trim() + "b.webp";
+                        cardVM.Card.FrontImg = "https://common.ruipinto.net/images/cards/" + cardVM.Card.CardNumber.ToString().Trim() + "f.webp";
                         cardVM.Card.NeedReplace = lastCard.NeedReplace;
                         cardVM.Card.Number = lastCard.Number;
                         if (cardVM.Card.IsPuzzle)
                         {
-                            cardVM.Card.PuzzleFrtImg = "https://postcards.ruipinto.net/images/cards/" + cardVM.Card.CardNumber.ToString().Trim() + "Af.png";
+                            cardVM.Card.PuzzleFrtImg = "https://common.ruipinto.net/images/cards/" + cardVM.Card.CardNumber.ToString().Trim() + "Af.webp";
                         }
                         else
                         {
@@ -168,7 +167,7 @@ namespace Postcards.Areas.Admin.Controllers
             if (fileFront != null)
             {
                 string fileNameFront = Path.GetFileName(fileFront.FileName);
-                string newFileFront = "https://postcards.ruipinto.net/images/cards/" + obj.Card.CardNumber.Trim() + "f" + Path.GetExtension(fileNameFront);
+                string newFileFront = "https://common.ruipinto.net/images/cards/" + obj.Card.CardNumber.Trim() + "f" + Path.GetExtension(fileNameFront);
 
                 if (!string.IsNullOrEmpty(obj.Card.FrontImg))
                 {
@@ -193,12 +192,12 @@ namespace Postcards.Areas.Admin.Controllers
                     Console.WriteLine(ex);
                     throw;
                 }
-                obj.Card.FrontImg = @"https://postcards.ruipinto.net/images/cards/" + newFileFront;
+                obj.Card.FrontImg = @"https://common.ruipinto.net/images/cards/" + newFileFront;
             }
             if (fileBack != null)
             {
                 string fileNameBack = Path.GetFileName(fileBack.FileName);
-                string newFileBack = "https://postcards.ruipinto.net/images/cards/" + obj.Card.CardNumber.Trim() + "b" + Path.GetExtension(fileNameBack);
+                string newFileBack = "https://common.ruipinto.net/images/cards/" + obj.Card.CardNumber.Trim() + "b" + Path.GetExtension(fileNameBack);
 
                 if (!string.IsNullOrEmpty(obj.Card.BackImg))
                 {
@@ -223,14 +222,14 @@ namespace Postcards.Areas.Admin.Controllers
                     Console.WriteLine(ex);
                     throw;
                 }
-                obj.Card.FrontImg = @"https://postcards.ruipinto.net/images/cards/" + fileNameBack;
+                obj.Card.FrontImg = @"https://common.ruipinto.net/images/cards/" + fileNameBack;
             }
 
-            obj.Card.FrontImg = "https://postcards.ruipinto.net/images/cards/" + obj.Card.CardNumber.Trim() + "f.png";
-            obj.Card.BackImg = "https://postcards.ruipinto.net/images/cards/" + obj.Card.CardNumber.Trim() + "b.png";
+            obj.Card.FrontImg = "https://common.ruipinto.net/images/cards/" + obj.Card.CardNumber.Trim() + "f.webp";
+            obj.Card.BackImg = "https://common.ruipinto.net/images/cards/" + obj.Card.CardNumber.Trim() + "b.webp";
             if (obj.Card.IsPuzzle)
             {
-                obj.Card.PuzzleFrtImg = "https://postcards.ruipinto.net/images/cards/" + obj.Card.CardNumber.ToString().Trim() + "Af.png";
+                obj.Card.PuzzleFrtImg = "https://common.ruipinto.net/images/cards/" + obj.Card.CardNumber.ToString().Trim() + "Af.webp";
             }
             else
             {
@@ -238,16 +237,36 @@ namespace Postcards.Areas.Admin.Controllers
             }
             if (string.IsNullOrEmpty(obj.Card.CardDesc)) obj.Card.CardDesc = " ";
             if (string.IsNullOrEmpty(obj.Card.CardTags)) obj.Card.CardTags = " ";
+            if (obj.Card.IsMultiview == false) obj.Card.TotalPhotos = 1;
+
+            var claimsIdentity = (ClaimsIdentity)User.Identity;
+            var userId = claimsIdentity.FindFirst(ClaimTypes.NameIdentifier).Value;
 
             if (obj.Card.CardId == 0)
             {
                 _unitOfWork.Card.Add(obj.Card);
-                TempData["success"] = "Postcard created successfully";
+                _unitOfWork.Save();
+
+                // create user card
+                UserCollection userCollection = new();
+                userCollection.UserCollectorId = userId;
+                userCollection.UserCardId = obj.Card.CardId;
+                userCollection.UserChoosing = 2;
+                userCollection.QtyOwned = 1;
+                userCollection.IsFav = false;
+                userCollection.TransactDate = DateOnly.FromDateTime(DateTime.Now);
+                userCollection.TransactType = 4;
+                userCollection.TransactValue = 0.0;
+                userCollection.TransactPlace = string.Empty;
+                userCollection.UserCountryId = 179;
+                userCollection.Description = string.Empty;
+                _unitOfWork.UserCollection.Add(userCollection);
+                TempData["success"] = @Postcards.Utility.Resources.Resource.UpsertCardTitle + " " + @Postcards.Utility.Resources.Resource.UpsertAddedSuccess;
             }
             else
             {
                 _unitOfWork.Card.Update(obj.Card);
-                TempData["success"] = "Postcard updated successfully";
+                TempData["success"] = @Postcards.Utility.Resources.Resource.UpsertCardTitle + " " + @Postcards.Utility.Resources.Resource.UpsertEditedSuccess;
             }
             _unitOfWork.Save();
             return RedirectToAction("Index", "Card");
@@ -279,7 +298,7 @@ namespace Postcards.Areas.Admin.Controllers
             }
             _unitOfWork.Card.Remove(objFromDb);
             _unitOfWork.Save();
-            TempData["success"] = "Postcard deleted successfully";
+            TempData["success"] = @Postcards.Utility.Resources.Resource.UpsertCardTitle + " " + @Postcards.Utility.Resources.Resource.DeletedSuccess;
             return RedirectToAction("Index", "Card");
         }
 
@@ -335,7 +354,7 @@ namespace Postcards.Areas.Admin.Controllers
             objFromDb.PuzzleFrtImg = "";
             _unitOfWork.Card.Update(objFromDb);
             _unitOfWork.Save();
-            return RedirectToAction("Upsert", "Card", id);
+            return RedirectToAction("Index", "Card", id);
         }
 
 

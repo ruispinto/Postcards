@@ -34,9 +34,9 @@ namespace Postcards.Areas.Admin.Controllers
         {
             BrandVM brandVM = new()
             {
-                CountryList = _unitOfWork.Country.GetAll().OrderBy(u => u.NameEn).Select(u => new SelectListItem
+                CountryList = _unitOfWork.Country.GetAll().OrderBy(u => u.NamePt).Select(u => new SelectListItem
                 {
-                    Text = u.NameEn,
+                    Text = u.NamePt,
                     Value = u.CountryId.ToString()
                 }),
                 Brand = new Brand()
@@ -83,19 +83,19 @@ namespace Postcards.Areas.Admin.Controllers
                 if (obj.Brand.BrandId == 0)
                 {
                     _unitOfWork.Brand.Add(obj.Brand);
-                    TempData["success"] = "Publisher created successfully";
+                    TempData["success"] = @Postcards.Utility.Resources.Resource.TableCardCol32 + " " + @Postcards.Utility.Resources.Resource.UpsertAddedSuccess;
                 }
                 else
                 {
                     _unitOfWork.Brand.Update(obj.Brand);
-                    TempData["success"] = "Publisher updated successfully";
+                    TempData["success"] = @Postcards.Utility.Resources.Resource.TableCardCol32 + " " + @Postcards.Utility.Resources.Resource.UpsertAddedSuccess;
                 }
                 _unitOfWork.Save();
                 return RedirectToAction("Index", "Brand");
             }
             else
             {
-                obj.CountryList = _unitOfWork.Country.GetAll().OrderBy(u => u.NameEn).Select(u => new SelectListItem
+                obj.CountryList = _unitOfWork.Country.GetAll().OrderBy(u => u.NamePt).Select(u => new SelectListItem
                 {
                     Text = u.NamePt,
                     Value = u.CountryId.ToString()
@@ -113,7 +113,7 @@ namespace Postcards.Areas.Admin.Controllers
             }
             BrandVM brandVM = new()
             {
-                CountryList = _unitOfWork.Country.GetAll().OrderBy(u => u.NameEn).Select(u => new SelectListItem
+                CountryList = _unitOfWork.Country.GetAll().OrderBy(u => u.NamePt).Select(u => new SelectListItem
                 {
                     Text = u.NamePt,
                     Value = u.CountryId.ToString()
@@ -144,7 +144,7 @@ namespace Postcards.Areas.Admin.Controllers
             }
             _unitOfWork.Brand.Remove(objFromDb);
             _unitOfWork.Save();
-            TempData["success"] = "Publisher deleted successfully";
+            TempData["success"] = @Postcards.Utility.Resources.Resource.TableCardCol32 + " " + @Postcards.Utility.Resources.Resource.UpsertAddedSuccess;
             return RedirectToAction("Index", "Brand");
         }
 
@@ -188,7 +188,7 @@ namespace Postcards.Areas.Admin.Controllers
             objFromDb.BrandImage = "";
             _unitOfWork.Brand.Update(objFromDb);
             _unitOfWork.Save();
-            return RedirectToAction("Upsert", "Brand", id);
+            return RedirectToAction("Index", "Brand", id);
         }
 
 
